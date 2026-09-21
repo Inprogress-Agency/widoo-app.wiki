@@ -4,7 +4,7 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 
 ### D-001 — 2026-09-21
 - **Pages :** toutes (création du wiki)
-- **Quoi :** cahier des charges initial du MVP, à partir du document « WIDOO — Concept, Vision & UX Produit » et des décisions de cadrage du 21 septembre 2026 : Postgres/PostGIS, création de parcours dans le MVP avec modération, vérification communautaire, Go via Google Maps, météo contextuelle, consultation sans compte, analytics dès le premier jour, admin web en v0.6.
+- **Quoi :** cahier des charges initial du MVP, à partir du document « WIDOO — Concept, Vision & UX Produit » ([PDF](concept/WIDOO%20Concept%20%26%20Vision.pdf), [Markdown](concept/WIDOO-Concept-Vision.md)) et des décisions de cadrage du 21 septembre 2026 : Postgres/PostGIS, création de parcours dans le MVP avec modération, vérification communautaire, Go via Google Maps, météo contextuelle, consultation sans compte, analytics dès le premier jour, admin web en v0.6.
 - **Impact tickets :** bootstrap complet du backlog, jalons v0.1 à v1.0 ; tickets `status:ready` pour v0.1 et v0.2, le reste en backlog jusqu'à validation des maquettes.
 - **Répond à :** —
 

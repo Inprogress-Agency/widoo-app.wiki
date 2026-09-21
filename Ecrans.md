@@ -4,7 +4,7 @@
 
 Cette page est le miroir textuel des maquettes réalisées dans Claude Design. Chaque écran porte un identifiant stable (`E-xx` pour le mobile, `A-xx` pour l'admin web) utilisé dans les parcours utilisateurs, les tickets et les noms de routes. Quand une maquette change, cette page change, puis une entrée est ajoutée au [Design-Changelog](Design-Changelog).
 
-Référence visuelle validée : maquette de l'accueil (`design-proto.png`) — logo, barre de recherche « Qu'est-ce qu'on fait aujourd'hui ? », bouton filtres, chips, carte au style personnalisé avec marqueurs photo et durée, bouton de recentrage, bottom sheet « À proximité · 6 itinéraires · Paris ».
+Référence visuelle validée : maquette de l'accueil ([design-proto.png](concept/design-proto.png)) — logo, barre de recherche « Qu'est-ce qu'on fait aujourd'hui ? », bouton filtres, chips, carte au style personnalisé avec marqueurs photo et durée, bouton de recentrage, bottom sheet « À proximité · 6 itinéraires · Paris ».
 
 ## Navigation
 

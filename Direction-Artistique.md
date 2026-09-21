@@ -33,7 +33,7 @@ Chips de filtre (défaut, actif, avec compteur), carte de résultat, en-tête de
 
 ## Logo
 
-Logo « W » validé (`logo.png`), déclinaison horizontale « widoo » avec pictogramme, comme sur la maquette. Icône d'app à produire en 1024 px, sans transparence.
+Logo « W » validé ([logo.png](concept/logo.png)), déclinaison horizontale « widoo » avec pictogramme, comme sur la maquette. Icône d'app à produire en 1024 px, sans transparence.
 
 ## Références de ton (non de copie)
 
