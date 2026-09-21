@@ -1,0 +1,126 @@
+# Roadmap
+
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+
+Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
+
+## Phase 0 — Conception (en parallèle, Ilan)
+
+Claude Design : design system, maquettes E-01 à E-17 et A-01 à A-05, style de carte Mapbox. Validation des pages du wiki (🟢). Chaque epic mobile attend ses maquettes : les tickets `needs-design` passent en `status:ready` quand l'écran est validé.
+
+## v0.1 — Socle technique (1 à 2 semaines)
+
+Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloque.
+
+### Epic — Socle technique
+
+- Initialiser le monorepo pnpm + Turborepo avec lint, types et tests — prêt
+- Créer packages/shared : taxonomies, libellés et schémas Zod de base — prêt
+- Mettre en place l'API Fastify : health, config, erreurs, logs, OpenAPI — prêt
+- Modéliser la base avec Drizzle : première migration et seed Paris — prêt
+- Vérifier le jeton Firebase et gérer utilisateurs et rôles côté API — prêt
+- Initialiser l'app Expo avec expo-router, onglets, thème et client API — prêt
+- Brancher PostHog et Sentry sur le mobile et l'API avec consentement — prêt
+- Mettre en place CI, template de PR, CLAUDE.md, SECURITY.md et journal des décisions — prêt
+- Déployer l'API en staging sur GCP : Cloud SQL, Cloud Run, Secret Manager — prêt
+
+## v0.2 — Découverte (2 à 3 semaines)
+
+Ouvrir l'app, voir des parcours autour de soi en carte ou en liste, filtrer, lire les cards.
+
+### Epic — Carte et découverte
+
+- Exposer GET /routes/search et /count : bbox, filtres, tri, clusters — prêt
+- Afficher la carte Mapbox stylée avec les marqueurs de parcours (E-01) — prêt
+- Ajouter « Rechercher dans cette zone » et le cycle de recherche par bbox — prêt
+- Construire la bottom sheet de résultats et les cartes de parcours (E-04) — prêt
+- Créer un jeu de données de démonstration : 10 parcours Paris — prêt
+- Instrumenter les événements analytics de la découverte — prêt
+- Ajouter la vue liste et la bascule carte / liste sur l'accueil (E-01) — prêt
+
+### Epic — Filtres, recherche et recommandation
+
+- Implémenter les chips rapides et le panneau de filtres complet (E-03) — prêt
+- Ajouter la recherche géographique avec proxy de géocodage (E-02) — prêt
+- Afficher le bandeau météo contextuel sur l'accueil — prêt
+- Calculer le score de recommandation « autour de moi » côté API — prêt
+
+## v0.3 — Fiche, orchestration et compte (2 à 3 semaines)
+
+Comprendre un parcours, l'enregistrer, voir qui l'a créé.
+
+### Epic — Compte et profil
+
+- Implémenter la connexion (E-10), le profil (E-09) et la suppression de compte — attend la maquette
+- Ajouter favoris, partage par lien et deep links
+- Afficher le profil public de créateur (E-16) — attend la maquette
+
+### Epic — Fiche parcours et orchestration
+
+- Calculer les transitions entre étapes (Directions + cache) dans packages/orchestration
+- Calculer agrégats, timeline et règles de cohérence
+- Exposer GET /routes/:id et /routes/:id/timeline, stocker computed
+- Construire la fiche parcours (E-05) — attend la maquette
+
+## v0.4 — Programmer, partir, noter, payer (2 à 3 semaines)
+
+Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter ; premiers abonnements.
+
+### Epic — Freemium
+
+- Appliquer les quotas gratuits et les parcours signature dans l'API
+- Brancher RevenueCat et construire l'écran Premium (E-17) — attend la maquette
+
+### Epic — Programmer, partir et noter
+
+- Exposer la programmation : POST/PATCH /me/planned, timeline datée, checklist
+- Construire l'écran Programmer (E-06) — attend la maquette
+- Construire la journée en cours et le lien Google Maps (E-07) — attend la maquette
+- Construire Mes parcours : À venir, Enregistrés, Passés (E-08) — attend la maquette
+- Envoyer les rappels push J-1 et H-1 des parcours programmés
+- Noter un parcours en fin de sortie (E-15) et afficher les avis — attend la maquette
+
+## v0.5 — Création et vérification communautaire (3 à 4 semaines)
+
+N'importe quel utilisateur crée un parcours cohérent ; la communauté maintient les lieux.
+
+### Epic — Création de parcours
+
+- Construire l'éditeur de parcours : informations et étapes (E-11, E-12, E-14) — attend la maquette
+- Rechercher et créer un lieu avec géocodage et détection de doublons (E-13) — attend la maquette
+- Uploader et redimensionner les photos via URL signées
+- Gérer PUT /routes/:id/steps, submit, statuts et lien privé
+- Notifier le créateur des décisions et de l'usage de ses parcours
+
+### Epic — Vérification communautaire
+
+- Enregistrer confirmations et signalements de lieux avec pondération et statuts
+- Afficher et saisir la vérification des lieux dans la fiche et la journée en cours — attend la maquette
+
+## v0.6 — Admin et modération (2 semaines)
+
+Publier et maintenir sans toucher à la base.
+
+### Epic — Admin et modération
+
+- Créer l'app admin : socle React/Vite et connexion (A-01)
+- Construire la file de modération et ses endpoints (A-02)
+- Construire la gestion des signalements (A-03)
+- Construire l'édition des lieux et parcours, l'import CSV et le tableau de bord (A-04, A-05)
+- Planifier le recalcul nocturne et le passage en needs_fix
+
+## v1.0 — Lancement Paris (2 à 3 semaines)
+
+Stores et premiers utilisateurs.
+
+### Epic — Lancement Paris
+
+- Créer les 30 à 50 parcours de lancement via l'éditeur
+- Conduire la revue de sécurité de lancement et le test de restauration
+- Publier CGU, politique de confidentialité et écrans légaux
+- Écrire les tests Maestro de bout en bout et lancer la bêta
+- Préparer les fiches stores, l'icône, la landing page et la liste d'attente
+
+## Après v1.0 (à cadrer sur les données)
+
+Mode Surprise, personnalisation, badges et abonnement à un créateur, affiliation, transports en commun précis, autres villes, mode hors ligne.

@@ -1,0 +1,105 @@
+# Périmètre du MVP
+
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+
+Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiatement comment le réaliser, et permettre à la communauté de créer et de vérifier des parcours à Paris.
+
+## Décisions de cadrage (21 septembre 2026)
+
+| Sujet | Décision |
+|---|---|
+| Ville | Paris uniquement ; modèle de données multi-villes |
+| Création de parcours | Dans le MVP, via l'app mobile, par les utilisateurs et par l'équipe Widoo. Création libre, publication publique soumise à modération |
+| Cohérence des parcours | Calculée par l'app (distances, temps, durée, budget), pas saisie par le créateur |
+| Suivi d'itinéraire | Pas de GPS maison. Le bouton « Go » ouvre Google Maps avec les étapes |
+| Vérification communautaire | Dès le MVP, à la Waze : confirmation et signalement par les utilisateurs, date de dernière vérification par lieu |
+| Météo | Suggestions contextuelles pluie / beau temps sur l'accueil, via une API météo |
+| Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
+| Analytics | Branché dès le premier jour |
+| Back-office | Dashboard admin web : modération, gestion des lieux et des parcours, signalements. Moins urgent, cadré dans le MVP mais livré en dernier jalon avant lancement |
+| Monétisation | Freemium dès le MVP, modèle « consulter libre, agir limité » : tout le catalogue est consultable ; le gratuit est limité en programmations et favoris ; Premium illimité avec accès aux parcours signature. Affiliation préparée dans le schéma, non activée |
+| Accueil | Deux vues au choix, carte et liste de cards, mêmes filtres et même recherche ; ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable |
+| Notation | Note sur 5 et commentaire facultatif à la fin d'un parcours réalisé ; moyenne affichée et utilisée par la recommandation |
+| Vérification | À chaque étape cochée pendant le Go, puis récapitulatif en fin de parcours pour les étapes non renseignées |
+| Profil public | Page de créateur légère (avatar, prénom, parcours publiés, note moyenne) accessible depuis toute fiche ; badges et communauté après le MVP |
+| Base de données | PostgreSQL + PostGIS (voir [Architecture-Technique](Architecture-Technique)) |
+
+## Dans le MVP
+
+### Découverte
+- Accueil avec bascule carte / liste. Carte : marqueurs de parcours et bottom sheet. Liste : cards en plein écran, ordonnées par la recommandation.
+- Algorithme de recommandation « autour de moi » : score explicable (distance, filtres, note, vérification, fraîcheur, diversité), sans apprentissage au MVP.
+- Barre de recherche géographique (adresse, quartier, ville).
+- Bouton « Rechercher dans cette zone » après déplacement manuel de la carte.
+- Chips de filtres rapides et panneau de filtres complet, critères combinables, communs aux deux vues.
+- Suggestion météo du jour sur l'accueil.
+- Cards de résultat : thème, ambiance, durée, budget, distance, note, photo.
+
+### Fiche parcours
+- En-tête : photos, titre, description courte, ambiance, infos essentielles.
+- Détails : durée totale, budget estimé, distance, temps de marche, effort, transport conseillé, nombre d'étapes, contraintes, météo adaptée, réservations nécessaires.
+- Liste des étapes : quoi, où, combien de temps, coût, transition vers l'étape suivante, réservation nécessaire.
+- Timeline suggérée à partir d'une heure de départ.
+- Actions : Favori, Programmer, Go, Partager (lien), Signaler.
+
+### Programmer et partir
+- Programmer : choisir date et heure de départ ; Widoo affiche la checklist des réservations et billets (liens externes).
+- Go : ouvre Google Maps avec les étapes en points de passage ; étapes à cocher, vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
+- Fin de parcours : note sur 5, commentaire facultatif, récapitulatif des vérifications manquantes.
+
+### Espace personnel
+- Onglet Parcours : « À venir », « Enregistrés », « Passés », « Créés ».
+- Onglet Profil : informations, statistiques personnelles (parcours réalisés, créés), abonnement, réglages, suppression de compte.
+- Profil public de créateur : avatar, prénom, parcours publiés, note moyenne ; accessible depuis toute fiche.
+
+### Freemium
+- Gratuit : catalogue entier consultable, 3 programmations par mois, 10 favoris, création et vérification libres.
+- Premium (abonnement mensuel ou annuel par achat intégré) : programmations et favoris illimités, accès aux parcours signature Widoo.
+- Écran de présentation Premium au moment où une limite est atteinte, jamais avant.
+
+### Création et modération
+- Éditeur mobile : titre, description, photos, ambiance, public, étapes (recherche d'un lieu ou création d'un lieu), durée par étape, budget par étape.
+- Calcul automatique de la cohérence avec avertissements bloquants ou non.
+- Statuts : brouillon → privé (utilisable par son auteur) → en attente de modération → publié / refusé.
+- Dashboard admin web : file de modération, édition des parcours et des lieux, signalements, statistiques de base.
+
+### Vérification communautaire
+- Pendant le Go, à chaque étape cochée : « Tout allait bien ici ? » avec confirmation en un tap ou signalement (fermé, horaires faux, adresse fausse, autre) ; récapitulatif en fin de parcours.
+- Sur toute fiche, bloc de vérification par étape pour confirmer ou signaler hors parcours.
+- Date de dernière vérification affichée ; alerte sur la fiche parcours si un lieu a un signalement non traité.
+
+### Compte
+- Connexion Apple, Google, e-mail (lien magique ou mot de passe).
+- Consultation intégrale sans compte.
+
+### Transverse
+- Analytics produit, crash reporting, notifications push (rappel de parcours programmé).
+- Français uniquement ; structure i18n en place.
+- iOS et Android.
+
+## Hors MVP
+
+- Navigation GPS intégrée, guidage tour par tour.
+- Réservation ou paiement dans l'app, affiliation active.
+- Mode Surprise, génération automatique de parcours.
+- Personnalisation par apprentissage.
+- Communauté avancée : badges, abonnement à un créateur, fil d'activité, favoris publics, réponses aux commentaires.
+- Contenus sponsorisés, affiliation active.
+- Autres villes que Paris (le modèle le permet, l'offre non).
+- Import automatique de lieux depuis Google Places à grande échelle (une recherche manuelle assistée à la création reste dans le MVP).
+- Mode hors ligne.
+
+## Hypothèses à valider avec le MVP
+
+1. Les utilisateurs cherchent des parcours plutôt que des lieux : taux d'ouverture de fiche depuis la carte, temps passé sur la fiche.
+2. Les filtres produisent des résultats jugés pertinents : taux de recherche sans résultat, nombre de filtres appliqués avant ouverture d'une fiche.
+3. Les utilisateurs passent à l'action : taux de programmation et de Go par fiche ouverte.
+4. La communauté produit du contenu de qualité : parcours soumis, taux d'acceptation, parcours publiés hors équipe Widoo.
+5. La vérification communautaire fonctionne : confirmations et signalements par lieu, délai de traitement.
+6. Le freemium convertit sans casser l'usage : part des utilisateurs atteignant une limite, taux de conversion Premium, abandon après affichage du paywall.
+
+Voir [Analytics](Analytics) pour les événements correspondants.
+
+## Contenu de lancement
+
+30 à 50 parcours à Paris créés par l'équipe, couvrant les combinaisons principales (couple, famille, amis, solo ; gratuit à premium ; 2 h, demi-journée, journée ; intérieur, extérieur ; pluie, soleil ; culture, food, insolite, romantique). Chaque parcours de lancement est créé via l'éditeur mobile, ce qui en fait aussi le test du parcours de création.

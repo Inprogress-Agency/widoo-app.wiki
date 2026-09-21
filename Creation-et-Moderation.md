@@ -1,0 +1,103 @@
+# Création et modération
+
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+
+Les parcours sont créés dans l'app mobile par les utilisateurs et par l'équipe Widoo, avec le même éditeur. La création est libre ; la publication publique passe par la modération. La cohérence est calculée par [Orchestration](Orchestration), la qualité éditoriale est jugée par un humain.
+
+## Cycle de vie d'un parcours
+
+```mermaid
+stateDiagram-v2
+  [*] --> draft : création
+  draft --> private : enregistrer en privé
+  draft --> pending : soumettre
+  private --> pending : soumettre
+  pending --> published : publier
+  pending --> changes_requested : demander des modifications
+  pending --> rejected : refuser
+  changes_requested --> pending : resoumettre
+  published --> needs_fix : lieu fermé / règle bloquante
+  needs_fix --> pending : corrigé par l'auteur
+  published --> unpublished : dépublication admin ou auteur
+  rejected --> draft : reprendre
+```
+
+| Statut | Visible par | Programmable | Partageable |
+|---|---|---|---|
+| `draft` | auteur | non | non |
+| `private` | auteur, et toute personne ayant le lien | oui | oui, lien avec jeton |
+| `pending` | auteur, modérateurs | oui (auteur) | oui |
+| `changes_requested` | auteur, modérateurs | oui (auteur) | oui |
+| `published` | tous | oui | oui |
+| `needs_fix` | tous, avec bandeau | oui, avec avertissement | oui |
+| `rejected` | auteur | non | non |
+| `unpublished` | auteur, modérateurs | non | non |
+
+Un parcours publié puis modifié par son auteur crée une révision `pending` ; la version publiée reste en ligne jusqu'à validation de la révision.
+
+## Éditeur (E-11 à E-14)
+
+- Enregistrement automatique du brouillon à chaque changement (local puis serveur quand le réseau est disponible).
+- Étapes : recherche d'un lieu existant en priorité, pour éviter les doublons ; création d'un lieu sinon, avec détection d'un lieu existant à moins de 50 m portant un nom proche.
+- Photos : compressées côté client (max 1600 px, JPEG 80 %), envoyées vers le stockage via URL signée. Pas de photo sans lieu ou parcours associé.
+- Le créateur ne saisit ni distance, ni temps de marche, ni durée totale, ni budget total : tout est calculé. Il saisit la durée conseillée et le coût par étape.
+- Aperçu identique à la fiche publique avant soumission.
+- Les parcours de l'équipe Widoo sont créés par des comptes ayant le rôle `editor` ; ils affichent « Par Widoo » et sont publiés sans passer par la file (mais restent soumis aux règles bloquantes).
+
+## Charte de publication
+
+Un parcours est publié s'il respecte les règles bloquantes de l'orchestration et la charte :
+
+1. Un vrai parcours, pas une liste : les étapes s'enchaînent et forment un moment cohérent.
+2. Des lieux réels, ouverts au public, avec une adresse exacte.
+3. Une description qui explique le pourquoi et l'ambiance, sans texte copié d'un site tiers.
+4. Des photos personnelles ou libres de droits, sans visage reconnaissable au premier plan sans consentement, sans mineur.
+5. Aucun contenu promotionnel déguisé, aucun lien d'affiliation personnel, aucune coordonnée personnelle.
+6. Aucun contenu illicite, dangereux, discriminatoire ; aucun lieu privé ou interdit d'accès.
+
+Les motifs de refus sont codifiés (`not_a_route`, `place_invalid`, `description_insufficient`, `photos_invalid`, `promotional`, `policy_violation`, `duplicate`) et accompagnés d'un message libre au créateur.
+
+## File de modération (A-02)
+
+- Tri par ancienneté de soumission ; objectif de traitement sous 72 h, affiché au créateur.
+- Aperçu complet, carte, avertissements d'orchestration, lieux non vérifiés, historique de l'auteur (parcours publiés, refus).
+- Actions : Publier ; Demander des modifications (message) ; Refuser (motif codifié + message) ; Éditer directement (réservé aux parcours de l'équipe, ou avec accord de l'auteur pour une correction mineure d'horaires ou d'adresse).
+- Chaque action est journalisée (qui, quand, quoi, motif).
+
+## Vérification communautaire (à la Waze)
+
+Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tous les parcours qui l'utilisent.
+
+### Signaux
+- **Confirmation sur place** : pendant le Go, à chaque étape cochée, « Tout allait bien ici ? Oui ». Poids 2 : l'utilisateur y est. Les étapes non renseignées sont reproposées en fin de parcours (E-15), poids 1,5.
+- **Confirmation à distance** : « Toujours ouvert ? Oui » depuis une fiche. Poids 1.
+- **Signalement** : motif parmi `closed_permanently`, `closed_temporarily`, `wrong_hours`, `wrong_address`, `other`, commentaire facultatif.
+- **Vérification admin** : action d'un modérateur, poids maximal, remet les compteurs à zéro.
+
+### État d'un lieu
+- `verified_at` : date de la dernière vérification retenue. Mise à jour par une vérification admin ou par 3 confirmations pondérées depuis la dernière mise à jour.
+- `verification_status` : `verified` (vérifié il y a moins de 90 jours), `stale` (plus de 90 jours), `flagged` (signalements concordants au-dessus du seuil), `closed`.
+- Seuil de `flagged` : 2 signalements de même motif par des comptes distincts en 30 jours, ou 1 signalement `closed_permanently` par un utilisateur ayant terminé un Go contenant ce lieu.
+
+### Effets
+- `stale` : badge « À vérifier » discret sur l'étape, incitation à confirmer.
+- `flagged` : bandeau d'alerte sur tous les parcours concernés (« Un lieu de ce parcours a été signalé fermé »), entrée dans A-03, notification aux auteurs des parcours concernés.
+- `closed` (décision admin) : les parcours concernés passent en `needs_fix`, l'auteur est notifié et doit remplacer l'étape.
+
+### Anti-abus
+- Un signal par utilisateur et par lieu par 7 jours.
+- Compte requis. Les comptes de moins de 24 h ont un poids de 0,5.
+- Un utilisateur dont 3 signalements sont rejetés par un modérateur voit ses signaux ignorés pendant 90 jours (journalisé, sans notification).
+
+## Notation des parcours
+
+- À la fin d'un parcours réalisé (E-15), note de 1 à 5 obligatoire pour clore, commentaire facultatif de 280 caractères. Modifiable depuis Passés.
+- Une note par utilisateur et par parcours ; une nouvelle réalisation met à jour la note existante.
+- Seul un Go terminé (au moins la moitié des étapes cochées) permet de noter : pas d'avis sans sortie.
+- Moyenne et nombre d'avis dénormalisés dans `routes.stats`, recalculés à chaque note. Affichage à partir de 1 avis, moyenne bayésienne pour la recommandation.
+- Les commentaires sont visibles sur la fiche (les 5 derniers, puis « voir tout »), signalables, et masquables par un modérateur. Le créateur ne répond pas au MVP.
+- Un parcours dont la moyenne passe sous 2,5 avec au moins 5 avis entre dans la file de modération pour relecture.
+
+## Notifications au créateur
+
+Publication, demande de modifications, refus, parcours à corriger, et chaque tranche de 10 programmations de son parcours (« 10 personnes ont programmé ta balade »). Push et e-mail selon préférences.
