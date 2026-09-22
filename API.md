@@ -15,7 +15,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 
 | Méthode | Route | Description |
 |---|---|---|
-| GET | `/routes/search` | Parcours dans une zone avec filtres. Query : `bbox=w,s,e,n`, `audiences[]`, `moods[]`, `conditions[]`, `durations[]`, `budgets[]`, `transports[]`, `sort=recommended|distance|duration|rating`, `near=lat,lng`, `cursor`, `limit`. Réponse : cards allégées avec `reason` (raison principale du classement) + `clusters` si zone trop large. Sert la carte et la liste |
+| GET | `/routes/search` | Parcours dans une zone avec filtres. Query : `bbox=w,s,e,n`, `audiences[]`, `moods[]`, `conditions[]`, `durations[]`, `budgets[]`, `transports[]`, `sort=recommended|distance|duration|rating`, `near=lat,lng`, `cursor`, `limit`. Réponse : cards allégées avec `reason` (raison principale du classement), `author` (`id`, `firstName`, `avatarUrl`, ou « Widoo » pour un parcours officiel) et `steps[].category` (valeur de `places.category`, pour les pastilles de la carte) + `clusters` si zone trop large. Sert la carte et la sheet (D-004) |
 | GET | `/users/:id/profile` | Profil public : avatar, prénom, membre depuis, note moyenne, parcours publiés (cards). 404 si `is_public = false` |
 | GET | `/routes/:id/ratings` | Avis visibles, paginés |
 | GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres |
