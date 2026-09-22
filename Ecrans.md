@@ -1,10 +1,10 @@
 # Écrans
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-22 · **Tickets :** —
 
 Cette page est le miroir textuel des maquettes réalisées dans Claude Design. Chaque écran porte un identifiant stable (`E-xx` pour le mobile, `A-xx` pour l'admin web) utilisé dans les parcours utilisateurs, les tickets et les noms de routes. Quand une maquette change, cette page change, puis une entrée est ajoutée au [Design-Changelog](Design-Changelog).
 
-Référence visuelle validée : maquette de l'accueil ([design-proto.png](concept/design-proto.png)) — logo, barre de recherche « Qu'est-ce qu'on fait aujourd'hui ? », bouton filtres, chips, carte au style personnalisé avec marqueurs photo et durée, bouton de recentrage, bottom sheet « À proximité · 6 itinéraires · Paris ».
+Référence visuelle validée : accueil E-01 du 2026-09-22 ([vue carte](design/E-01/2026-09-22-vue-carte.png), [sheet remontée](design/E-01/2026-09-22-sheet-sections.png), [card de parcours](design/composants/2026-09-22-card-parcours.png), [Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6)). La maquette de 2025 ([design-proto.png](concept/design-proto.png)) n'est plus une référence.
 
 ## Navigation
 
@@ -13,12 +13,17 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 ## Mobile
 
 ### E-01 — Accueil
-- **Rôle :** écran principal, découverte autour de l'utilisateur. Deux vues, carte et liste, qui partagent la recherche, les filtres et le même jeu de résultats ordonné par la recommandation.
-- **Composants communs :** logo, avatar ou bouton connexion, barre de recherche, bouton filtres avec badge du nombre actif, rangée de chips (deux lignes défilantes : public et durée d'abord), bandeau météo contextuel, bascule carte / liste (segment ou bouton flottant, à trancher en maquette ; l'état choisi est mémorisé).
-- **Vue carte :** carte Mapbox, marqueurs de parcours (vignette photo + durée), bouton de recentrage, bottom sheet de résultats (E-04).
-- **Vue liste :** cards en plein écran (même composant que E-04), en-tête « Autour de toi · N parcours », tri (recommandé, distance, durée, note), défilement infini.
-- **États :** chargement initial ; géolocalisation refusée (centrage Paris, tri par pertinence sans distance, bandeau discret) ; aucun résultat (message et suggestion d'élargir) ; carte déplacée (bouton « Rechercher dans cette zone ») ; erreur réseau.
-- **Comportement :** un marqueur sélectionné surligne la card correspondante et remonte la bottom sheet au premier cran ; inversement, faire défiler les résultats recentre légèrement la carte sur le marqueur en vue. Passer en vue liste conserve la zone et les filtres.
+> 🟢 Validé le 2026-09-22 · [maquette](design/E-01/2026-09-22-vue-carte.png) · [sheet remontée](design/E-01/2026-09-22-sheet-sections.png) · [card](design/composants/2026-09-22-card-parcours.png) · [Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6)
+- **Rôle :** écran principal, découverte autour de l'utilisateur. La carte occupe tout l'écran ; les résultats vivent dans une bottom sheet à trois crans organisée en sections. Il n'y a plus de vue liste séparée ni de bascule carte / liste.
+- **Barre du haut (flottante sur la carte) :** avatar (ou bouton connexion), « Bonjour {prénom} » avec la position courante en dessous (icône épingle, « Paris 10e · République »), bouton notifications rond à droite. Ni logo ni wordmark dans l'interface.
+- **Recherche :** pilule blanche « Qu'est-ce qu'on fait aujourd'hui ? » avec le bouton filtres intégré à droite (disque gris clair, badge bleu du nombre de filtres actifs).
+- **Chips (une seule rangée défilante) :** chip météo en tête (icône soleil, « 22 °C », applique le filtre Extérieur au tap), puis les publics (Gratuit, Couple, Solo, Famille…), puis les ambiances (Culture, Nature, Gastronomie…) en teintes douces ; chip active en encre avec coche. Plus de bandeau météo.
+- **Carte :** bord à bord, style clair ; marqueur = vignette photo du parcours (coins arrondis, liseré blanc) + étiquette de durée blanche ; marqueur sélectionné agrandi, liseré et étiquette bleus, tracé du parcours et étapes dessinés sur la carte ; bouton « Rechercher dans cette zone » (pilule blanche) et recentrage (disque blanc) juste au-dessus de la sheet.
+- **Bottom sheet :** au repos, 120 px visibles au-dessus de la barre d'onglets : poignée, titre de section « À proximité » avec sous-titre fin « N parcours », lien « Voir tout » en bleu, début du carrousel de cards. Remontée : les sections s'empilent (À proximité ; Parfait sous ce soleil, pilotée par la météo ; Les Signature Widoo ; …), chacune avec titre, sous-titre, « Voir tout » et un carrousel horizontal de cards ; « Voir tout » ouvre la liste complète de la section (E-04). Les sections suivent les composantes de la recommandation (proximité, contexte, Signature, fraîcheur).
+- **Card de parcours (carrousel, 270 px, hauteur fixe 320 px) :** photo en tête avec note (étoile jaune) en pastille blanche et favori en disque blanc ; Vérifié (pastille verte translucide) et Signature (pastille corail translucide) posés sur la photo ; titre sur deux lignes au plus ; ligne ambiance (point de couleur) · arrondissement · quartier ; budget en chiffre clé (« 25 € par pers. », « Gratuit pour tous ») ; tags durée (horloge) et distance (marche). Voir la planche cards pour la variante liste (358 px, tag public en plus).
+- **Barre d'onglets :** pilule blanche flottante avec une légère ombre portée (seule ombre autorisée dans l'app), onglets Accueil / Parcours / Profil en disques gris clair à icônes pleines, onglet actif en pilule noire libellée avec l'icône en bleu Widoo.
+- **États :** chargement initial ; géolocalisation refusée (centrage Paris, tri sans distance, bandeau discret) ; aucun résultat (message et suggestion d'élargir) ; carte déplacée (« Rechercher dans cette zone ») ; erreur réseau. Maquettes des états à faire sur la planche suivante.
+- **Comportement :** un marqueur sélectionné affiche son tracé et place sa card en tête du carrousel « À proximité » ; faire défiler le carrousel sélectionne le marqueur de la card centrée. La zone et les filtres sont conservés quand la sheet monte ou descend.
 
 ### E-02 — Recherche géographique
 - **Rôle :** trouver une zone (adresse, quartier, arrondissement, ville) ou, secondairement, un parcours par titre.
