@@ -34,7 +34,7 @@ Seuils de dérivation (modifiables en configuration serveur, pas en dur dans l'a
 
 ## Chips rapides de l'accueil
 
-Deux rangées défilantes. Rangée 1 : bouton filtres, Gratuit, Couple, Solo, Famille, Entre amis. Rangée 2 : 1 à 2 h, Demi-journée, Journée complète, puis les ambiances. L'ordre peut être réorganisé plus tard selon l'usage mesuré (voir [Analytics](Analytics)).
+Une seule rangée défilante de chips de 36 px sous la recherche (le bouton filtres est intégré à la pilule de recherche, avec le compteur de filtres actifs) : Gratuit, puis les publics (Couple, Solo, Famille, Entre amis), puis Extérieur, puis les ambiances. La durée se règle dans le panneau de filtres (E-03). La météo n'est plus une chip : elle s'affiche dans la ligne de position de la barre du haut et pilote la section « Parfait sous ce soleil » (D-004). L'ordre peut être réorganisé plus tard selon l'usage mesuré (voir [Analytics](Analytics)).
 
 ## Suggestion météo
 
