@@ -31,7 +31,7 @@ Seuils de dérivation (modifiables en configuration serveur, pas en dur dans l'a
 - Entre groupes : ET. `couple` ET `rainy` ET `half_day` ET `medium` ET `culture`.
 - Dans un groupe multi-valeurs (Public, Ambiance, Conditions) : OU. `culture` OU `food` retourne les parcours ayant l'une ou l'autre.
 - Budget et Durée : sélection d'une ou plusieurs valeurs, OU entre elles.
-- Le compteur de résultats est recalculé à chaque changement (requête légère `count`), avec un debounce de 300 ms.
+- Le compteur de résultats est recalculé à chaque changement (requête légère `count`), avec un debounce de 300 ms. Sans réponse après 5 s, en erreur ou hors connexion, le bouton du panneau affiche « Voir les parcours » sans nombre et reste utilisable ; hors connexion, les filtres s'appliquent aux résultats en cache (Ecrans › E-03, états, D-011).
 - Un filtre appliqué persiste tant que l'app est ouverte ; il est visible dans les chips et sur le badge du bouton filtres.
 
 ## Chips rapides de l'accueil
@@ -60,6 +60,7 @@ La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre l
 
 - Priorité aux zones : quartier, arrondissement, station, ville (Mapbox Geocoding, pays FR, langue fr, types limités aux zones et aux stations). Widoo cherche des parcours dans une zone : ni adresse ni point d'intérêt, aucune épingle de lieu sur la carte (D-010).
 - Chaque zone proposée affiche son nombre de parcours.
+- Zones (`/geocode`) et parcours sont deux requêtes parallèles, affichées indépendamment : si l'une échoue, l'autre groupe s'affiche quand même (D-011). Délai de 5 s avant l'état d'erreur. Hors connexion, aucune requête : seules les recherches récentes et les parcours consultés, stockés sur le téléphone, restent disponibles.
 - Secondairement, les parcours dont le titre ou les tags correspondent (recherche `ILIKE` puis `pg_trgm` si besoin de tolérance).
 - La sélection d'une zone recentre la carte sur la zone (environ 3 km) et lance la recherche dans la zone ; la zone s'affiche dans la pilule de recherche et entre dans les recherches récentes (stockées sur le téléphone, 10 au plus).
 
