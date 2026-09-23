@@ -11,7 +11,7 @@ Les libellés ci-dessous sont des valeurs d'affichage. Les clés techniques (en 
 | Groupe | Clé | Valeurs (clé → libellé) | Type |
 |---|---|---|---|
 | Public | `audiences` | `solo` Solo · `couple` Couple · `family` Famille · `friends` Entre amis · `dog_friendly` Dog friendly · `kids_friendly` Kids friendly | multi-valeurs par parcours |
-| Budget par personne | `budget` | `free` Gratuit · `low` Jusqu'à 25 € · `medium` 25 à 70 € · `premium` Plus de 70 € | une valeur, dérivée du budget calculé |
+| Budget par personne | `budget` | `free` Gratuit · `low` Jusqu'à 25 € · `medium` 25 à 70 € · `high` Plus de 70 € | une valeur, dérivée du budget calculé |
 | Durée | `duration` | `1_2h` Jusqu'à 2 h 30 · `half_day` 2 h 30 à 5 h · `full_day` 5 à 12 h · `weekend` Plus de 12 h | une valeur, dérivée de la durée calculée |
 | Déplacement | `transport` | `walk` À pied · `bike` Vélo · `metro` Métro · `car` Voiture | une valeur principale, valeurs secondaires possibles |
 | Ambiance | `moods` | `culture` Culture · `nature` Nature · `shopping` Shopping · `food` Gastronomie · `romantic` Romantique · `unusual` Insolite · `instagrammable` Instagrammable · `relax` Détente · `sport` Sportif | multi-valeurs |
@@ -21,7 +21,7 @@ Budget et durée s'affichent en montants et en heures (D-010) : « Premium » es
 
 Seuils de dérivation (modifiables en configuration serveur, pas en dur dans l'app) :
 
-- Budget par personne : `free` = 0 € ; `low` ≤ 25 € ; `medium` ≤ 70 € ; `premium` > 70 €.
+- Budget par personne : `free` = 0 € ; `low` ≤ 25 € ; `medium` ≤ 70 € ; `high` > 70 € (clé `high` et non `premium`, pour ne pas confondre ce palier avec les parcours Premium ; décision du 2026-09-23).
 - Durée : `1_2h` ≤ 2 h 30 ; `half_day` ≤ 5 h ; `full_day` ≤ 12 h ; `weekend` au-delà.
 - `no_booking` : aucune étape avec `booking_required = true`.
 - `indoor` / `outdoor` : dérivés de la proportion d'étapes intérieures ; `rainy` implique majorité intérieure ou abritée, `sunny` majorité extérieure. Le créateur peut ajuster.

@@ -2,7 +2,7 @@
 
 > **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** #81
 
-Cette page reprend tout ce qui a été validé sur maquette du 22 au 23 septembre 2026 (entrées D-003 à D-014 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 23 septembre 2026 (entrées D-003 à D-016 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
 Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
@@ -10,7 +10,7 @@ Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, c
 
 | Clé | Contenu |
 |---|---|
-| `color` | 49 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
+| `color` | 53 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
 | `type` | Plus Jakarta Sans, 20 styles en trois groupes (Titres, Chiffres, Texte) |
 | `spacing`, `radius`, `size`, `shadow` | espacements, rayons, tailles de composants, ombre de la barre d'onglets |
 | `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton |
@@ -82,7 +82,16 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 | `violet-ink` | `#5A3FA8` | Texte de la chip Shopping (6,40:1 sur violet-soft). |
 | `coral-soft` | `#FFE4D9` | Fond de la chip Gastronomie. |
 | `coral-ink` | `#A63D12` | Texte de la chip Gastronomie. |
-| `mood-nature` | `#4FA88B` | Point d'ambiance Nature dans la ligne ambiance · quartier (décoratif, le nom suit). |
+
+**Points d'ambiance propres (les autres reprennent plum-ink, family-nature, violet-ink et coral)**
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `mood-romantic` | `#D0405F` | Point d'ambiance Romantique (4,58:1 sur bg, 4,20:1 sur surface). |
+| `mood-unusual` | `#9A3FC0` | Point d'ambiance Insolite (5,46:1 sur bg, 5,00:1 sur surface). |
+| `mood-instagrammable` | `#BC3797` | Point d'ambiance Instagrammable (5,08:1 sur bg, 4,66:1 sur surface). |
+| `mood-relax` | `#1F87B5` | Point d'ambiance Détente (4,05:1 sur bg, 3,71:1 sur surface). |
+| `mood-sport` | `#5E8F12` | Point d'ambiance Sportif (3,88:1 sur bg, 3,56:1 sur surface). |
 
 **Carte**
 
@@ -108,7 +117,21 @@ Couleur des pastilles d'étape et des marqueurs, icône blanche dessus (D-004), 
 | Loisirs | `family-leisure` `#128A87` | activité (`activity`, `lightning`), spectacle (`event_venue`, `ticket`) | — |
 | Autre | `family-other` `#5F6B80` | autre (`other`, `map-pin`) | — |
 
-Point d'ambiance devant la ligne « ambiance · quartier » : Culture `plum-ink`, Nature `mood-nature`, Gastronomie `coral`, Shopping `violet-ink` ; les cinq autres ambiances n'ont pas encore de couleur (à définir). Le vert Nature a deux valeurs validées : `#4FA88B` pour le point d'ambiance (décoratif, le nom suit) et `#2A8A62` pour la pastille d'étape (icône blanche à 3:1).
+## Points d'ambiance
+
+Point de 8 px devant la ligne « ambiance · quartier » des cards (sur `surface`) et de la fiche (sur `bg`). Décoratif, le nom suit toujours ; chaque couleur tient quand même 3:1 sur les deux fonds. Neuf couleurs distinctes (écart minimal ΔE2000 11,5, distinctes aussi en deutéranopie et protanopie). Les quatre ambiances liées à une famille en reprennent la couleur ; Nature passe au vert de la famille `#2A8A62` (l'ancien `#4FA88B` était à 2,87:1), il ne reste qu'un vert Nature (D-016). Clés : `packages/shared` (moods), correspondance dans `mappings.moodDots`.
+
+| Ambiance | Token | Valeur | Contraste sur `bg` / `surface` |
+|---|---|---|---|
+| Culture | `plum-ink` | `#7A2A4A` | 9,30:1 / 8,53:1 |
+| Nature | `family-nature` | `#2A8A62` | 4,28:1 / 3,92:1 |
+| Shopping | `violet-ink` | `#5A3FA8` | 7,75:1 / 7,10:1 |
+| Gastronomie | `coral` | `#F2592A` | 3,37:1 / 3,09:1 |
+| Romantique | `mood-romantic` | `#D0405F` | 4,58:1 / 4,20:1 |
+| Insolite | `mood-unusual` | `#9A3FC0` | 5,46:1 / 5,00:1 |
+| Instagrammable | `mood-instagrammable` | `#BC3797` | 5,08:1 / 4,66:1 |
+| Détente | `mood-relax` | `#1F87B5` | 4,05:1 / 3,71:1 |
+| Sportif | `mood-sport` | `#5E8F12` | 3,88:1 / 3,56:1 |
 
 ## Pastilles sur photo
 
@@ -263,7 +286,6 @@ Le MVP est livré en clair. Les valeurs `dark` de `tokens.json` sont dérivées 
 | `green-soft` | `#E3F3EC` | `#17362B` |
 | `green-ink` | `#1F6B52` | `#8FD9BD` |
 | `badge-verified-bg` | `rgba(227, 243, 236, 0.86)` | `rgba(23, 54, 43, 0.86)` |
-| `mood-nature` | `#4FA88B` | `#5DBB9C` |
 | `coral` | `#F2592A` | `#FF7A4D` |
 | `coral-soft` | `#FFE4D9` | `#3B2218` |
 | `coral-ink` | `#A63D12` | `#FFB08F` |
@@ -273,6 +295,11 @@ Le MVP est livré en clair. Les valeurs `dark` de `tokens.json` sont dérivées 
 | `plum-ink` | `#7A2A4A` | `#E8A9C2` |
 | `violet-soft` | `#ECE7F8` | `#2C2648` |
 | `violet-ink` | `#5A3FA8` | `#C5B8F0` |
+| `mood-romantic` | `#D0405F` | `#E0607A` |
+| `mood-unusual` | `#9A3FC0` | `#B77EE0` |
+| `mood-instagrammable` | `#BC3797` | `#D867B4` |
+| `mood-relax` | `#1F87B5` | `#4FA7D6` |
+| `mood-sport` | `#5E8F12` | `#86B93A` |
 | `badge-premium-bg` | `rgba(20, 23, 31, 0.86)` | `rgba(44, 48, 57, 0.92)` |
 | `map-base` | `#F0EFEC` | `#1A1D22` |
 | `map-road` | `#FFFFFF` | `#2A2E36` |
