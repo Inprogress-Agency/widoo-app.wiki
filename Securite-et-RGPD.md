@@ -54,6 +54,24 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 
 Charte dans [Creation-et-Moderation](Creation-et-Moderation). Signalement d'un parcours pour contenu inapproprié disponible depuis la fiche (motif, traité dans A-02). Journal immuable des actions de modération.
 
+## Risques acceptés
+
+Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné dans cette section, et le [Design-Changelog](Design-Changelog) l'annonce. Une entrée par risque, au format suivant :
+
+```markdown
+### <Risque, en une ligne>
+- **Contexte :** …
+- **Raison de l'acceptation :** …
+- **PR :** [#N](https://github.com/Inprogress-Agency/widoo-app/pull/N)
+- **Accepté par :** …
+- **Date :** AAAA-MM-JJ
+- **Date de révision :** AAAA-MM-JJ
+```
+
+Aucun risque accepté à ce jour.
+
+Des risques résiduels sont déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision d'Ilan : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91), [#95](https://github.com/Inprogress-Agency/widoo-app/pull/95) à [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#110](https://github.com/Inprogress-Agency/widoo-app/pull/110) à [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
+
 ## Avant lancement
 
 Revue de sécurité sur commit figé, test de restauration, politique de confidentialité et CGU publiées, formulaire de contact RGPD, vérification des permissions demandées par l'app (position « quand l'app est utilisée » seulement, notifications, photos).
