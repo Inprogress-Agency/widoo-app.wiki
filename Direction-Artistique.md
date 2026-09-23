@@ -1,6 +1,6 @@
 # Direction artistique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 Les maquettes et le design system vivent dans Claude Design. Cette page fixe les intentions et les contraintes ; elle ne remplace pas les maquettes.
 
@@ -30,6 +30,28 @@ Style Mapbox personnalisé : fond clair désaturé, eau en bleu clair de la pale
 ## Composants à définir dans Claude Design
 
 Chips de filtre (défaut, actif, avec compteur), carte de résultat, en-tête de fiche, bloc d'infos clés, timeline, carte d'étape, bloc de vérification (« Vérifié il y a 12 jours · Toujours ouvert ? »), bandeau météo, bandeau d'alerte lieu signalé, feuille de connexion, éditeur d'étape, avertissements de cohérence, états vides.
+
+## Accessibilité — règles pour le code
+
+Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » (ticket #79). Elles s'appliquent à tout écran mobile ; le tableau des contrastes et des libellés de référence est sur le canevas Claude Design et dans [design/composants](design/composants/2026-09-23-composants.png).
+
+**Taille de texte (Dynamic Type, `fontScale`)**
+- Tout texte suit le réglage système (`allowFontScaling`, valeur par défaut). Aucune hauteur fixe sur un composant qui contient du texte : cards, boutons, bandeaux, lignes de liste prennent la hauteur de leur contenu ; un carrousel aligne ses cards sur la plus haute ; les tags passent sur deux rangées.
+- Plafond `maxFontSizeMultiplier={1.3}` sur les composants denses, posé dans les composants de base du design system : chips, barre d'onglets, étiquettes de marqueurs, compteur de filtres (reste rond, 26 px max), pilule de tri, pastilles sur photo (note, favori, Vérifié, Signature).
+- Deux reflows seulement, à partir de `PixelRatio.getFontScale() >= 1.3` (hook `useFontScale()`) : la tooltip de la carte se réduit au nom du parcours et à la note ; le résumé de parcours remonte « Voir le parcours » sous le titre et le créateur, l'étape, le prix et les tags passant en dessous. Rien d'autre ne branche sur `fontScale`.
+- Objectif de recette : 150 % (xxxLarge) sans troncature d'un texte essentiel (titre, prix, durée, distance, étape, messages d'état). Le placeholder de recherche peut se raccourcir en « Qu'est-ce qu'on fait ? ». Test : Réglages › Accessibilité › Taille du texte, curseur au maximum, avec et sans « Tailles plus grandes ».
+
+**Contrastes**
+- Texte ≥ 4,5:1, composants et icônes porteuses de sens ≥ 3:1 (WCAG 2.2). Sur gris chaud `#F6F5F1`, un lien ou un texte bleu utilise le bleu encre `#3A4FA8`, jamais `#4E74C8` (4,1:1). Contour d'un contrôle non coché : `#7F8A9C`.
+- Décoratifs, hors exigence : étoile jaune (la note est le chiffre), poignée de sheet, filets, squelettes.
+- Jamais d'information portée par la couleur seule : chip active = fond encre + coche ; étape = couleur + icône de catégorie ; favori = cœur plein ; Vérifié et Signature = pastille avec texte.
+
+**Lecteur d'écran (VoiceOver, TalkBack)**
+- Chaque contrôle a un libellé (`accessibilityLabel`) et un rôle (`accessibilityRole`) ; une icône seule est libellée, une icône décorative est masquée (`accessibilityElementsHidden`, `importantForAccessibility="no"`). États annoncés par `accessibilityState` (`selected`, `checked`, `disabled`, `busy`).
+- Une card est un seul élément accessible qui lit titre, ambiance, quartier, créateur, note, badges, prix, durée et distance, avec les actions « Ajouter aux favoris » et « Voir le profil du créateur » (`accessibilityActions`).
+- Messages d'état et chargements annoncés (`accessibilityLiveRegion="polite"` sur Android, `AccessibilityInfo.announceForAccessibility` sur iOS) ; la sheet est un élément `adjustable` dont les crans se changent au balayage vertical ; la tooltip est un dialogue qui reçoit le focus et se ferme par le geste d'échappement.
+- Zones tactiles ≥ 44 px : `hitSlop` sur les chips de 36 px et les petites pastilles.
+- Ordre de lecture : barre du haut, recherche, chips, carte (marqueurs dans l'ordre du carrousel), sheet, barre d'onglets ; la barre d'état iOS est ignorée.
 
 ## Logo
 
