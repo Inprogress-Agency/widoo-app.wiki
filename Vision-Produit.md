@@ -1,6 +1,6 @@
 # Vision produit
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 Source : document « WIDOO — Concept, Vision & UX Produit » (septembre 2026), condensé et complété.
 
@@ -18,7 +18,7 @@ Organiser une sortie demande aujourd'hui de combiner Instagram, TikTok, Google M
 
 Découverte + organisation + contextualisation. L'utilisateur gagne du temps, de la simplicité, des idées, une organisation optimisée et une meilleure connaissance de sa ville.
 
-Promesse : « Tu ne sais pas quoi faire ce week-end ? Widoo s'occupe de tout. »
+Promesse : « Vous ne savez pas quoi faire ce week-end ? Widoo s'occupe de tout. »
 
 ## Positionnement
 

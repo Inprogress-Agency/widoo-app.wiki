@@ -31,7 +31,7 @@ Ce wiki est la source unique de spécification du produit. Le code ne contient p
 | [API](API) | Contrat d'API du MVP |
 | [Securite-et-RGPD](Securite-et-RGPD) | Menaces, propriétés obligatoires, données personnelles |
 | [Analytics](Analytics) | Événements, KPI, hypothèses mesurées |
-| [Direction-Artistique](Direction-Artistique) | Palette, ton, références, interdits |
+| [Direction-Artistique](Direction-Artistique) | Tokens (`design/design-system/tokens.json`), couleurs, familles d'activité, pastilles, typographie, iconographie, ton, accessibilité |
 | [Roadmap](Roadmap) | Jalons v0.1 à v1.0 |
 | [Design-Changelog](Design-Changelog) | Journal des évolutions de spécification (passerelle vers les tickets) |
 

@@ -128,7 +128,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 
 ### E-17 — Premium
 - **Rôle :** présenter l'abonnement au moment où une limite est atteinte.
-- **Composants :** feuille en overlay ; raison contextuelle (« Tu as programmé 3 sorties ce mois-ci »), avantages (illimité, parcours Premium), prix mensuel et annuel (achat intégré Apple / Google), bouton d'achat, restaurer les achats, liens légaux.
+- **Composants :** feuille en overlay ; raison contextuelle (« Vous avez programmé 3 sorties ce mois-ci »), avantages (illimité, parcours Premium), prix mensuel et annuel (achat intégré Apple / Google), bouton d'achat, restaurer les achats, liens légaux.
 - **États :** achat en cours ; réussi (retour au contexte et exécution de l'action) ; échec ; déjà abonné (ne s'affiche jamais).
 
 ### E-08 — Mes parcours
@@ -141,7 +141,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 - **À venir (hors MVP) :** badges, niveau de contributeur.
 
 ### E-10 — Connexion
-- **Composants :** feuille en overlay ; Apple, Google, e-mail ; rappel de l'action en attente (« Connecte-toi pour enregistrer ce parcours ») ; CGU.
+- **Composants :** feuille en overlay ; Apple, Google, e-mail ; rappel de l'action en attente (« Connectez-vous pour enregistrer ce parcours ») ; CGU.
 - **États :** première connexion (prénom) ; erreur ; e-mail envoyé.
 
 ### E-11 — Éditeur de parcours (informations)

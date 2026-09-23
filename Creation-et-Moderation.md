@@ -100,4 +100,4 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 
 ## Notifications au créateur
 
-Publication, demande de modifications, refus, parcours à corriger, et chaque tranche de 10 programmations de son parcours (« 10 personnes ont programmé ta balade »). Push et e-mail selon préférences.
+Publication, demande de modifications, refus, parcours à corriger, et chaque tranche de 10 programmations de son parcours (« 10 personnes ont programmé votre balade »). Push et e-mail selon préférences.

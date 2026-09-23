@@ -1,35 +1,285 @@
 # Direction artistique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** #81
 
-Les maquettes et le design system vivent dans Claude Design. Cette page fixe les intentions et les contraintes ; elle ne remplace pas les maquettes.
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 23 septembre 2026 (entrées D-003 à D-014 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
-## Palette de travail
+Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
-| Rôle | Valeur | Usage |
+## `tokens.json`
+
+| Clé | Contenu |
+|---|---|
+| `color` | 49 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
+| `type` | Plus Jakarta Sans, 20 styles en trois groupes (Titres, Chiffres, Texte) |
+| `spacing`, `radius`, `size`, `shadow` | espacements, rayons, tailles de composants, ombre de la barre d'onglets |
+| `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton |
+
+## Principes
+
+- **Blanc, doux, photo.** Fond blanc pur, surfaces en gris chaud, photos grandes. Les surfaces se distinguent par leur couleur et leur rayon, jamais par une bordure.
+- **Une seule surface sombre, et rarement.** L'encre (`surface-strong`) est réservée à la chip active, à l'onglet actif, à la tooltip de la carte (troisième surface sombre, D-004), au bouton et à la pastille Premium (D-014) et à la pastille « Fin du parcours ». Rien d'autre n'est sombre.
+- **Une seule ombre.** `shadow-tabbar` sous la barre d'onglets flottante (D-003) ; tout le reste est à plat.
+- **Le parcours avant le lieu.** Une card ou une fiche montre d'abord ce qu'on va vivre (photo, titre, ambiance), puis ce qui rassure (budget en chiffre clé, durée, distance).
+- **Accessible par défaut.** Voir [Accessibilité](#accessibilité--règles-pour-le-code).
+
+## Couleurs (thème clair)
+
+Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont abandonnés, l'accent chaud est le corail du favori.
+
+**Fonds, texte et filets**
+
+| Token | Valeur | Usage |
 |---|---|---|
-| Bleu principal | `#5A7FCF` | actions, logo, sélection |
-| Fond | `#FAF9F6` | fonds d'écran, cartes |
-| Bleu clair | `#BFD7EA` | surfaces secondaires, eau sur la carte |
-| Accent chaud | à définir dans Claude Design | contraste, ambiance Gastronomie, marqueurs sélectionnés |
+| `bg` | `#FFFFFF` | Fond de tous les écrans, des sheets, de la fiche et de la barre d'onglets. Blanc pur (D-003). |
+| `surface` | `#F6F5F1` | Gris chaud : cards, disques de boutons, tuiles, encarts, champ de recherche dans la sheet, chips au repos dans la sheet, bouton secondaire « Programmer ». |
+| `surface-strong` | `#14171F` | Seule surface sombre, réservée à : chip active, onglet actif, tooltip de la carte, bouton et pastille Premium, pastille « Fin du parcours ». Rien d'autre. |
+| `ink` | `#14171F` | Texte principal, icônes, titres, chiffres. |
+| `muted` | `#5F6B80` | Texte secondaire : sous-titres, métadonnées, libellés de tuile, lignes d'état discrètes, icônes secondaires. 5,38:1 sur bg, 4,93:1 sur surface. |
+| `on-strong` | `#FFFFFF` | Texte et icônes posés sur surface-strong, blue (clair), une famille d'activité ou une photo voilée. |
+| `on-strong-muted` | `#D5D8E0` | Texte secondaire sur surface-strong (ligne d'étape ou « 4 étapes en 7 h » dans la tooltip). |
+| `line` | `#ECEBE7` | Filets : bord haut des barres collées, séparateurs de listes et d'avis. Décoratif. |
+| `handle` | `#D9DCE3` | Poignée des sheets. Décoratif. |
+| `skeleton` | `#E8E7E2` | Squelettes de chargement, fond du bouton désactivé « Aucun parcours ». |
+| `rail` | `#D0D4DC` | Pointillés de la timeline entre les étapes. Décoratif. |
+| `control-border` | `#7F8A9C` | Contour d'un radio ou d'une case non cochés (D-007 : #C3C8D3 échouait à 3:1). |
+| `control-border-disabled` | `#C3C8D3` | Contour d'un contrôle désactivé (tri par distance sans position). Composant inactif, hors exigence. |
+| `scrim` | `rgba(20, 23, 31, 0.40)` | Voile sous une sheet modale (filtres, tri). |
+| `photo-shade` | `rgba(20, 23, 31, 0.45)` | Haut du dégradé posé sur la photo de la fiche, pour la barre d'état blanche. |
+| `photo-veil` | `rgba(20, 23, 31, 0.62)` | Fond du compteur de photos « 1 / 6 » (blanc dessus : 5,03:1 au pire cas). |
 
-Une couleur complémentaire chaude est requise pour éviter une interface monochrome et donner de la personnalité. Chaque ambiance reçoit une couleur de chip cohérente avec la palette (la maquette utilise un orange pour Gastronomie).
+**Bleu (action)**
 
-## Ton
+| Token | Valeur | Usage |
+|---|---|---|
+| `blue` | `#4E74C8` | Action principale : boutons pleins (« C'est parti », « Voir N parcours »), liens sur bg, marqueur sélectionné, tracé du parcours, compteur de filtres, « Voir tout », anneaux de chargement. 4,51:1 sur bg ; jamais en texte sur surface (4,1:1). |
+| `on-blue` | `#FFFFFF` | Texte et icônes sur blue. |
+| `blue-on-strong` | `#5A7FCF` | Icône pleine de l'onglet actif, sur surface-strong. |
+| `blue-ink` | `#3A4FA8` | Texte bleu sur surface ou blue-soft : lien « Activer », « Voir le profil », suggestions « +12 », texte de la pastille Signature, initiale d'avatar (D-007). |
+| `blue-soft` | `#E4ECFA` | Fond d'avatar, fond de la pastille Signature (translucide sur photo). |
+
+**Accents et alerte**
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `coral` | `#F2592A` | Cœur du favori actif (3,37:1, composant). |
+| `amber` | `#F5B301` | Étoiles de note, soleil de la météo, couronne Premium. Icône seulement, jamais du texte (1,85:1 sur bg). |
+| `alert` | `#8C5A00` | Alerte « lieu signalé » : texte, icône triangle, point « ! » sur la pastille d'étape. 5,87:1 sur bg (D-014). |
+| `alert-soft` | `#FFF4D6` | Encadré d'alerte en tête d'une étape signalée (alert dessus : 5,36:1). |
+
+**Pastilles et chips d'ambiance**
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `badge-verified-bg` | `rgba(227, 243, 236, 0.86)` | Pastille Vérifié posée sur photo. Contraste mesuré sur le fond de pastille (règle D-007) : 5,57:1 ; 4,05:1 au pire cas sur une photo noire. |
+| `green-soft` | `#E3F3EC` | Fond de la chip Nature et de la pastille Vérifié. |
+| `green-ink` | `#1F6B52` | Texte vert : « Vérifié », « Ouvert », « Vérifié par N visiteurs », chip Nature. 6,40:1 sur bg. |
+| `badge-signature-bg` | `rgba(228, 236, 250, 0.86)` | Pastille Signature posée sur photo (parcours de l'équipe Widoo, D-014). Contraste mesuré sur le fond de pastille (règle D-007) : 6,17:1 ; 4,49:1 au pire cas sur une photo noire. |
+| `badge-premium-bg` | `rgba(20, 23, 31, 0.86)` | Pastille Premium posée sur photo : « Premium » en on-strong et couronne amber (D-014). |
+| `plum-soft` | `#F3E4EC` | Fond de la chip Culture. |
+| `plum-ink` | `#7A2A4A` | Texte de la chip Culture, point d'ambiance Culture. |
+| `violet-soft` | `#ECE7F8` | Fond de la chip Shopping (D-010). |
+| `violet-ink` | `#5A3FA8` | Texte de la chip Shopping (6,40:1 sur violet-soft). |
+| `coral-soft` | `#FFE4D9` | Fond de la chip Gastronomie. |
+| `coral-ink` | `#A63D12` | Texte de la chip Gastronomie. |
+| `mood-nature` | `#4FA88B` | Point d'ambiance Nature dans la ligne ambiance · quartier (décoratif, le nom suit). |
+
+**Carte**
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `map-base` | `#F0EFEC` | Fond de carte. |
+| `map-road` | `#FFFFFF` | Voirie. |
+| `map-park` | `#E2ECDF` | Parcs et jardins. |
+| `map-water` | `#C9DCEF` | Eau (Seine, canaux). |
+| `map-block` | `#E8E6E0` | Îlots bâtis. |
+| `map-label` | `#5F6B80` | Noms de quartiers en capitales (4,68:1 sur map-base). |
+
+## Familles d'activité
+
+Couleur des pastilles d'étape et des marqueurs, icône blanche dessus (D-004), identique dans les deux thèmes. La chip d'ambiance reprend la famille en teinte douce (Shopping `#5A3FA8` sur `#ECE7F8`, D-010).
+
+| Famille | Token | Catégories de lieu (`places.category`, icône) | Chip d'ambiance |
+|---|---|---|---|
+| Gastronomie | `family-food` `#F2592A` | restaurant (`restaurant`, `fork-knife`), café (`cafe`, `coffee`), bar (`bar`, `wine`), boulangerie (`bakery`, `bread`) | `coral-ink` sur `coral-soft` |
+| Culture | `family-culture` `#7A2A4A` | musée (`museum`, `bank`), galerie (`gallery`, `frame-corners`), monument (`monument`, `castle-turret`) | `plum-ink` sur `plum-soft` |
+| Nature | `family-nature` `#2A8A62` | parc (`park`, `tree`), point de vue (`viewpoint`, `mountains`), balade (`walk`, `person-simple-walk`) | `green-ink` sur `green-soft` |
+| Shopping | `family-shop` `#5A3FA8` | boutique (`shop`, `shopping-bag`) | `violet-ink` sur `violet-soft` |
+| Loisirs | `family-leisure` `#128A87` | activité (`activity`, `lightning`), spectacle (`event_venue`, `ticket`) | — |
+| Autre | `family-other` `#5F6B80` | autre (`other`, `map-pin`) | — |
+
+Point d'ambiance devant la ligne « ambiance · quartier » : Culture `plum-ink`, Nature `mood-nature`, Gastronomie `coral`, Shopping `violet-ink` ; les cinq autres ambiances n'ont pas encore de couleur (à définir). Le vert Nature a deux valeurs validées : `#4FA88B` pour le point d'ambiance (décoratif, le nom suit) et `#2A8A62` pour la pastille d'étape (icône blanche à 3:1).
+
+## Pastilles sur photo
+
+Hauteur 26 px, style `status`, plafonnées à 1,3 au texte dynamique. Le contraste d'une pastille se mesure sur son propre fond (règle D-007).
+
+| Pastille | Rendu | Sens |
+|---|---|---|
+| Vérifié | `green-ink` sur `badge-verified-bg`, sceau `seal-check` | lieux vérifiés par des visiteurs |
+| Signature | `blue-ink` sur `badge-signature-bg`, sans icône (plus de corail, D-014) | parcours créé par l'équipe Widoo |
+| Premium | « Premium » en blanc sur `badge-premium-bg` (encre à 86 %), couronne `crown-simple` pleine en `amber` | parcours réservé aux abonnés, de Widoo ou d'un utilisateur ; cumulable avec Signature |
+| Privé | `ink` sur `bg`, cadenas `lock-simple` | parcours privé, à la place de Vérifié et Signature |
+
+Sur une card, Premium se place à côté de la note en haut à gauche ; dans la fiche, après Signature. L'or n'est jamais du texte. Un parcours Premium ouvert sans abonnement : un seul bouton encre « Débloquer avec Premium », étapes 2 et suivantes verrouillées, encart Premium en gris chaud après les étapes ; sur la carte, ni tracé ni étapes, un départ encre à couronne et une tooltip « Parcours Premium, 4 étapes en 7 h » (D-014).
+
+## Typographie
+
+Police unique **Plus Jakarta Sans** (Google Fonts, licence OFL), fichiers 400 à 800 dans le design system (les chemins `type.fonts` de `tokens.json` sont relatifs à celui-ci) : 800 pour les titres et les chiffres, 700 pour les noms et les boutons, 500 et 400 pour le texte. Baloo 2 et Poppins sont abandonnées (D-003). Plus petit texte : `caption` 12 px, libellé de tuile. Pas de capitales hors des noms de quartiers sur la carte.
+
+| Style | Taille / interligne (px) | Graisse | Interlettrage | Usage |
+|---|---|---|---|---|
+| `title-xl` | 26 / 32 | 800 | -0.02em | Titre de la fiche, grand titre d'une liste (« À proximité »). |
+| `title-l` | 22 / 28 | 800 | -0.02em | Titre d'une sheet modale (« Filtres »). |
+| `title-m` | 20 / 26 | 800 | -0.01em | Titre de section de la fiche (« Les étapes », « Avis »). |
+| `title-s` | 17 / 22 | 800 | -0.01em | Titre de section de la sheet, groupe de filtres, salutation, titre d'un message d'état. |
+| `title-card` | 16 / 21 | 800 | -0.01em | Titre de card (deux lignes au plus), titre de la barre du haut compacte. |
+| `number-l` | 20 / 24 | 800 | -0.02em | Chiffre clé du budget sur la card (« 40 € »), unité en label à côté. |
+| `number-m` | 17 / 22 | 800 | -0.01em | Valeur des tuiles d'infos de la fiche. |
+| `number-s` | 13 / 18 | 800 |  | Note en pastille, compteur de filtres, étiquette de durée des marqueurs. |
+| `item` | 16 / 21 | 700 |  | Nom d'étape, ligne de résultat de recherche. |
+| `button-l` | 16 / 20 | 700 |  | Bouton principal de 52 px (panneau de filtres). |
+| `button` | 15 / 20 | 700 |  | Boutons de 48 px (barre de la fiche, « Voir le parcours »). 600 pour le bouton d'un message d'état. |
+| `body` | 15 / 22 | 400 |  | Description, saisie, avis. |
+| `body-medium` | 15 / 20 | 500 |  | Lignes de liste et d'options (« En pratique », tri). |
+| `body-s` | 14 / 20 | 500 |  | Sous-titres, lignes de détail d'étape, ambiance · quartier dans la fiche. |
+| `tab` | 14 / 20 | 500 |  | Libellé de l'onglet actif. |
+| `label` | 13 / 18 | 500 |  | Chips, métadonnées, tags, trajets, créateur « Par Widoo ». |
+| `label-strong` | 13 / 18 | 700 |  | Heures et durées de la timeline, liens discrets. |
+| `status` | 13 / 18 | 600 |  | Lignes d'état discrètes, pastilles sur photo (Vérifié, Signature, Premium, Privé). |
+| `caption` | 12 / 16 | 500 |  | Libellé sous la valeur d'une tuile. Plus petit texte autorisé (plafond 1,3). |
+| `map-label` | 13 / 16 | 800 | 0.1em, capitales | Noms de quartiers sur la carte (map-label). |
+
+## Formes et tailles
+
+Rayons :
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `radius-thumb` | 10px | Vignette photo de 48 px dans la tooltip. |
+| `radius-photo` | 12px | Photo dans une card, photo d'étape dépliée, encadré d'alerte, conseil du créateur. |
+| `radius-block` | 16px | Tooltip de la carte, tuiles d'infos, encarts (créateur, Premium). |
+| `radius-card` | 18px | Cards de parcours, marqueur photo de la carte. |
+| `radius-sheet` | 24px | Haut des sheets et de la feuille de la fiche. |
+| `radius-pill` | 999px | Boutons, chips, pastilles, disques, barre d'onglets, champ de recherche. |
+
+Espacements :
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `space-4` | 4px | Écart icône-texte serré, marge sous un titre. |
+| `space-6` | 6px | Écart icône-texte dans une chip, entre pastilles sur photo. |
+| `space-8` | 8px | Entre chips, entre boutons d'une barre, entre lignes d'un détail. |
+| `space-10` | 10px | Entre cards d'un carrousel, entre deux boutons de la barre collée. |
+| `space-12` | 12px | Entre cards d'une liste, padding vertical de la barre collée. |
+| `space-16` | 16px | Marge d'écran, padding d'un encart. |
+| `space-18` | 18px | Entre les blocs du haut de la fiche. |
+| `space-20` | 20px | Padding haut de la feuille de la fiche. |
+| `space-24` | 24px | Entre sections de la fiche. |
+| `space-28` | 28px | Entre groupes du panneau de filtres. |
+| `space-32` | 32px | Respiration avant une section isolée. |
+
+Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 px par `hitSlop`) :
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `touch-min` | 44px | Zone tactile minimale (hitSlop sur les chips de 36 px et les petites pastilles). |
+| `chip-h` | 36px | Hauteur d'une chip (D-004). |
+| `badge-h` | 26px | Hauteur d'une pastille sur photo, étiquette de durée des marqueurs. |
+| `button-h` | 48px | Bouton courant (barre de la fiche, messages d'état). |
+| `button-l-h` | 52px | Bouton principal du panneau de filtres, éléments de la barre d'onglets. |
+| `disc` | 44px | Bouton rond (fermer, partager, favori, filtres). |
+| `disc-s` | 34px | Favori posé sur la photo d'une card. |
+| `avatar-s` | 22px | Avatar ou logo de la ligne créateur. |
+| `avatar-m` | 32px | Initiale d'un avis. |
+| `avatar-l` | 44px | Logo ou avatar de l'encart créateur. |
+| `step-dot` | 28px | Pastille d'étape (carte et timeline). |
+| `step-dot-active` | 34px | Pastille d'étape tapée, départ d'un parcours Premium sans abonnement. |
+| `marker` | 56px | Marqueur photo de la carte (liseré blanc de 3 px). |
+| `marker-active` | 68px | Marqueur sélectionné (liseré blue). |
+| `thumb` | 48px | Vignette de la tooltip. |
+| `tooltip-w` | 260px | Largeur de la tooltip de la carte. |
+| `card-w` | 270px | Card de carrousel (hauteur 348). |
+| `card-h` | 348px | Hauteur de la card de carrousel. |
+| `card-list-w` | 358px | Card de liste « Voir tout » (hauteur 388, tag public en plus). |
+| `card-list-h` | 388px | Hauteur de la card de liste. |
+| `sheet-rest` | 120px | Partie visible de la sheet au repos, au-dessus de la barre d'onglets. |
+| `hero-h` | 380px | Photo de tête de la fiche. |
+
+Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets blanche flottante uniquement.
+
+## Iconographie
+
+**Phosphor 2** (`phosphor-react-native`), style Regular ; Fill pour l'onglet actif, le favori actif et la couronne Premium. Un seul jeu. Les maquettes dessinent des tracés proches, le code utilise les noms de `mappings.uiIcons`, `mappings.placeCategories` et `mappings.filterIcons`.
+
+- Une icône par valeur de filtre, sauf Budget et Durée (montants et heures en texte). Publics : Solo `user`, Couple `heart`, Famille `users`, Entre amis `users-three`, Dog friendly `paw-print`, Kids friendly `balloon`. Transports : À pied `person-simple-walk`, Vélo `bicycle`, Métro `subway`, Voiture `car`. Ambiances : Culture `bank`, Nature `tree`, Shopping `shopping-bag`, Gastronomie `fork-knife`, Romantique `flower-tulip`, Insolite `sparkle`, Instagrammable `camera`, Détente `armchair`, Sportif `barbell`. Conditions : Sans réservation `calendar-slash`, Accessible PMR `wheelchair`, Intérieur `house`, Extérieur `park`, Beau temps `sun`, Jour de pluie `cloud-rain`.
+- Culture, Nature, Shopping et Gastronomie reprennent l'icône et la teinte de leur famille.
+- Extérieur prend un banc (`park`) : le soleil est réservé à la météo et à Beau temps (D-010).
+- La couronne (Premium), le sceau (Vérifié) et l'étincelle (Insolite) ne se remplacent jamais l'une par l'autre.
+
+## Ton et rédaction
 
 Moderne, accessible, chaleureux, lifestyle, urbain, premium sans être luxueux, visuel sans être décoratif. Éditorial et émotionnel dans la présentation des parcours : photos grandes, titres qui donnent envie, descriptions qui racontent.
 
+- **On vouvoie** (décision d'Ilan, 2026-09-23) : « Élargissez la zone », « Débloquez les 3 autres étapes », « Connectez-vous pour enregistrer ce parcours ».
+- Phrases courtes, verbes d'action. Une erreur dit ce qui s'est passé et quoi faire, sans s'excuser.
+- Pas de point médian « · » en interface, sauf dans la ligne « ambiance · quartier » des cards et de la fiche. Ailleurs : retour à la ligne, parenthèses, valeur alignée à droite.
+- Formats : heures `10:00` ; durées « 7 h », « 2 h 30 », « 45 min » ; distances « 1,1 km » ; budget « 40 € » avec « par pers. » en petit, « Gratuit pour tous ».
+- Widoo trouve des zones et des parcours, jamais une adresse ni un lieu isolé : « Rechercher une zone ou un parcours ».
+
 ## Interdits
 
-Look agence de voyage, guide touristique institutionnel, application de randonnée, réseau social générique, SaaS ou dashboard (pour l'app mobile ; l'admin web peut être sobre et fonctionnel).
+Look agence de voyage, guide touristique institutionnel, application de randonnée, réseau social générique, SaaS ou dashboard (pour l'app mobile ; l'admin web peut être sobre et fonctionnel). Pas de dégradé dans l'interface (hors voile de lisibilité sur photo), pas d'illustration générique, pas d'emoji comme icône.
 
 ## Carte
 
-Style Mapbox personnalisé : fond clair désaturé, eau en bleu clair de la palette, voirie discrète, noms de quartiers en capitales légères, aucun POI tiers (les seuls marqueurs sont ceux de Widoo). Marqueurs : vignette photo arrondie avec pointe, étiquette de durée en dessous, état sélectionné agrandi avec bordure principale.
+Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18 avec étiquette de durée, 68 px et liseré `blue` une fois sélectionnés ; au tap, tooltip encre de 260 px, tracé `blue` et pastilles d'étape par famille (D-004).
 
-## Composants à définir dans Claude Design
+## Thème sombre (proposition, non validé)
 
-Chips de filtre (défaut, actif, avec compteur), carte de résultat, en-tête de fiche, bloc d'infos clés, timeline, carte d'étape, bloc de vérification (« Vérifié il y a 12 jours · Toujours ouvert ? »), bandeau météo, bandeau d'alerte lieu signalé, feuille de connexion, éditeur d'étape, avertissements de cohérence, états vides.
+Le MVP est livré en clair. Les valeurs `dark` de `tokens.json` sont dérivées des mêmes rôles pour préparer l'après-MVP ; aucune maquette ne les utilise et elles seront revues sur planche avant tout usage. Mêmes rôles, pas d'inversion ; familles d'activité et ambre inchangés ; contrastes texte ≥ 4,5:1 vérifiés sur `bg` et `surface` sombres.
+
+| Token | Clair | Sombre (proposition) |
+|---|---|---|
+| `bg` | `#FFFFFF` | `#111318` |
+| `surface` | `#F6F5F1` | `#1B1D23` |
+| `surface-strong` | `#14171F` | `#2C3039` |
+| `ink` | `#14171F` | `#F2F1ED` |
+| `muted` | `#5F6B80` | `#A1A9B8` |
+| `on-strong-muted` | `#D5D8E0` | `#C9CDD6` |
+| `line` | `#ECEBE7` | `#2A2D34` |
+| `handle` | `#D9DCE3` | `#3B3F49` |
+| `skeleton` | `#E8E7E2` | `#2A2C32` |
+| `rail` | `#D0D4DC` | `#454A55` |
+| `control-border` | `#7F8A9C` | `#8E97A8` |
+| `control-border-disabled` | `#C3C8D3` | `#4B505B` |
+| `scrim` | `rgba(20, 23, 31, 0.40)` | `rgba(0, 0, 0, 0.55)` |
+| `blue` | `#4E74C8` | `#7C9BE0` |
+| `on-blue` | `#FFFFFF` | `#0F1115` |
+| `blue-on-strong` | `#5A7FCF` | `#8FA9E3` |
+| `blue-ink` | `#3A4FA8` | `#A9BEEE` |
+| `blue-soft` | `#E4ECFA` | `#25324F` |
+| `badge-signature-bg` | `rgba(228, 236, 250, 0.86)` | `rgba(37, 50, 79, 0.94)` |
+| `green-soft` | `#E3F3EC` | `#17362B` |
+| `green-ink` | `#1F6B52` | `#8FD9BD` |
+| `badge-verified-bg` | `rgba(227, 243, 236, 0.86)` | `rgba(23, 54, 43, 0.86)` |
+| `mood-nature` | `#4FA88B` | `#5DBB9C` |
+| `coral` | `#F2592A` | `#FF7A4D` |
+| `coral-soft` | `#FFE4D9` | `#3B2218` |
+| `coral-ink` | `#A63D12` | `#FFB08F` |
+| `alert` | `#8C5A00` | `#F2C14E` |
+| `alert-soft` | `#FFF4D6` | `#3A2E10` |
+| `plum-soft` | `#F3E4EC` | `#3A1F2B` |
+| `plum-ink` | `#7A2A4A` | `#E8A9C2` |
+| `violet-soft` | `#ECE7F8` | `#2C2648` |
+| `violet-ink` | `#5A3FA8` | `#C5B8F0` |
+| `badge-premium-bg` | `rgba(20, 23, 31, 0.86)` | `rgba(44, 48, 57, 0.92)` |
+| `map-base` | `#F0EFEC` | `#1A1D22` |
+| `map-road` | `#FFFFFF` | `#2A2E36` |
+| `map-park` | `#E2ECDF` | `#1E2A23` |
+| `map-water` | `#C9DCEF` | `#1B2A3B` |
+| `map-block` | `#E8E6E0` | `#22252B` |
+| `map-label` | `#5F6B80` | `#A1A9B8` |
 
 ## Accessibilité — règles pour le code
 
@@ -56,7 +306,7 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 
 ## Logo
 
-Logo « W » validé ([logo.png](concept/logo.png)), déclinaison horizontale « widoo » avec pictogramme, comme sur la maquette. Icône d'app à produire en 1024 px, sans transparence.
+Logo « W » validé ([logo.png](concept/logo.png)), déclinaison horizontale « widoo » avec pictogramme. Il n'apparaît pas dans l'interface (plus d'en-tête logo, D-003), sauf comme avatar des parcours de l'équipe (« Par Widoo ») et sur l'icône d'app, à produire en 1024 px sans transparence.
 
 ## Références de ton (non de copie)
 
