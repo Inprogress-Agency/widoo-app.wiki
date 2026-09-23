@@ -11,11 +11,13 @@ Les libellés ci-dessous sont des valeurs d'affichage. Les clés techniques (en 
 | Groupe | Clé | Valeurs (clé → libellé) | Type |
 |---|---|---|---|
 | Public | `audiences` | `solo` Solo · `couple` Couple · `family` Famille · `friends` Entre amis · `dog_friendly` Dog friendly · `kids_friendly` Kids friendly | multi-valeurs par parcours |
-| Budget | `budget` | `free` Gratuit · `low` Petit budget · `medium` Moyen · `premium` Premium | une valeur, dérivée du budget calculé |
-| Durée | `duration` | `1_2h` 1 à 2 h · `half_day` Demi-journée · `full_day` Journée · `weekend` Week-end | une valeur, dérivée de la durée calculée |
+| Budget par personne | `budget` | `free` Gratuit · `low` Jusqu'à 25 € · `medium` 25 à 70 € · `premium` Plus de 70 € | une valeur, dérivée du budget calculé |
+| Durée | `duration` | `1_2h` Jusqu'à 2 h 30 · `half_day` 2 h 30 à 5 h · `full_day` 5 à 12 h · `weekend` Plus de 12 h | une valeur, dérivée de la durée calculée |
 | Déplacement | `transport` | `walk` À pied · `bike` Vélo · `metro` Métro · `car` Voiture | une valeur principale, valeurs secondaires possibles |
 | Ambiance | `moods` | `culture` Culture · `nature` Nature · `shopping` Shopping · `food` Gastronomie · `romantic` Romantique · `unusual` Insolite · `instagrammable` Instagrammable · `relax` Détente · `sport` Sportif | multi-valeurs |
 | Conditions | `conditions` | `no_booking` Sans réservation · `wheelchair` Accessible PMR · `indoor` Intérieur · `outdoor` Extérieur · `sunny` Beau temps · `rainy` Jour de pluie | multi-valeurs, certaines dérivées |
+
+Budget et durée s'affichent en montants et en heures (D-010) : « Premium » est réservé à l'abonnement et « Journée » n'est plus employé. Chaque valeur a une icône dans les chips (sauf Budget et Durée), listée dans [Ecrans › E-03](Ecrans#e-03--filtres-complets).
 
 Seuils de dérivation (modifiables en configuration serveur, pas en dur dans l'app) :
 
@@ -34,17 +36,17 @@ Seuils de dérivation (modifiables en configuration serveur, pas en dur dans l'a
 
 ## Chips rapides de l'accueil
 
-Une seule rangée défilante de chips de 36 px sous la recherche (le bouton filtres est intégré à la pilule de recherche, avec le compteur de filtres actifs) : Gratuit, puis les publics (Couple, Solo, Famille, Entre amis), puis Extérieur, puis les ambiances. La durée se règle dans le panneau de filtres (E-03). La météo n'est plus une chip : elle s'affiche dans la ligne de position de la barre du haut et pilote la section « Parfait sous ce soleil » (D-004). L'ordre peut être réorganisé plus tard selon l'usage mesuré (voir [Analytics](Analytics)).
+Une seule rangée défilante de chips de 36 px sous la recherche (le bouton filtres est intégré à la pilule de recherche, avec le compteur de filtres actifs) : Gratuit, puis les publics (Couple, Solo, Famille, Entre amis), puis Extérieur (icône banc), puis les ambiances. Quand des filtres sont appliqués depuis E-03, les filtres actifs passent en tête de la rangée ; un tap sur une chip active la retire. La durée se règle dans le panneau de filtres (E-03). La météo n'est plus une chip : elle s'affiche dans la ligne de position de la barre du haut et pilote une section de la sheet (voir « Section météo » ci-dessous, D-004, D-010). L'ordre peut être réorganisé plus tard selon l'usage mesuré (voir [Analytics](Analytics)).
 
-## Suggestion météo
+## Section météo
 
-Sur l'accueil, un bandeau contextuel dérivé de la météo du jour à Paris (prévision à l'heure de consultation ou pour l'après-midi si le matin est passé) :
+Pas de bandeau ni de filtre appliqué automatiquement (D-004, D-010). La météo du jour à Paris (prévision à l'heure de consultation, ou pour l'après-midi si le matin est passé) s'affiche dans la ligne de position de la barre du haut (icône et température) et pilote une section de la sheet de l'accueil, toujours placée en deuxième, après « À proximité » :
 
-- Pluie ou forte probabilité de pluie : « Il pleut aujourd'hui : N parcours à l'abri » → applique `rainy`.
-- Beau temps : « Grand soleil : N parcours en plein air » → applique `sunny`.
-- Sinon, pas de bandeau.
+- Pluie ou forte probabilité de pluie : « À l'abri de la pluie · Intérieur · pluie cet après-midi », parcours `rainy` (majorité intérieure ou abritée).
+- Beau temps : « Parfait sous ce soleil · Extérieur · 22 °C », parcours `sunny`.
+- Sinon, pas de section météo.
 
-Source : Open-Meteo (gratuit, sans clé), appelé côté API et mis en cache 30 minutes. Le bandeau est fermable pour la session.
+La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre la liste de ses parcours (E-04). Source : Open-Meteo (gratuit, sans clé), appelé côté API et mis en cache 30 minutes.
 
 ## Recherche par zone
 
@@ -56,9 +58,10 @@ Source : Open-Meteo (gratuit, sans clé), appelé côté API et mis en cache 30 
 
 ## Recherche textuelle
 
-- Priorité au géographique : adresse, quartier, arrondissement, ville (Mapbox Geocoding, pays FR, langue fr).
+- Priorité aux zones : quartier, arrondissement, station, ville (Mapbox Geocoding, pays FR, langue fr, types limités aux zones et aux stations). Widoo cherche des parcours dans une zone : ni adresse ni point d'intérêt, aucune épingle de lieu sur la carte (D-010).
+- Chaque zone proposée affiche son nombre de parcours.
 - Secondairement, les parcours dont le titre ou les tags correspondent (recherche `ILIKE` puis `pg_trgm` si besoin de tolérance).
-- La sélection d'un résultat géographique recentre la carte et lance la recherche dans la zone.
+- La sélection d'une zone recentre la carte sur la zone (environ 3 km) et lance la recherche dans la zone ; la zone s'affiche dans la pilule de recherche et entre dans les recherches récentes (stockées sur le téléphone, 10 au plus).
 
 ## Recommandation « autour de moi »
 
