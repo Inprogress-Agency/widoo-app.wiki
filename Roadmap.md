@@ -68,7 +68,7 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 
 ### Epic — Freemium
 
-- Appliquer les quotas gratuits et les parcours signature dans l'API
+- Appliquer les quotas gratuits et les parcours Premium dans l'API
 - Brancher RevenueCat et construire l'écran Premium (E-17) — attend la maquette
 
 ### Epic — Programmer, partir et noter
