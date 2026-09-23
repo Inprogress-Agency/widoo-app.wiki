@@ -17,7 +17,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
 | Analytics | Branché dès le premier jour |
 | Back-office | Dashboard admin web : modération, gestion des lieux et des parcours, signalements. Moins urgent, cadré dans le MVP mais livré en dernier jalon avant lancement |
-| Monétisation | Freemium dès le MVP, modèle « consulter libre, agir limité » : tout le catalogue est consultable ; le gratuit est limité en programmations et favoris ; Premium illimité avec accès aux parcours signature. Affiliation préparée dans le schéma, non activée |
+| Monétisation | Freemium dès le MVP, modèle « consulter libre, agir limité » : tout le catalogue est consultable ; le gratuit est limité en programmations et favoris ; Premium illimité avec accès aux parcours Premium (Widoo ou utilisateurs ; Signature = parcours de l'équipe Widoo, gratuits ou Premium, D-014). Affiliation préparée dans le schéma, non activée |
 | Accueil | Carte plein écran, résultats dans une bottom sheet organisée en sections, chacune avec « Voir tout » vers sa liste complète (E-01, E-04) ; pas de vue liste séparée ni de bascule carte / liste (révisé le 2026-09-22, entrée D-003 du [Design-Changelog](Design-Changelog)). Ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable (voir [Filtres-et-Recherche](Filtres-et-Recherche#recommandation--autour-de-moi-)) |
 | Notation | Note sur 5 et commentaire facultatif à la fin d'un parcours réalisé ; moyenne affichée et utilisée par la recommandation |
 | Vérification | À chaque étape cochée pendant le Go, puis récapitulatif en fin de parcours pour les étapes non renseignées |
@@ -54,7 +54,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Freemium
 - Gratuit : catalogue entier consultable, 3 programmations par mois, 10 favoris, création et vérification libres.
-- Premium (abonnement mensuel ou annuel par achat intégré) : programmations et favoris illimités, accès aux parcours signature Widoo.
+- Premium (abonnement mensuel ou annuel par achat intégré) : programmations et favoris illimités, accès aux parcours Premium.
 - Écran de présentation Premium au moment où une limite est atteinte, jamais avant.
 
 ### Création et modération

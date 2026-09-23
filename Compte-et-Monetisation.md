@@ -13,11 +13,11 @@ Consultation intégrale sans compte. Le compte est le prix de l'engagement, jama
 | Carte, recherche, filtres, météo | oui | oui |
 | Fiche parcours complète, timeline, étapes | oui | oui |
 | Partager un parcours (lien) | oui | oui |
-| Ouvrir dans Google Maps depuis la fiche | oui (sans suivi) | oui |
+| Ouvrir dans Google Maps | pas depuis la fiche ; lancement sans compte à décider avec E-07 (D-014) | une fois le parcours lancé (E-07) |
 | Favoris | — | 10 en gratuit, illimité en Premium |
 | Programmer, notifications | — | 3 par mois calendaire en gratuit, illimité en Premium |
 | Go avec suivi, notation, historique | — | oui |
-| Parcours signature (`access = premium`) | consultation | Programmer et Go en Premium |
+| Parcours Premium (`access = premium`) | fiche sans le détail des étapes 2 et suivantes (D-014) | idem en gratuit ; fiche complète, Programmer et Go en Premium |
 | Créer un parcours | — | oui |
 | Confirmer ou signaler un lieu | — | oui |
 | Profil public de créateur | consultation | oui |
@@ -42,7 +42,7 @@ Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provi
 | Catalogue, fiches, recherche, filtres | tout | tout |
 | Favoris | 10 | illimité |
 | Programmations | 3 par mois calendaire | illimité |
-| Parcours signature Widoo | consultables, non programmables | programmables |
+| Parcours Premium (Widoo ou utilisateurs) | fiche sans le détail des étapes 2 et suivantes, non programmables | complets et programmables |
 | Création, vérification, notation | oui | oui |
 
 - Abonnement mensuel et annuel par achat intégré (Apple et Google l'imposent pour du contenu numérique). Gestion via RevenueCat pour ne pas réimplémenter les reçus, les renouvellements et la restauration ; l'API reçoit les webhooks RevenueCat et met à jour `users.plan` et `plan_expires_at`.
@@ -50,7 +50,7 @@ Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provi
 - L'écran Premium (E-17) n'apparaît qu'au moment où une limite est atteinte, avec la raison. Aucune relance push au MVP.
 - Compteurs : `users.monthly_plans_count` réinitialisé le 1er du mois (ou calculé à la volée sur `planned_routes`), favoris comptés en base. Les limites sont dans `settings`.
 - Un utilisateur qui repasse en gratuit garde ses favoris existants au-delà de 10 mais ne peut plus en ajouter.
-- Parcours signature : `routes.access = premium`, créés par l'équipe uniquement, badge « Signature » sur les cards ; objectif 5 à 10 au lancement.
+- Signature et Premium sont deux notions distinctes (D-014, précision d'Ilan) : Signature = tout parcours créé par l'équipe Widoo (auteur au rôle `editor`), badge bleu ; Premium = parcours réservé aux abonnés, `routes.access = premium`, badge encre à couronne dorée, qu'il soit de Widoo ou d'un utilisateur. Un Signature peut être gratuit ou Premium. Règle d'attribution de `access = premium` à définir (nombre d'étapes, choix manuel de l'équipe) ; objectif initial de 5 à 10 Signature au lancement conservé. Sans abonnement : l'étape 1 est complète, les suivantes se réduisent à l'heure, la catégorie, la durée et le trajet à pied ; ni nom, ni lieu, ni coordonnées, ni conseil, ni tracé, dans la fiche comme sur la carte (départ seul). Le filtrage se fait dans l'API, pas seulement dans l'app ; le paywall E-17 s'ouvre depuis « Débloquer avec Premium » et l'encart de la fiche.
 
 ### Préparé, non activé
 

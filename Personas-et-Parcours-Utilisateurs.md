@@ -88,7 +88,7 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 
 ### PU-09 — Passer en Premium
 
-1. Quatrième programmation du mois, ou onzième favori, ou Programmer sur un parcours signature : `E-17` s'ouvre avec la raison.
+1. Quatrième programmation du mois, ou onzième favori, ou Programmer sur un parcours Premium : `E-17` s'ouvre avec la raison.
 2. Choix mensuel ou annuel, achat intégré Apple ou Google, confirmation du store.
 3. Le webhook RevenueCat met le compte à jour ; l'action initiale s'exécute sans nouvelle manipulation.
 4. Le profil affiche l'abonnement et renvoie vers le store pour le gérer.

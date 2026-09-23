@@ -19,7 +19,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/users/:id/profile` | Profil public : avatar, prénom, membre depuis, note moyenne, parcours publiés (cards). 404 si `is_public = false` |
 | GET | `/routes/:id/ratings` | Avis visibles, paginés |
 | GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres. `breakdown=all_but_one` ajoute `without` : le nombre de parcours obtenu en retirant chaque filtre actif pris isolément, groupe par groupe et jamais valeur par valeur, pour les suggestions du zéro résultat de E-03 (D-010) |
-| GET | `/routes/:id` | Fiche complète (étapes, lieux, horaires du jour, `computed`, vérification). `?token=` pour un parcours privé |
+| GET | `/routes/:id` | Fiche complète (étapes, lieux, horaires du jour, `computed`, vérification, lieux signalés). `?token=` pour un parcours privé. Parcours `access = premium` pour un appelant non abonné : étape 1 complète, étapes suivantes réduites à heure, catégorie, durée et trajet, sans lieu, coordonnées ni conseil, et pas de tracé (D-014). Parcours retiré : `410` avec la date du retrait |
 | GET | `/routes/:id/timeline` | Query `startsAt=` : timeline recalculée et conflits |
 | GET | `/geocode` | Query `q=`, proxy Mapbox Geocoding restreint FR, avec cache |
 | GET | `/weather/today` | Query `city=paris` : `{ condition: 'rainy'|'sunny'|'neutral', label }` |
@@ -42,7 +42,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/me/favorites` | |
 | PUT / DELETE | `/me/favorites/:routeId` | 402 `quota_exceeded` au-delà de la limite gratuite |
 | GET | `/me/planned` | Query `status=` |
-| POST | `/me/planned` | `{ routeId, startsAt }` → programmation avec timeline et checklist. 402 `quota_exceeded` ou `premium_required` (parcours signature) |
+| POST | `/me/planned` | `{ routeId, startsAt }` → programmation avec timeline et checklist. 402 `quota_exceeded` ou `premium_required` (parcours Premium) |
 | POST | `/me/planned/:id/rating` | `{ rating, comment? }` ; exige un Go terminé ; crée ou met à jour `route_ratings` |
 | PATCH | `/me/planned/:id` | `startsAt`, `checklist`, `status` (`in_progress`, `completed`, `cancelled`), `personalNote` |
 | POST | `/me/planned/:id/steps/:stepId/done` | Coche une étape (Go) ; corps facultatif `{ signal: { kind, reason?, comment? } }` pour la vérification sur place |
