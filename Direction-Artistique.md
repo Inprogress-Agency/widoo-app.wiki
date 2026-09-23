@@ -33,13 +33,14 @@ Chips de filtre (défaut, actif, avec compteur), carte de résultat, en-tête de
 
 ## Accessibilité — règles pour le code
 
-Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » (ticket #79). Elles s'appliquent à tout écran mobile ; le tableau des contrastes et des libellés de référence est sur le canevas Claude Design et dans [design/composants](design/composants/2026-09-23-composants.png).
+Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » (ticket #79). Elles s'appliquent à tout écran mobile ; le tableau des contrastes et des libellés de référence est sur le canevas Claude Design et dans [design/composants](design/composants/2026-09-23-composants.png) ; celui de la recherche et des filtres dans [design/composants](design/composants/2026-09-23-controle-accessibilite-recherche-filtres.png) (ticket #70).
 
 **Taille de texte (Dynamic Type, `fontScale`)**
 - Tout texte suit le réglage système (`allowFontScaling`, valeur par défaut). Aucune hauteur fixe sur un composant qui contient du texte : cards, boutons, bandeaux, lignes de liste prennent la hauteur de leur contenu ; un carrousel aligne ses cards sur la plus haute ; les tags passent sur deux rangées.
 - Plafond `maxFontSizeMultiplier={1.3}` sur les composants denses, posé dans les composants de base du design system : chips, barre d'onglets, étiquettes de marqueurs, compteur de filtres (reste rond, 26 px max), pilule de tri, pastilles sur photo (note, favori, Vérifié, Signature).
 - Deux reflows seulement, à partir de `PixelRatio.getFontScale() >= 1.3` (hook `useFontScale()`) : la tooltip de la carte se réduit au nom du parcours et à la note ; le résumé de parcours remonte « Voir le parcours » sous le titre et le créateur, l'étape, le prix et les tags passant en dessous. Rien d'autre ne branche sur `fontScale`.
-- Objectif de recette : 150 % (xxxLarge) sans troncature d'un texte essentiel (titre, prix, durée, distance, étape, messages d'état). Le placeholder de recherche peut se raccourcir en « Qu'est-ce qu'on fait ? ». Test : Réglages › Accessibilité › Taille du texte, curseur au maximum, avec et sans « Tailles plus grandes ».
+- Objectif de recette : 150 % (xxxLarge) sans troncature d'un texte essentiel (titre, prix, durée, distance, étape, messages d'état). Le placeholder de recherche peut se raccourcir en « Qu'est-ce qu'on fait ? » sur l'accueil et en « Zone ou parcours » dans la recherche (E-02).
+- Deux actions côte à côte (« Réinitialiser » + bouton principal du panneau de filtres) : rangée en `flexWrap: 'wrap-reverse'`, bouton `flexBasis: 220` ; à grande taille le bouton passe au-dessus en pleine largeur, sans branche sur `fontScale` (ce n'est pas un reflow au sens de la règle ci-dessus). Test : Réglages › Accessibilité › Taille du texte, curseur au maximum, avec et sans « Tailles plus grandes ».
 
 **Contrastes**
 - Texte ≥ 4,5:1, composants et icônes porteuses de sens ≥ 3:1 (WCAG 2.2). Sur gris chaud `#F6F5F1`, un lien ou un texte bleu utilise le bleu encre `#3A4FA8`, jamais `#4E74C8` (4,1:1). Contour d'un contrôle non coché : `#7F8A9C`.
