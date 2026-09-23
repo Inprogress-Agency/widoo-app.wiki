@@ -18,7 +18,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/routes/search` | Parcours dans une zone avec filtres. Query : `bbox=w,s,e,n`, `audiences[]`, `moods[]`, `conditions[]`, `durations[]`, `budgets[]`, `transports[]`, `sort=recommended|distance|duration|rating`, `near=lat,lng`, `cursor`, `limit`. Réponse : cards allégées avec `reason` (raison principale du classement), `author` (`id`, `firstName`, `avatarUrl`, ou « Widoo » pour un parcours officiel) et `steps[].category` (valeur de `places.category`, pour les pastilles de la carte) + `clusters` si zone trop large. Sert la carte et la sheet (D-004) |
 | GET | `/users/:id/profile` | Profil public : avatar, prénom, membre depuis, note moyenne, parcours publiés (cards). 404 si `is_public = false` |
 | GET | `/routes/:id/ratings` | Avis visibles, paginés |
-| GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres |
+| GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres. `breakdown=all_but_one` ajoute `without` : le nombre de parcours obtenu en retirant chaque filtre actif pris isolément, groupe par groupe et jamais valeur par valeur, pour les suggestions du zéro résultat de E-03 (D-010) |
 | GET | `/routes/:id` | Fiche complète (étapes, lieux, horaires du jour, `computed`, vérification). `?token=` pour un parcours privé |
 | GET | `/routes/:id/timeline` | Query `startsAt=` : timeline recalculée et conflits |
 | GET | `/geocode` | Query `q=`, proxy Mapbox Geocoding restreint FR, avec cache |
