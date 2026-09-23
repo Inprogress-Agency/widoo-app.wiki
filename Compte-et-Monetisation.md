@@ -1,10 +1,10 @@
 # Compte et monétisation
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 ## Principe
 
-Consultation intégrale sans compte. Le compte est le prix de l'engagement, jamais celui de la découverte. Le freemium est dans le MVP sur le modèle « consulter libre, agir limité » : la découverte n'est jamais bloquée, ce sont les actions répétées qui le sont.
+Consultation intégrale sans compte. Le compte est le prix de l'engagement, jamais celui de la découverte : aucune barrière avant la fiche parcours ; le compte est demandé au premier favori, à la première programmation, à la première création ou au premier signalement, et l'action reprend après la connexion (PU-02 dans [Personas-et-Parcours-Utilisateurs](Personas-et-Parcours-Utilisateurs)). Le freemium est dans le MVP (décision d'Ilan, 21 septembre 2026) sur le modèle « consulter libre, agir limité » : la découverte n'est jamais bloquée, ce sont les actions répétées qui le sont.
 
 ## Anonyme vs compte
 
@@ -32,6 +32,8 @@ Un identifiant anonyme d'appareil sert à l'analytics et aux recherches récente
 - Suppression de compte depuis l'app (exigence des stores) : anonymisation des parcours publiés (auteur « Membre Widoo ») ou suppression si l'utilisateur le demande, suppression des favoris, programmations, signaux.
 
 ## Modèle économique
+
+Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provider`, `routes.sponsored`) existent dès le premier schéma, pour éviter une migration le jour où ils servent.
 
 ### Freemium (MVP)
 
@@ -64,7 +66,7 @@ Un identifiant anonyme d'appareil sert à l'analytics et aux recherches récente
 - **Mise en avant sponsorisée** : parcours ou lieux partenaires, toujours signalés comme tels pour préserver la confiance.
 
 ### Ce qui est exclu
-Publicité display, vente de données, limitation du nombre de parcours consultables ou de fiches ouvertes en gratuit.
+Publicité display, vente de données, limitation du nombre de parcours consultables ou de fiches ouvertes en gratuit : la consultation reste illimitée pour garder une mesure propre de l'intérêt du produit.
 
 ## Profil public et communauté
 

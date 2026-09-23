@@ -1,8 +1,8 @@
 # Création et modération
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
-Les parcours sont créés dans l'app mobile par les utilisateurs et par l'équipe Widoo, avec le même éditeur. La création est libre ; la publication publique passe par la modération. La cohérence est calculée par [Orchestration](Orchestration), la qualité éditoriale est jugée par un humain.
+Les parcours sont créés dans l'app mobile par les utilisateurs et par l'équipe Widoo, avec le même éditeur, dès le MVP (décision d'Ilan, 21 septembre 2026). Pour contenir le risque de qualité : la création et l'usage privé sont libres, sans validation ; la publication publique passe par la modération ; la cohérence est calculée par [Orchestration](Orchestration) plutôt que saisie par le créateur, la qualité éditoriale est jugée par un humain.
 
 ## Cycle de vie d'un parcours
 

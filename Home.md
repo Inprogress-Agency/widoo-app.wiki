@@ -1,6 +1,6 @@
 # Widoo — Cahier des charges
 
-> **Statut du wiki :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Propriétaire :** Ilan
+> **Statut du wiki :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Propriétaire :** Ilan
 
 Widoo (« We Do ») est une application mobile de découverte et d'organisation de sorties urbaines. Elle répond à « Qu'est-ce qu'on fait aujourd'hui ? » par des parcours clé en main : plusieurs étapes cohérentes, ordonnées, chiffrées en temps et en budget, prêtes à être vécues.
 
@@ -40,4 +40,5 @@ Ce wiki est la source unique de spécification du produit. Le code ne contient p
 - Statuts de page : 🟡 Brouillon → 🟢 Validé (par Ilan uniquement) → 🔵 Implémenté (constaté par tickets fermés).
 - Noms de pages en `Kebab-Case` sans accents, contenu en français.
 - Toute évolution notable donne une entrée dans [Design-Changelog](Design-Changelog). Sans entrée, aucun ticket ne sera créé.
+- Une décision durable (architecture, périmètre, règle métier) vit dans la page qu'elle concerne, avec sa raison et ce qu'elle écarte, et s'annonce dans le [Design-Changelog](Design-Changelog). Les identifiants `D-xxx` sont ceux du changelog ; le dépôt n'a plus de journal des décisions (entrée D-008).
 - Les maquettes vivent dans Claude Design ; la page [Ecrans](Ecrans) en est le miroir textuel et référence chaque écran par son identifiant.

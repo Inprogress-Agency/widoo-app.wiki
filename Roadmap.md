@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
 
@@ -26,7 +26,7 @@ Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloq
 
 ## v0.2 — Découverte (2 à 3 semaines)
 
-Ouvrir l'app, voir des parcours autour de soi en carte ou en liste, filtrer, lire les cards.
+Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en sections, filtrer, lire les cards.
 
 ### Epic — Carte et découverte
 
@@ -36,7 +36,7 @@ Ouvrir l'app, voir des parcours autour de soi en carte ou en liste, filtrer, lir
 - Construire la bottom sheet de résultats et les cartes de parcours (E-04) — prêt
 - Créer un jeu de données de démonstration : 10 parcours Paris — prêt
 - Instrumenter les événements analytics de la découverte — prêt
-- Ajouter la vue liste et la bascule carte / liste sur l'accueil (E-01) — prêt
+- Construire la liste complète « Voir tout » d'une section de la sheet (E-04) — prêt
 
 ### Epic — Filtres, recherche et recommandation
 

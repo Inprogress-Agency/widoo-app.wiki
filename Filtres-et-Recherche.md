@@ -1,6 +1,6 @@
 # Filtres et recherche
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 Les filtres sont une mécanique centrale : ils transforment « Je veux faire quelque chose » en « Voilà les parcours réellement adaptés à ma situation ». Ils sont accessibles immédiatement depuis l'accueil (chips) et en version complète (E-03).
 
@@ -62,7 +62,7 @@ Source : Open-Meteo (gratuit, sans clé), appelé côté API et mis en cache 30 
 
 ## Recommandation « autour de moi »
 
-Le tri par défaut, en vue liste comme dans la bottom sheet, est un score de recommandation calculé côté API. Au MVP il est simple, déterministe et explicable ; aucun apprentissage. Il pourra être remplacé par un modèle personnalisé quand il y aura assez d'usage mesuré.
+Le tri par défaut, dans les carrousels de la bottom sheet (E-01) comme dans les listes « Voir tout » (E-04), est un score de recommandation calculé côté API. Au MVP il est simple, déterministe et explicable ; aucun apprentissage tant qu'il n'y a pas de données d'usage. Il pourra être remplacé par un modèle personnalisé quand il y aura assez d'usage mesuré.
 
 Le score s'applique aux parcours qui passent déjà les filtres (les filtres sont des exigences, pas des préférences). Pour chaque parcours, somme pondérée de composantes normalisées entre 0 et 1 :
 

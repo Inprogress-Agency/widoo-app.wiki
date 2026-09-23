@@ -1,6 +1,6 @@
 # Périmètre du MVP
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiatement comment le réaliser, et permettre à la communauté de créer et de vérifier des parcours à Paris.
 
@@ -11,14 +11,14 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Ville | Paris uniquement ; modèle de données multi-villes |
 | Création de parcours | Dans le MVP, via l'app mobile, par les utilisateurs et par l'équipe Widoo. Création libre, publication publique soumise à modération |
 | Cohérence des parcours | Calculée par l'app (distances, temps, durée, budget), pas saisie par le créateur |
-| Suivi d'itinéraire | Pas de GPS maison. Le bouton « Go » ouvre Google Maps avec les étapes |
+| Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Le bouton « Go » ouvre Google Maps avec les étapes en points de passage, ou l'étape suivante seule au-delà de la limite de points (voir [Orchestration](Orchestration)) |
 | Vérification communautaire | Dès le MVP, à la Waze : confirmation et signalement par les utilisateurs, date de dernière vérification par lieu |
 | Météo | Suggestions contextuelles pluie / beau temps sur l'accueil, via une API météo |
 | Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
 | Analytics | Branché dès le premier jour |
 | Back-office | Dashboard admin web : modération, gestion des lieux et des parcours, signalements. Moins urgent, cadré dans le MVP mais livré en dernier jalon avant lancement |
 | Monétisation | Freemium dès le MVP, modèle « consulter libre, agir limité » : tout le catalogue est consultable ; le gratuit est limité en programmations et favoris ; Premium illimité avec accès aux parcours signature. Affiliation préparée dans le schéma, non activée |
-| Accueil | Deux vues au choix, carte et liste de cards, mêmes filtres et même recherche ; ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable |
+| Accueil | Carte plein écran, résultats dans une bottom sheet organisée en sections, chacune avec « Voir tout » vers sa liste complète (E-01, E-04) ; pas de vue liste séparée ni de bascule carte / liste (révisé le 2026-09-22, entrée D-003 du [Design-Changelog](Design-Changelog)). Ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable (voir [Filtres-et-Recherche](Filtres-et-Recherche#recommandation--autour-de-moi-)) |
 | Notation | Note sur 5 et commentaire facultatif à la fin d'un parcours réalisé ; moyenne affichée et utilisée par la recommandation |
 | Vérification | À chaque étape cochée pendant le Go, puis récapitulatif en fin de parcours pour les étapes non renseignées |
 | Profil public | Page de créateur légère (avatar, prénom, parcours publiés, note moyenne) accessible depuis toute fiche ; badges et communauté après le MVP |
@@ -27,11 +27,11 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 ## Dans le MVP
 
 ### Découverte
-- Accueil avec bascule carte / liste. Carte : marqueurs de parcours et bottom sheet. Liste : cards en plein écran, ordonnées par la recommandation.
+- Accueil carte (E-01) : marqueurs de parcours et bottom sheet à trois crans, organisée en sections (À proximité, Parfait sous ce soleil, Les Signature Widoo…), chacune avec un carrousel de cards ordonnées par la recommandation et un lien « Voir tout » vers la liste complète de la section, triable (E-04). Pas de vue liste séparée.
 - Algorithme de recommandation « autour de moi » : score explicable (distance, filtres, note, vérification, fraîcheur, diversité), sans apprentissage au MVP.
 - Barre de recherche géographique (adresse, quartier, ville).
 - Bouton « Rechercher dans cette zone » après déplacement manuel de la carte.
-- Chips de filtres rapides et panneau de filtres complet, critères combinables, communs aux deux vues.
+- Chips de filtres rapides et panneau de filtres complet, critères combinables, partagés par la carte, la sheet et les listes « Voir tout ».
 - Suggestion météo du jour sur l'accueil.
 - Cards de résultat : thème, ambiance, durée, budget, distance, note, photo.
 

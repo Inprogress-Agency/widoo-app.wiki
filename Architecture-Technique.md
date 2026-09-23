@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
 ## Choix et justifications
 
@@ -40,9 +40,10 @@ widoo-app/
     orchestration/   moteur de cohérence, pur, testé sans BDD
     api-client/      client typé généré depuis les schémas Zod, utilisé par mobile et admin
   infra/             Terraform ou scripts gcloud, Dockerfile API
-  docs/              journal des décisions, plans, procédures
+  docs/              plans, procédures
   .github/           workflows, template de PR, CODEOWNERS
   CLAUDE.md          règles de travail des agents
+  SECURITY.md        signalement des vulnérabilités
 ```
 
 Langue : code, identifiants, commits et noms de fichiers en anglais ; wiki, issues, commentaires de PR et libellés utilisateur en français.
@@ -54,6 +55,8 @@ Langue : code, identifiants, commits et noms de fichiers en anglais ; wiki, issu
 | local | `pnpm dev` | Postgres+PostGIS en Docker | Expo Go ou dev build | développement |
 | preview | Cloud Run par PR (optionnel v1) ou `staging` | Cloud SQL staging, données fictives | build EAS `preview` (canal `staging`) | recette |
 | production | Cloud Run `widoo-api` | Cloud SQL prod, sauvegardes quotidiennes, PITR | stores, canal `production` | |
+
+Une fusion sur `main` n'autorise pas un déploiement en production. L'API staging se déploie automatiquement depuis `main` ; la production se déploie par une action manuelle d'Ilan ou de Paul, après un staging vert. Un rollback applicatif ne restaure pas une donnée supprimée.
 
 Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l'app (seules les clés publiques Mapbox et Firebase sont embarquées, restreintes par bundle id).
 
@@ -80,7 +83,7 @@ Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l
 - TypeScript strict partout, ESLint, Prettier.
 - Tests : Vitest (orchestration, API avec base de test), React Native Testing Library pour les composants critiques (filtres, éditeur), Maestro pour deux parcours de bout en bout (découverte → fiche ; création → soumission).
 - CI bloquante sur chaque PR : lint, types, tests, build API ; build EAS preview sur `main`.
-- Plafond de diff par PR : 400 lignes utiles, 500 maximum justifié (voir CLAUDE.md du dépôt).
+- Taille des changements, découpage et fusion des PR : règles de travail dans `CLAUDE.md` du dépôt.
 
 ## Observabilité
 

@@ -1,8 +1,8 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
 
-PostHog (cloud UE), branché dès le premier jalon. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
+PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
 ## Propriétés communes
 
@@ -38,7 +38,6 @@ PostHog (cloud UE), branché dès le premier jalon. Consentement demandé au pre
 | `go_step_done` | `route_id`, `step_index` | |
 | `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio` | H3 |
 | `route_rated` | `route_id`, `rating`, `has_comment` | qualité |
-| `view_switched` | `to` (`map`, `list`) | H1 |
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
 | `paywall_shown` | `reason` (`plans_limit`, `favorites_limit`, `premium_route`) | H6 |
 | `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`) | H6 |
