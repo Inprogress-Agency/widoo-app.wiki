@@ -64,10 +64,11 @@ Comprendre un parcours, l'enregistrer, voir qui l'a créé.
 
 ### Epic — Compte et profil
 
-- Implémenter la connexion (E-10), le profil (E-09) et la suppression de compte — attend la maquette
+- Implémenter la connexion (E-10), le profil (E-09) et la suppression de compte — prêt
 - Ajouter favoris, partage par lien et deep links
-- Afficher le profil public de créateur (E-16) — attend la maquette
-- Migration profil : colonnes users (bio…), tables user_anecdotes, anecdote_questions, user_featured_routes, seuils de certification dans settings — attend la maquette
+- Afficher le profil public de créateur (E-16) — prêt
+- Migration profil : colonnes users (bio…), tables user_anecdotes, anecdote_questions, user_featured_routes, seuils de certification dans settings — prêt
+- Aligner la suppression de compte sur D-025 et permettre la réinscription — prêt
 
 ### Epic — Fiche parcours et orchestration
 
