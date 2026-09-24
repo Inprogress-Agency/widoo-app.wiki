@@ -54,12 +54,12 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 
 ### PU-04 — Partir (Go)
 
-1. Depuis `E-05` ou `E-08`, appui sur Go.
-2. Si le parcours n'est pas programmé, il est considéré comme démarrant maintenant.
-3. Écran de récapitulatif de la journée : étapes, heures, ce qu'il faut avoir réservé. `E-07`
-4. Appui sur « Ouvrir dans Google Maps » : ouverture de l'itinéraire complet avec les étapes en points de passage, ou de l'étape suivante seule si le nombre de points dépasse la limite de Google Maps.
-5. Retour dans l'app : chaque étape se coche ; en cochant, « Tout allait bien ici ? » avec Oui ou Signaler, ignorable.
-6. Dernière étape cochée : écran de fin `E-15`, note sur 5 obligatoire, commentaire facultatif, étapes non vérifiées reproposées, note personnelle. Le parcours passe en Passés.
+1. Depuis `E-05` (« C'est parti ») ou `E-08`, lancement. Sans compte, la sheet de connexion `E-10` s'ouvre d'abord (D-029).
+2. Si le parcours n'est pas programmé, il démarre maintenant.
+3. Page du parcours en cours `E-07` : l'étape vers laquelle on va, en plein cadre ; « Itinéraire » ouvre Google Maps à pied jusqu'à elle ; la sheet « Le parcours » montre toutes les étapes et propose tout le parcours dans Google Maps (points de passage, dans la limite de Google Maps).
+4. Arrivé, appui sur « J'y suis » (l'app le suggère à moins de 100 m quand elle est ouverte) ; « Tout allait bien ici ? » avec Oui ou Signaler, ignorable. Le contenu de l'étape se lit en faisant défiler : pratique, écoute, le mot du créateur, à ne pas manquer, photos, la suite.
+5. « Étape suivante » relance l'étape d'après. Pendant la sortie, la page se réduit en mini-lecteur au-dessus des onglets.
+6. « Terminer la sortie » : écran de fin `E-15`, note sur 5 demandée mais facultative, commentaire facultatif, lieux non vérifiés reproposés. Le parcours passe en Passés. « Arrêter le parcours » l'arrête sans note ; une sortie laissée ouverte se clôt seule le lendemain à 4 h.
 7. Programmer et Go sont sans limite pour tous ; seul un parcours Premium demande l'abonnement (« Débloquer avec Premium » ouvre `E-17`).
 
 ### PU-05 — Créer et publier un parcours
@@ -67,14 +67,14 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 1. Depuis l'accueil, bouton Créer (compte requis). `E-11` Un compte gratuit qui a déjà son parcours voit `E-17` : le premier parcours est offert, les suivants demandent Premium.
 2. Saisie du titre, de la description, choix d'ambiances et de publics, photos.
 3. Ajout des étapes : recherche d'un lieu existant dans Widoo ; sinon création du lieu (nom, adresse géocodée, catégorie, horaires optionnels, site, prix indicatif). `E-12`, `E-13`
-4. Pour chaque étape : durée conseillée, coût estimé, note de transition facultative.
+4. Pour chaque étape : durée conseillée, coût estimé, note de transition facultative ; et, tous facultatifs, ce que `E-07` affichera pendant la sortie : le mot du créateur, 1 à 3 points à ne pas manquer, jusqu'à 5 photos, une piste audio (à arbitrer pour le MVP) (D-029).
 5. Widoo calcule distances, temps de marche, durée totale, budget, et affiche les avertissements de cohérence (voir [Orchestration](Orchestration)).
 6. Enregistrement en brouillon, ou en privé (utilisable par l'auteur, programmable, partageable par lien), ou soumission à publication.
 7. Soumission : passage en attente de modération ; l'auteur est notifié du résultat avec les motifs en cas de refus.
 
 ### PU-06 — Vérifier et signaler (à la Waze)
 
-1. Sur place, en cochant une étape dans `E-07` (poids fort) ; en fin de parcours dans `E-15` pour les étapes oubliées ; ou à distance depuis une étape de `E-05` (poids faible), bloc « Vérifié il y a 12 jours · Toujours ouvert ? » avec Oui / Signaler.
+1. Sur place, après « J'y suis » dans `E-07` (poids fort) ; en fin de parcours dans `E-15` pour les étapes oubliées ; ou à distance depuis une étape de `E-05` (poids faible), bloc « Vérifié il y a 12 jours · Toujours ouvert ? » avec Oui / Signaler.
 2. Oui : incrémente les confirmations pondérées, met à jour la date de vérification au seuil.
 3. Signaler : choix d'un motif (fermé définitivement, fermé temporairement, horaires incorrects, adresse incorrecte, autre) et commentaire facultatif.
 4. À partir d'un seuil de signalements concordants, le lieu passe en « à vérifier » : bandeau d'alerte sur tous les parcours qui l'utilisent, entrée dans la file admin.

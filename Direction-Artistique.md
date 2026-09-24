@@ -2,7 +2,7 @@
 
 > **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #81
 
-Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-028 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-029 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
 Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
@@ -10,7 +10,7 @@ Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, c
 
 | Clé | Contenu |
 |---|---|
-| `color` | 58 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
+| `color` | 59 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
 | `type` | Plus Jakarta Sans, 20 styles en trois groupes (Titres, Chiffres, Texte) |
 | `spacing`, `radius`, `size`, `shadow` | espacements, rayons, tailles de composants, ombre de la barre d'onglets |
 | `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton |
@@ -18,8 +18,8 @@ Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, c
 ## Principes
 
 - **Blanc, doux, photo.** Fond blanc pur, surfaces en gris chaud, photos grandes. Les surfaces se distinguent par leur couleur et leur rayon, jamais par une bordure.
-- **Une seule surface sombre, et rarement.** L'encre (`surface-strong`) est réservée à la chip active, à l'onglet actif, à la tooltip de la carte (troisième surface sombre, D-004), au bouton et à la pastille Premium (D-014), à la pastille « Fin du parcours » et au toast (D-025). Rien d'autre n'est sombre.
-- **Une seule ombre.** `shadow-tabbar` sous la barre d'onglets flottante (D-003) et sous le toast (D-025), les deux éléments qui flottent ; tout le reste est à plat.
+- **Une seule surface sombre, et rarement.** L'encre (`surface-strong`) est réservée à la chip active, à l'onglet actif, à la tooltip de la carte (troisième surface sombre, D-004), au bouton et à la pastille Premium (D-014), à la pastille « Fin du parcours », au toast (D-025), et à la page immersive du parcours en cours et à son mini-lecteur (E-07, D-029). Rien d'autre n'est sombre.
+- **Une seule ombre.** `shadow-tabbar` sous la barre d'onglets flottante (D-003), le toast (D-025) et le mini-lecteur (D-029), les éléments qui flottent ; tout le reste est à plat.
 - **Le parcours avant le lieu.** Une card ou une fiche montre d'abord ce qu'on va vivre (photo, titre, ambiance), puis ce qui rassure (budget en chiffre clé, durée, distance).
 - **Accessible par défaut.** Voir [Accessibilité](#accessibilité--règles-pour-le-code).
 
@@ -33,7 +33,7 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 |---|---|---|
 | `bg` | `#FFFFFF` | Fond de tous les écrans, des sheets, de la fiche et de la barre d'onglets. Blanc pur (D-003). |
 | `surface` | `#F6F5F1` | Gris chaud : cards, disques de boutons, tuiles, encarts, champ de recherche dans la sheet, chips au repos dans la sheet, bouton secondaire « Programmer ». |
-| `surface-strong` | `#14171F` | Seule surface sombre, réservée à : chip active, onglet actif, tooltip de la carte, bouton et pastille Premium, pastille « Fin du parcours », toast (D-025). Rien d'autre. |
+| `surface-strong` | `#14171F` | Seule surface sombre, réservée à : chip active, onglet actif, tooltip de la carte, bouton et pastille Premium, pastille « Fin du parcours », toast (D-025), page immersive du parcours en cours et mini-lecteur (E-07, D-029). Rien d'autre. |
 | `ink` | `#14171F` | Texte principal, icônes, titres, chiffres. |
 | `muted` | `#5F6B80` | Texte secondaire : sous-titres, métadonnées, libellés de tuile, lignes d'état discrètes, icônes secondaires. 5,38:1 sur bg, 4,93:1 sur surface. |
 | `on-strong` | `#FFFFFF` | Texte et icônes posés sur surface-strong, blue (clair), une famille d'activité ou une photo voilée. |
@@ -93,15 +93,16 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 | `mood-relax` | `#1F87B5` | Point d'ambiance Détente (4,05:1 sur bg, 3,71:1 sur surface). |
 | `mood-sport` | `#5E8F12` | Point d'ambiance Sportif (3,88:1 sur bg, 3,56:1 sur surface). |
 
-**Toast (D-025)**
+**Toast et parcours en cours (D-025, D-029)**
 
 | Token | Valeur | Usage |
 |---|---|---|
-| `success-on-strong` | `#4CC38A` | Icône du toast de succès sur surface-strong (8,09:1 ; 6,12:1 sur sa pastille). |
-| `info-on-strong` | `#8EA8F0` | Icône du toast d'information sur surface-strong (7,69:1 ; 5,82:1 sur sa pastille). |
+| `success-on-strong` | `#4CC38A` | Icône du toast de succès sur surface-strong (8,09:1 ; 6,12:1 sur sa pastille) ; « Ouvert » dans les sections de E-07 (D-029). |
+| `info-on-strong` | `#8EA8F0` | Icône du toast d'information sur surface-strong (7,69:1 ; 5,82:1 sur sa pastille) ; liens, icônes et numéros des sections de E-07 (D-029). |
 | `error-on-strong` | `#FF6B5A` | Icône du toast d'erreur sur surface-strong (6,40:1 ; 4,84:1 sur sa pastille). Le toast d'attention prend amber. |
 | `toast-disc` | `rgba(255, 255, 255, 0.10)` | Pastille de l'icône du toast, sur surface-strong. |
-| `toast-action` | `rgba(255, 255, 255, 0.14)` | Pilule de l'action du toast (« Réessayer »), texte on-strong (11,88:1). |
+| `toast-action` | `rgba(255, 255, 255, 0.14)` | Pilule de l'action du toast (« Réessayer ») et boutons en verre de E-07 (« Itinéraire », Oui, Signaler), texte on-strong (11,88:1). |
+| `surface-strong-raised` | `rgba(255, 255, 255, 0.06)` | Cartes des sections sur encre de E-07 (Pratique, Écouter, Le mot…), radius-section ; texte on-strong 15,3:1, info-on-strong 6,6:1, success-on-strong 6,9:1 (D-029). |
 
 **Carte**
 
@@ -196,6 +197,7 @@ Rayons :
 | `radius-photo` | 12px | Photo dans une card, photo d'étape dépliée, encadré d'alerte, conseil du créateur. |
 | `radius-block` | 16px | Tooltip de la carte, tuiles d'infos, encarts (créateur, Premium). |
 | `radius-card` | 18px | Cards de parcours, marqueur photo de la carte. |
+| `radius-section` | 20px | Sections sur encre de E-07, mini-lecteur, bloc de l'étape sur la carte (D-029). |
 | `radius-sheet` | 24px | Haut des sheets et de la feuille de la fiche. |
 | `radius-pill` | 999px | Boutons, chips, pastilles, disques, barre d'onglets, champ de recherche. |
 
@@ -242,7 +244,7 @@ Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 p
 | `sheet-rest` | 120px | Partie visible de la sheet au repos, au-dessus de la barre d'onglets. |
 | `hero-h` | 380px | Photo de tête de la fiche. |
 
-Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets blanche flottante et toast uniquement.
+Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets blanche flottante, toast et mini-lecteur uniquement.
 
 ## Iconographie
 
@@ -265,6 +267,10 @@ Résultat d'une action (« Profil enregistré. », « Nouveau lien envoyé », �
 | Erreur | `warning-circle` plein | `error-on-strong` #FF6B5A | `alert` | jusqu'à l'action ou au glissé |
 
 Contrastes des icônes sur `surface-strong` : 8,09:1, 7,69:1, 9,67:1, 6,40:1 (4,84:1 au plus bas, sur la pastille) ; texte `on-strong` 17,9:1, action 11,9:1.
+
+## Parcours en cours (page immersive)
+
+E-07 (D-029) est la seule page sombre de l'app, sur le modèle de l'écran « En cours de lecture » d'une app de musique : une seule page qui défile. En haut, la photo de l'étape en plein cadre (600 px) sous un voile dégradé vers `surface-strong` ; dessus, le statut (« En route vers l'étape 2 », « Étape 2 sur 4, vous y êtes »), le nom en 30/36 800 `on-strong`, la progression (un segment de 4 px par étape, `on-strong` sur blanc à 28 %, pastille de 12 px) et les commandes de 52 px, toujours dans cet ordre : « Itinéraire » à gauche en verre (`toast-action`), « J'y suis » à droite en blanc, texte `ink`. En faisant défiler, la photo se réduit dans un en-tête compact `surface-strong` et le contenu de l'étape suit en sections : cartes `surface-strong-raised`, `radius-section` (20), titres 17/22 800 `on-strong`, icônes, liens et numéros `info-on-strong`, « Ouvert » `success-on-strong`. Disques posés sur la photo : encre à 40 %, icône `on-strong`. Mini-lecteur : `surface-strong`, 64 px, `radius-section`, `shadow-tabbar`, au-dessus de la barre d'onglets sur tous les onglets. Détails : `mappings.immersive` et [Ecrans › E-07](Ecrans#e-07--parcours-en-cours-go).
 
 ## Ton et rédaction
 

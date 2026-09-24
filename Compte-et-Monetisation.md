@@ -13,7 +13,7 @@ Consultation intégrale sans compte. Le compte est le prix de l'engagement, jama
 | Carte, recherche, filtres, météo | oui | oui |
 | Fiche parcours complète, timeline, étapes | oui | oui |
 | Partager un parcours (lien) | oui | oui |
-| Ouvrir dans Google Maps | pas depuis la fiche ; lancement sans compte à décider avec E-07 (D-014) | une fois le parcours lancé (E-07) |
+| Ouvrir dans Google Maps | non : pas depuis la fiche, et le lancement demande un compte (D-014, D-029) | une fois le parcours lancé (E-07) |
 | Favoris | — | oui, sans limite |
 | Programmer, notifications | — | oui, sans limite |
 | Go avec suivi, notation, historique | — | oui |

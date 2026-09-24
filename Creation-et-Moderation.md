@@ -69,7 +69,7 @@ Les motifs de refus sont codifiés (`not_a_route`, `place_invalid`, `description
 Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tous les parcours qui l'utilisent.
 
 ### Signaux
-- **Confirmation sur place** : pendant le Go, à chaque étape cochée, « Tout allait bien ici ? Oui ». Poids 2 : l'utilisateur y est. Les étapes non renseignées sont reproposées en fin de parcours (E-15), poids 1,5.
+- **Confirmation sur place** : pendant le Go, après « J'y suis » à chaque étape, « Tout allait bien ici ? Oui ». Poids 2 : l'utilisateur y est. Les étapes non renseignées sont reproposées en fin de parcours (E-15), poids 1,5.
 - **Confirmation à distance** : « Toujours ouvert ? Oui » depuis une fiche. Poids 1.
 - **Signalement** : motif parmi `closed_permanently`, `closed_temporarily`, `wrong_hours`, `wrong_address`, `other`, commentaire facultatif.
 - **Vérification admin** : action d'un modérateur, poids maximal, remet les compteurs à zéro.
@@ -91,9 +91,9 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 
 ## Notation des parcours
 
-- À la fin d'un parcours réalisé (E-15), note de 1 à 5 obligatoire pour clore, commentaire facultatif de 280 caractères. Modifiable depuis Passés.
+- À la fin d'un parcours réalisé (E-15), note de 1 à 5 demandée mais facultative (D-029) : « Terminer » clôt la sortie sans note, et un parcours non noté se note plus tard depuis Passés. Commentaire facultatif de 280 caractères, proposé une fois la note donnée. Modifiable depuis Passés.
 - Une note par utilisateur et par parcours ; une nouvelle réalisation met à jour la note existante.
-- Seul un Go terminé (au moins la moitié des étapes cochées) permet de noter : pas d'avis sans sortie.
+- Seul un Go terminé (au moins la moitié des étapes faites) permet de noter : pas d'avis sans sortie.
 - Moyenne et nombre d'avis dénormalisés dans `routes.stats`, recalculés à chaque note. Affichage à partir de 1 avis, moyenne bayésienne pour la recommandation.
 - Les commentaires sont visibles sur la fiche (les 5 derniers, puis « voir tout »), signalables, et masquables par un modérateur. Le créateur ne répond pas au MVP.
 - Un parcours dont la moyenne passe sous 2,5 avec au moins 5 avis entre dans la file de modération pour relecture.

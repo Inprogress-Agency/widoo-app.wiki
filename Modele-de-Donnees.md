@@ -20,6 +20,7 @@ erDiagram
   places ||--o{ steps : used_in
   places ||--o{ place_hours : has
   places ||--o{ media : has
+  steps ||--o{ media : has
   places ||--o{ place_signals : receives
   cities ||--o{ places : contains
   cities ||--o{ routes : contains
@@ -133,13 +134,15 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | position | smallint | ordre |
 | place_id | uuid | |
 | title | text | nullable, sinon nom du lieu |
-| description | text | ce qu'on y fait |
+| description | text | le mot du créateur : « Le mot de {prénom} » dans E-07, conseil dans E-05 ; facultatif |
+| highlights | text[] | « À ne pas manquer » dans E-07, 1 à 3 points, facultatif (D-029) |
+| audio_path, audio_duration_s | text, smallint | piste « Écouter » de E-07, facultative, à arbitrer pour le MVP (D-029) |
 | duration_min | smallint | |
 | cost_per_person | numeric | estimé, nullable |
 | booking_required | boolean | |
 | booking_url | text | |
 | booking_provider | enum `restaurant, ticketing, activity, other` | |
-| transition_note | text | « Passer par la rue des Rosiers » |
+| transition_note | text | « Passer par la rue des Rosiers » ; « Le chemin de {prénom} » dans E-07, facultatif |
 | transition | jsonb | distance_m, duration_min, mode, estimated, calculé |
 
 Unique `(route_id, position)`.
@@ -148,7 +151,7 @@ Unique `(route_id, position)`.
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| owner_type | enum `route, place` | |
+| owner_type | enum `route, place, step` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) |
 | owner_id | uuid | |
 | storage_path | text | |
 | width, height | int | |
@@ -166,14 +169,14 @@ Unique `(route_id, position)`.
 | user_id, route_id | uuid | |
 | route_revision_snapshot | jsonb | ce que l'utilisateur a programmé, figé |
 | starts_at | timestamptz | |
-| status | enum `planned, in_progress, completed, cancelled` | |
+| status | enum `planned, in_progress, completed, stopped, cancelled` | `stopped` : « Arrêter le parcours », sans note (D-029) |
 | timeline | jsonb | heures calculées par étape |
 | checklist | jsonb | réservations cochées |
-| completed_at | timestamptz | |
-| personal_note | text | après réalisation |
+| completed_at | timestamptz | « Terminer la sortie », ou clôture automatique le lendemain à 4 h |
+| closed_by | enum `user, auto` | nullable ; clôture automatique détaillée avec la planche 2 de E-07 (D-029) |
 
 ### planned_steps
-`planned_route_id`, `step_id`, `done_at`, `signal_id` (nullable, la confirmation ou le signalement fait à cette étape). Sert au suivi Go et à la pondération des confirmations.
+`planned_route_id`, `step_id`, `arrived_at` (« J'y suis », D-029), `done_at` (« Étape suivante », « Fait à 10:22 » dans la timeline de E-07), `signal_id` (nullable, la confirmation ou le signalement fait à cette étape). Sert au suivi Go et à la pondération des confirmations.
 
 ### route_ratings
 | Colonne | Type | Notes |

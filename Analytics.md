@@ -35,9 +35,11 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `booking_link_opened` | `route_id`, `step_id`, `provider`, `context` (`route`, `plan`, `go`) | monétisation |
 | `go_started` | `route_id`, `was_planned` | H3 |
 | `maps_opened` | `route_id`, `mode` (`full`, `next_step`) | |
+| `go_arrived` | `route_id`, `step_index`, `suggested` (pastille « Vous semblez être sur place » affichée) | D-029 |
 | `go_step_done` | `route_id`, `step_index` | |
-| `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio` | H3 |
-| `route_rated` | `route_id`, `rating`, `has_comment` | qualité |
+| `go_stopped` | `route_id`, `steps_done_ratio` | « Arrêter le parcours », D-029 |
+| `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 |
+| `route_rated` | `route_id`, `rating`, `has_comment`, `source` (`go_end`, `past`) | qualité ; note facultative depuis D-029 |
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |

@@ -110,16 +110,53 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 - **Composants :** sélecteur de date et d'heure de départ, timeline recalculée, avertissements (lieu fermé à cette heure, jour de fermeture), checklist de préparation (réservations avec liens, billets, conseils), bouton Confirmer.
 - **États :** timeline valide ; conflits d'horaires ; sans compte (sheet de connexion E-10).
 
-### E-07 — Journée en cours (Go)
-- **Rôle :** récapitulatif exécutable.
-- **Composants :** heure de départ, liste des étapes avec cases à cocher et heure prévue, étape en cours mise en avant, bouton « Ouvrir dans Google Maps » (itinéraire complet ou étape suivante), lien de réservation de l'étape courante, bouton Terminer.
-- **Vérification par étape :** cocher une étape affiche en ligne « Tout allait bien ici ? » avec Oui (un tap, se replie) ou Signaler (motif, commentaire facultatif). Peut être ignoré ; l'étape reste cochée.
-- **États :** en cours ; dernière étape cochée → E-15.
+### E-07 — Parcours en cours (Go)
+> 🟡 Planche 1 validée le 2026-09-24 (ticket [#74](https://github.com/Inprogress-Agency/widoo-app/issues/74) : page immersive, contenu de l'étape, sheet du parcours, carte, mini-lecteur ; D-029) ; états, texte à 150 % et accessibilité à venir (planches 2 et 3) · [en route](design/E-07/2026-09-24-en-route.png) · [sur place](design/E-07/2026-09-24-sur-place.png) · [en faisant glisser](design/E-07/2026-09-24-en-faisant-glisser.png) · [contenu de l'étape](design/E-07/2026-09-24-contenu-etape.png) · [contenu, suite](design/E-07/2026-09-24-contenu-etape-suite.png) · [arrivée suggérée](design/E-07/2026-09-24-arrivee-suggeree.png) · [carte du parcours](design/E-07/2026-09-24-carte.png) · [le parcours étiré](design/E-07/2026-09-24-parcours.png) · [mini-lecteur](design/E-07/2026-09-24-mini-lecteur.png) · [de la photo au contenu](design/E-07/2026-09-24-photo-vers-contenu.png) · [composants](design/composants/2026-09-24-composants-parcours-en-cours.png) · [Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6)
+- **Rôle :** accompagner la sortie étape par étape, comme l'écran « En cours de lecture » d'une app de musique : l'étape occupe l'écran, le parcours reste à portée dans une sheet. Widoo ne guide pas : les itinéraires s'ouvrent dans Google Maps.
+- **Ouverture :** « C'est parti » sur la fiche (E-05) ou Go depuis Parcours › À venir (E-08) ; un parcours non programmé démarre maintenant. Le compte est demandé au lancement (D-029) : sans compte, la sheet E-10 s'ouvre (« Connectez-vous pour lancer ce parcours », dessinée en planche 2) et le parcours démarre une fois connecté. Modale plein écran au-dessus des onglets, qui monte du bas.
+- **Page immersive :** seule page sombre de l'app (`surface-strong`, voir [Direction-Artistique › Parcours en cours](Direction-Artistique#parcours-en-cours-page-immersive)). En haut, la photo de l'étape en plein cadre sur 600 px sous un voile dégradé vers l'encre, barre d'état en blanc ; sur la photo, disques encre à 40 % : réduire en mini-lecteur (chevron bas, à gauche) et carte du parcours (à droite), titre du parcours au centre.
+- **Statut et étape :** en route, « En route vers l'étape 1 » (marcheur) ; sur place, « Étape 2 sur 4, vous y êtes » (épingle pleine). Dessous, le nom de l'étape (30 px) et une ligne : « Balade, 20 min, à 900 m de vous » en route, « Musée, 2 h 30 prévues, jusqu'à 13:10 environ » sur place.
+- **Progression :** façon lecteur : un segment par étape, pastille de 12 px à la position actuelle, « Départ 10:00 » à gauche et « Fin vers 17:00 » à droite.
+- **Commandes (ordre et style fixes) :** en route, « Itinéraire » à gauche (verre blanc à 14 %, Google Maps à pied jusqu'à l'étape) et « J'y suis » à droite (blanc). Sur place, « Tout allait bien ici ? » avec Oui et Signaler (verre), ignorable, puis un seul bouton blanc « Étape suivante : Café Lomi ». Sous les commandes, « Découvrir l'étape » (caret bas) dit que la page continue ; un appui fait défiler jusqu'aux sections.
+- **Arrivée :** manuelle, par « J'y suis » (D-029). App ouverte, à moins de 100 m de l'étape (seuil proposé), la pastille bleue « Vous semblez être sur place » apparaît au-dessus du statut ; rien ne se valide seul et il n'y a pas de localisation en arrière-plan.
+- **Vérification :** Oui confirme le lieu (poids 2, voir [Creation-et-Moderation](Creation-et-Moderation)) ; Signaler ouvre le choix du motif (planche 2). Un lieu sans réponse est reproposé dans E-15.
+- **Contenu de l'étape :** une seule page qui défile. Tout monte ensemble, la photo défile plus lentement et s'assombrit ; quand le titre passe sous la barre du haut, un en-tête compact encre apparaît (vignette, nom, statut ; réduire et carte restent). Glisser vers le bas ou toucher l'en-tête ramène la photo. Sections en cartes `surface-strong-raised` de rayon 20, titres 17 px, dans cet ordre :
+  - Pratique : « Ouvert » en vert et horaires du jour, prix, réservation et « Réserver », vérification (« Vérifié par 12 visiteurs le 20 sept. ») ;
+  - Écouter : piste audio du créateur et sa durée (à arbitrer pour le MVP) ;
+  - Le mot de {prénom} : texte libre du créateur, 6 lignes puis « Lire la suite » ;
+  - À ne pas manquer : 1 à 3 points numérotés ;
+  - En images : jusqu'à 5 photos, en défilement horizontal ;
+  - Ensuite : étape suivante (nom, catégorie, durée, heure prévue), trajet à pied, « Le chemin de {prénom} » quand le créateur a écrit une note de transition, et, sur place, le bouton « Étape suivante ».
+
+  Pratique et Ensuite viennent du lieu, du parcours et de l'orchestration ; le créateur n'écrit que le reste, dans l'éditeur (E-12), et tout y est facultatif : une section vide n'apparaît pas.
+- **Sheet « Le parcours » :** entrouverte en bas de la page, elle montre le haut de la même liste qu'une fois étirée, jamais un autre contenu. Titre, « Départ 10:00, fin vers 17:00 », puis la timeline de la fiche : heure, pastille de catégorie, nom, état (« Fait à 10:22 » et coche verte, « Vous y êtes » ou « Prochaine étape » en bleu, à venir), trajet à pied entre deux étapes, « Fin prévue vers 17:00 ». Étirée (jusqu'à 110 px du haut, page voilée derrière), elle finit par « Tout le parcours dans Google Maps » (« À pied, les 4 étapes en points de passage »), « Terminer la sortie » (bleu, vers E-15) et « Arrêter le parcours » (lien, sans note ; confirmation en planche 2).
+- **Google Maps :** « Itinéraire » ouvre l'étape suivante, à pied ; « Tout le parcours » passe les étapes en points de passage dans la limite de Google Maps (3 points de passage dans un navigateur mobile, 9 ailleurs, à vérifier au ticket ; pas d'itinéraire à plusieurs arrêts en transports en commun) ; au-delà, l'étape suivante seule. URL construite côté serveur (`/me/planned/:id/maps-url`, voir [Orchestration](Orchestration)).
+- **Carte du parcours :** le disque carte pousse une page par-dessus l'étape. Carte plein écran qui passe sous la sheet : étapes numérotées aux couleurs de leur famille, étape faite cochée, étape en cours sélectionnée, votre position en bleu ; flèche retour en haut à gauche, titre du parcours au centre ; bloc encre de l'étape en cours (statut, nom, commande du moment) posé au-dessus de la sheet, qui reste la même.
+- **Mini-lecteur :** « Réduire » replie E-07 en une barre encre de 64 px au-dessus de la barre d'onglets, sur tous les onglets : photo, statut, nom de l'étape, fine barre de progression, ombre de la barre d'onglets. Un appui rouvre E-07. Sur l'accueil, la sheet au repos et les boutons de la carte remontent de sa hauteur.
+- **Transitions :**
+  - ouverture et réduction : la modale monte du bas, comme la fiche ; « Réduire », ou glisser vers le bas quand la photo est en haut, la fait descendre et se fondre dans le mini-lecteur ; un appui sur le mini-lecteur la fait remonter ;
+  - de la photo au contenu : défilement continu, photo à demi-vitesse (parallaxe) sous un voile qui fonce, en-tête compact en fondu quand le titre passe sous la barre du haut ; « Découvrir l'étape » lance le même défilement, animé ;
+  - carte : page poussée de droite à gauche par-dessus l'étape, retour de gauche à droite par la flèche ou par le geste retour depuis le bord gauche ;
+  - sheet : deux crans (entrouverte, étirée) ; elle suit le doigt et se cale sur le cran le plus proche, le voile de la page suit sa hauteur ;
+  - changement d'étape : après « J'y suis » ou « Étape suivante », statut, nom et photo changent en fondu enchaîné, la pastille de progression glisse, la ligne de la timeline change d'état ;
+  - pastille « Vous semblez être sur place » : fondu et léger glissé vers le bas ;
+  - réglage système « Réduire les animations » : fondus seulement, sans parallaxe ni glissé.
+
+  Durées et courbes : communes à toute l'app, à fixer par le ticket transversal sur les transitions proposé dans D-029.
+- **Reste :** planche 2 : lancement sans compte (sheet E-10), Signaler (motif), « Arrêter le parcours » (confirmation), dernière étape, clôture automatique le lendemain à 4 h et notification du matin, sortie partielle, hors connexion, étape signalée ou fermée en cours de route, parcours Premium. Planche 3 : texte à 150 % et contrôle accessibilité (lecteur d'écran, réduire les animations).
 
 ### E-15 — Fin de parcours
-- **Rôle :** clore la sortie, collecter la note et les vérifications manquantes.
-- **Composants :** récapitulatif (durée réelle, étapes faites), note sur 5 (obligatoire pour valider, modifiable ensuite depuis Passés), commentaire facultatif (280 caractères), liste des étapes non vérifiées avec Oui / Signaler par ligne, note personnelle privée, bouton Terminer.
-- **États :** parcours partiellement réalisé (étapes non cochées listées, note possible quand même) ; sans réseau (mise en file d'attente et envoi différé).
+> 🟡 Planche 1 validée le 2026-09-24 (ticket [#74](https://github.com/Inprogress-Agency/widoo-app/issues/74) ; D-029) ; états, texte à 150 % et accessibilité à venir (planches 2 et 3) · [sortie terminée](design/E-15/2026-09-24-sortie-terminee.png) · [note donnée](design/E-15/2026-09-24-note.png) · [composants](design/composants/2026-09-24-composants-parcours-en-cours.png) · [Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6)
+- **Rôle :** clore la sortie, demander une note sans l'imposer, recueillir les vérifications oubliées.
+- **Ouverture :** « Terminer la sortie » dans la sheet de E-07. Page blanche plein écran dans la même modale, sans croix : on en sort par « Terminer ».
+- **Récapitulatif :** « Sortie terminée », le titre du parcours, trois tuiles : étapes faites (« 4 sur 4 »), durée de sortie (« 6 h 50 »), heure de fin (« 16:50 »).
+- **Note :** « Votre note », cinq étoiles de 40 px dans des zones de 52 px ; avant, « Touchez une étoile. La note est facultative. » ; après, le libellé de la note (Décevant, Moyen, Bien, Très bien, Parfait). Demandée, jamais obligatoire (D-029) : « Terminer » reste actif sans note, et un parcours non noté se note plus tard depuis Parcours › Passés.
+- **Commentaire :** proposé une fois la note donnée : « Un mot pour les autres ? », facultatif, 280 caractères avec compteur, « Publié avec votre prénom sur la fiche. ».
+- **Lieux non vérifiés :** s'il en reste, « Ces lieux étaient-ils ouverts ? » et « Vous n'avez pas répondu en chemin. Cela aide les prochains visiteurs. » ; une ligne par lieu (nom, catégorie) avec Oui et Signaler (poids 1,5).
+- **Pas de note personnelle :** retirée par Ilan (D-029), ni ici ni dans E-08.
+- **Terminer :** bouton bleu collé en bas ; enregistre la note, le commentaire et les réponses, ferme la modale ; le parcours passe dans Passés et le mini-lecteur disparaît.
+- **Transitions :** E-15 remplace E-07 dans la même modale en fondu enchaîné ; « Terminer » fait descendre la modale.
+- **Reste :** planche 2 : sortie partielle (moins de la moitié des étapes faites : pas de note), clôture automatique (la notification du matin ouvre E-15), hors connexion (envoi différé), parcours déjà noté. Planche 3 : texte à 150 % et contrôle accessibilité.
 
 ### E-16 — Profil public de créateur
 > 🟢 Validé le 2026-09-24 (planches 1 à 3 du ticket #72 : écrans, états, texte à 150 % et contrôle accessibilité ; D-023, D-025 et D-028) · [profil public](design/E-16/2026-09-24-profil-public.png) · [créateur certifié](design/E-16/2026-09-24-createur-certifie.png) · [profil minimal](design/E-16/2026-09-24-profil-minimal.png) · [profil de Widoo](design/E-16/2026-09-24-profil-widoo.png) · [chargement](design/E-16/2026-09-24-chargement.png) · [erreur](design/E-16/2026-09-24-erreur.png) · [indisponible](design/E-16/2026-09-24-indisponible.png) · [composants](design/composants/2026-09-24-composants-profil-connexion.png) · [composants, planche 2](design/composants/2026-09-24-composants-profil-connexion-2.png) · [texte 150 %, profil public](design/E-16/2026-09-24-texte-150-profil-public.png) · [texte 150 %, créateur certifié](design/E-16/2026-09-24-texte-150-createur-certifie.png) · [contrôle accessibilité](design/composants/2026-09-24-controle-accessibilite-profil-connexion.png) · [Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6)
@@ -144,7 +181,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 
 ### E-08 — Mes parcours
 - **Rôle :** espace personnel.
-- **Composants :** segments À venir / Enregistrés / Passés / Créés ; cards enrichies (date programmée ; ma note et note personnelle pour les passés, modifiables ; statut de publication pour les créés).
+- **Composants :** segments À venir / Enregistrés / Passés / Créés ; cards enrichies (date programmée ; ma note pour les passés, modifiable, ou « Notez ce parcours » quand la sortie n'a pas été notée, sans note personnelle (D-029) ; statut de publication pour les créés).
 - **États :** vide par segment avec incitation ; sans compte (explication et connexion).
 
 ### E-09 — Mon profil et réglages
@@ -199,8 +236,9 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 - **Composants :** titre, description, photos (jusqu'à 6), ambiances (multi), publics (multi), conditions, transport conseillé, budget indicatif si non calculable ; barre de progression des étapes de création ; enregistrement automatique du brouillon.
 
 ### E-12 — Éditeur de parcours (étapes)
-- **Composants :** liste réordonnable des étapes ; par étape : lieu, durée, coût, note de transition ; entre deux étapes : distance et temps de marche calculés ; en bas : durée totale, budget, distance, avertissements de cohérence ; boutons Ajouter une étape, Aperçu, Enregistrer en privé, Soumettre.
+- **Composants :** liste réordonnable des étapes ; par étape : lieu, durée, coût, note de transition (« Le chemin de {prénom} » dans E-07) ; entre deux étapes : distance et temps de marche calculés ; en bas : durée totale, budget, distance, avertissements de cohérence ; boutons Ajouter une étape, Aperçu, Enregistrer en privé, Soumettre.
 - **États :** cohérence OK ; avertissements non bloquants ; erreurs bloquantes (voir [Orchestration](Orchestration)).
+- **Contenu facultatif de l'étape (D-029) :** ce que E-07 affiche en sections : le mot du créateur (texte libre), à ne pas manquer (1 à 3 points), photos de l'étape (5 au plus), piste audio (à arbitrer pour le MVP). Rien d'obligatoire ; une section vide n'apparaît pas dans E-07.
 
 ### E-13 — Recherche ou création d'un lieu
 - **Composants :** recherche dans la base Widoo (nom, catégorie, distance) ; « Créer ce lieu » ; formulaire : nom, adresse avec géocodage et épingle ajustable, catégorie, horaires (facultatif, par jour), site ou lien de réservation, gamme de prix, photo.

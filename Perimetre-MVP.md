@@ -20,7 +20,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Monétisation | Freemium dès le MVP, recentré le 24 septembre 2026 (D-023) : tout est gratuit et sans limite, favoris et programmations compris, sauf les parcours Premium et la création au-delà du premier parcours ; Premium ouvre les parcours Premium (Widoo ou utilisateurs ; Signature = parcours de l'équipe Widoo, gratuits ou Premium, D-014). Affiliation préparée dans le schéma, non activée |
 | Accueil | Carte plein écran, résultats dans une bottom sheet organisée en sections, chacune avec « Voir tout » vers sa liste complète (E-01, E-04) ; pas de vue liste séparée ni de bascule carte / liste (révisé le 2026-09-22, entrée D-003 du [Design-Changelog](Design-Changelog)). Ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable (voir [Filtres-et-Recherche](Filtres-et-Recherche#recommandation--autour-de-moi-)) |
 | Notation | Note sur 5 et commentaire facultatif à la fin d'un parcours réalisé ; moyenne affichée et utilisée par la recommandation |
-| Vérification | À chaque étape cochée pendant le Go, puis récapitulatif en fin de parcours pour les étapes non renseignées |
+| Vérification | À chaque étape pendant le Go, après « J'y suis », puis récapitulatif en fin de parcours pour les étapes non renseignées |
 | Profil public | Page de créateur légère (avatar, prénom, parcours publiés, note moyenne) accessible depuis toute fiche ; badges et communauté après le MVP |
 | Base de données | PostgreSQL + PostGIS (voir [Architecture-Technique](Architecture-Technique)) |
 
@@ -44,7 +44,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Programmer et partir
 - Programmer : choisir date et heure de départ ; Widoo affiche la checklist des réservations et billets (liens externes).
-- Go : ouvre Google Maps avec les étapes en points de passage ; étapes à cocher, vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
+- Go : page du parcours en cours (E-07) ; Google Maps vers l'étape suivante ou avec les étapes en points de passage ; arrivée par « J'y suis », vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
 - Fin de parcours : note sur 5, commentaire facultatif, récapitulatif des vérifications manquantes.
 
 ### Espace personnel
@@ -64,7 +64,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 - Dashboard admin web : file de modération, édition des parcours et des lieux, signalements, statistiques de base.
 
 ### Vérification communautaire
-- Pendant le Go, à chaque étape cochée : « Tout allait bien ici ? » avec confirmation en un tap ou signalement (fermé, horaires faux, adresse fausse, autre) ; récapitulatif en fin de parcours.
+- Pendant le Go, à chaque étape, après « J'y suis » : « Tout allait bien ici ? » avec confirmation en un tap ou signalement (fermé, horaires faux, adresse fausse, autre) ; récapitulatif en fin de parcours.
 - Sur toute fiche, bloc de vérification par étape pour confirmer ou signaler hors parcours.
 - Date de dernière vérification affichée ; alerte sur la fiche parcours si un lieu a un signalement non traité.
 
