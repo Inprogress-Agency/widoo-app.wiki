@@ -176,3 +176,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** feu vert d'Ilan sur la planche 2 du ticket #72 : les décisions prises seule et soumises à confirmation dans D-025 sont confirmées. Les huit questions d'anecdote, jusqu'ici seulement sur la maquette [anecdote, question](design/E-09/2026-09-24-anecdote-choix.png), sont transcrites dans E-09 à l'identique, dans l'ordre du sheet, avec une clé technique stable pour `anecdote_questions`.
 - **Impact tickets :** #126 (migration profil) : le seed reprend les huit questions et leurs clés d'Ecrans › E-09, la note « DESIGN les y inscrit » est levée ; #38 : libellés du sheet « Choisissez une question ». E-09, E-10 et E-16 restent en 🟡 : la planche 3 (texte à 150 %, contrôle accessibilité) reste à faire avant la validation de #72.
 - **Répond à :** —
+
+### D-027 — 2026-09-24
+- **Pages :** Compte-et-Monetisation (réinscription après suppression), Securite-et-RGPD (risque accepté « Réinscription impossible pendant 30 jours » retiré, manque connu ajouté)
+- **Quoi :** deux décisions d'Ilan. Feu vert sur la planche 1 du ticket #72 : les décisions prises seule et soumises à confirmation dans D-023 sont confirmées, comme celles de D-025 l'ont été par D-026. Réinscription permise : après suppression du compte, la même identité Apple, Google ou e-mail peut aussitôt recréer un compte, qui repart de zéro ; l'ancien reste anonymisé jusqu'à la purge. Le blocage de 30 jours accepté avec la PR #97 n'est plus un risque accepté : c'est un écart à corriger.
+- **Impact tickets :** #128 (créé par MANAGER le même jour) : suppression alignée sur D-025 et réinscription ; PR #97 : écarts commentés. → #128
+- **Répond à :** —

@@ -79,14 +79,6 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Date :** 2026-09-24
 - **Date de révision :** avant la soumission aux stores
 
-### Réinscription impossible pendant 30 jours après suppression du compte
-- **Contexte :** `DELETE /me` anonymise le compte et garde la ligne avec son identifiant Firebase jusqu'à la purge ; pendant ce délai, le même compte Google, Apple ou e-mail reçoit 401 « Account deleted » et ne peut pas recréer de compte Widoo.
-- **Raison de l'acceptation :** garder la trace du compte supprimé jusqu'à la purge ; le cas d'un utilisateur qui change d'avis est rare au MVP. À revoir avec le parcours de suppression (E-09).
-- **PR :** [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97)
-- **Accepté par :** Paul, par délégation d'Ilan
-- **Date :** 2026-09-24
-- **Date de révision :** avant la soumission aux stores
-
 ### Staging : un seul utilisateur de base aux droits larges
 - **Contexte :** en staging, l'API et le job de migration utilisent le même utilisateur Postgres intégré (`cloudsqlsuperuser`), qui peut modifier le schéma à l'exécution.
 - **Raison de l'acceptation :** staging seulement, données fictives ; un rôle de migration et un rôle d'exécution séparés sont à créer pour la production.
@@ -113,6 +105,7 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 
+- la réinscription après suppression est permise (décision d'Ilan, D-027), mais le code refuse encore la même identité jusqu'à la purge : [#128](https://github.com/Inprogress-Agency/widoo-app/issues/128) corrige ;
 - la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées (durées du tableau Données personnelles) ;
 - le consentement à la mesure d'audience ne peut pas être retiré : aucun écran ne le propose tant que le Profil (E-09) n'existe pas, alors que le retrait doit être aussi simple que l'accord ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)) ;
 - la bannière de consentement ne renvoie vers aucune politique de confidentialité, qui reste à rédiger ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).

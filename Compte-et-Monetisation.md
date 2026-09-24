@@ -30,7 +30,7 @@ Un identifiant anonyme d'appareil sert à l'analytics et aux recherches récente
 - Firebase Authentication comme fournisseur d'identité ; l'API vérifie le jeton Firebase et gère ses propres utilisateurs en base (id interne, rôle, plan).
 - Rôles : `user`, `editor` (équipe Widoo, publie sans modération), `moderator`, `admin`.
 - Première connexion : prénom ou pseudo, prérempli par Apple ou Google et alors facultatif (règle de l'App Review), obligatoire pour une connexion par e-mail (E-10, D-025).
-- Suppression de compte depuis l'app (exigence des stores), sans choix (décision d'Ilan, D-025) : les parcours publiés restent en ligne, signés « Membre Widoo », sans lien vers le profil, avec leurs avis ; profil, photo, anecdotes, favoris, programmations, historique, brouillons, parcours privés et signaux sont supprimés. Confirmation par alerte système ; une reconnexion peut être demandée si la session est ancienne. L'abonnement du store n'est pas résilié avec le compte : la page de suppression le rappelle aux abonnés.
+- Suppression de compte depuis l'app (exigence des stores), sans choix (décision d'Ilan, D-025) : les parcours publiés restent en ligne, signés « Membre Widoo », sans lien vers le profil, avec leurs avis ; profil, photo, anecdotes, favoris, programmations, historique, brouillons, parcours privés et signaux sont supprimés. Confirmation par alerte système ; une reconnexion peut être demandée si la session est ancienne. L'abonnement du store n'est pas résilié avec le compte : la page de suppression le rappelle aux abonnés. Après suppression, la même identité Apple, Google ou e-mail peut aussitôt recréer un compte, qui repart de zéro (décision d'Ilan, D-027).
 
 ## Modèle économique
 
