@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
 
@@ -37,6 +37,18 @@ Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en s
 - Créer un jeu de données de démonstration : 10 parcours Paris — prêt
 - Instrumenter les événements analytics de la découverte — prêt
 - Construire la liste complète « Voir tout » d'une section de la sheet (E-04) — prêt
+
+### Epic — Exploitation et outillage
+
+Ce qui fait tourner et livrer le produit sans être une fonctionnalité : CI, dépendances, déploiement, builds mobiles. Né des découvertes de l'epic Socle technique (D-022) ; ses tickets ne bloquent pas les autres epics de v0.2.
+
+- Monter `pnpm/action-setup` en v6 et passer à pnpm 11 — à créer
+- Activer Dependabot `docker` et `github-actions` — à créer
+- Vérifier les scripts et les workflows en CI (`shellcheck`, `actionlint`) et fiabiliser « Detect code to verify » — à créer
+- Fiabiliser le déclenchement du déploiement de staging et décider s'il attend la CI de `main` — à créer
+- Initialiser EAS, ses variables par environnement et le build `preview` sur `main` — à créer
+- Installer `expo-updates` pour les mises à jour OTA — à créer
+- Envoyer les source maps à Sentry depuis les builds EAS — à créer
 
 ### Epic — Filtres, recherche et recommandation
 

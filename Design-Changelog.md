@@ -146,3 +146,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** trois écarts du staging GCP acceptés par Paul, par délégation d'Ilan, à la revue de [#111](https://github.com/Inprogress-Agency/widoo-app/pull/111) : utilisateur de base unique aux droits larges, TLS vers Cloud SQL sans vérification du certificat, sortie VPC directe au lieu du connecteur. Tous trois à revoir avant la mise en place de la production.
 - **Impact tickets :** à prévoir avec le ticket de la production : rôles de base séparés et vérification du certificat.
 - **Répond à :** —
+
+### D-022 — 2026-09-24
+- **Pages :** Roadmap (v0.2, nouvel epic « Exploitation et outillage »)
+- **Quoi :** l'epic Socle technique ([#13](https://github.com/Inprogress-Agency/widoo-app/issues/13)) est clos ; ses découvertes d'outillage et d'exploitation n'entrent dans aucun epic ouvert. Nouvel epic « Exploitation et outillage », jalon v0.2, non bloquant pour Carte et découverte ni pour Filtres : CI et dépendances (pnpm 11, Dependabot `docker` et `github-actions`, `shellcheck` et `actionlint` en CI, étape « Detect code to verify »), déploiement de staging (déclenchement manqué sur `main` le 2026-09-24, attente éventuelle de la CI), EAS (`eas init`, variables par environnement, build `preview` sur `main`, `expo-updates`, source maps Sentry). Décision de Paul, 2026-09-24. Le tri détaillé de toute l'Inbox, epic par epic, est dans le commentaire de passation de l'Inbox du 2026-09-24.
+- **Impact tickets :** à faire par MANAGER : créer l'epic (`type:epic`, `area:infra`, milestone v0.2) et ses tickets ; amender [#32](https://github.com/Inprogress-Agency/widoo-app/issues/32) (données de démonstration) pour qu'elles se chargent aussi en staging, où `db:seed` est refusé.
+- **Répond à :** —
