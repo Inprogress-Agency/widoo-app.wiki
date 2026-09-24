@@ -2,7 +2,7 @@
 
 > **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #81
 
-Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-029 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-030 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
 Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
@@ -13,13 +13,14 @@ Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, c
 | `color` | 59 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
 | `type` | Plus Jakarta Sans, 20 styles en trois groupes (Titres, Chiffres, Texte) |
 | `spacing`, `radius`, `size`, `shadow` | espacements, rayons, tailles de composants, ombre de la barre d'onglets |
-| `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton |
+| `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton, mouvement (`mappings.motion`, D-030) |
 
 ## Principes
 
 - **Blanc, doux, photo.** Fond blanc pur, surfaces en gris chaud, photos grandes. Les surfaces se distinguent par leur couleur et leur rayon, jamais par une bordure.
 - **Une seule surface sombre, et rarement.** L'encre (`surface-strong`) est réservée à la chip active, à l'onglet actif, à la tooltip de la carte (troisième surface sombre, D-004), au bouton et à la pastille Premium (D-014), à la pastille « Fin du parcours », au toast (D-025), et à la page immersive du parcours en cours et à son mini-lecteur (E-07, D-029). Rien d'autre n'est sombre.
 - **Une seule ombre.** `shadow-tabbar` sous la barre d'onglets flottante (D-003), le toast (D-025) et le mini-lecteur (D-029), les éléments qui flottent ; tout le reste est à plat.
+- **Un mouvement sobre.** De 200 à 350 ms, sans rebond, identique sur iOS et Android ; un geste suit le doigt ; « Réduire les animations » respecté (D-030). Voir [Mouvement](#mouvement).
 - **Le parcours avant le lieu.** Une card ou une fiche montre d'abord ce qu'on va vivre (photo, titre, ambiance), puis ce qui rassure (budget en chiffre clé, durée, distance).
 - **Accessible par défaut.** Voir [Accessibilité](#accessibilité--règles-pour-le-code).
 
@@ -271,6 +272,50 @@ Contrastes des icônes sur `surface-strong` : 8,09:1, 7,69:1, 9,67:1, 6,40:1 (4,
 ## Parcours en cours (page immersive)
 
 E-07 (D-029) est la seule page sombre de l'app, sur le modèle de l'écran « En cours de lecture » d'une app de musique : une seule page qui défile. En haut, la photo de l'étape en plein cadre (600 px) sous un voile dégradé vers `surface-strong` ; dessus, le statut (« En route vers l'étape 2 », « Étape 2 sur 4, vous y êtes »), le nom en 30/36 800 `on-strong`, la progression (un segment de 4 px par étape, `on-strong` sur blanc à 28 %, pastille de 12 px) et les commandes de 52 px, toujours dans cet ordre : « Itinéraire » à gauche en verre (`toast-action`), « J'y suis » à droite en blanc, texte `ink`. En faisant défiler, la photo se réduit dans un en-tête compact `surface-strong` et le contenu de l'étape suit en sections : cartes `surface-strong-raised`, `radius-section` (20), titres 17/22 800 `on-strong`, icônes, liens et numéros `info-on-strong`, « Ouvert » `success-on-strong`. Disques posés sur la photo : encre à 40 %, icône `on-strong`. Mini-lecteur : `surface-strong`, 64 px, `radius-section`, `shadow-tabbar`, au-dessus de la barre d'onglets sur tous les onglets. Détails : `mappings.immersive` et [Ecrans › E-07](Ecrans#e-07--parcours-en-cours-go).
+
+## Mouvement
+
+Validé le 24 septembre 2026 (D-030), à ajuster sur appareil selon le ressenti. Sobre et natif, identique sur iOS et Android : de 200 à 350 ms, sans rebond ; un geste suit le doigt et finit sa course selon sa vitesse ; le réglage système « Réduire les animations » est respecté partout. Valeurs : `mappings.motion`. Planches : [principes](design/mouvement/2026-09-24-principes.png), [catalogue 1](design/mouvement/2026-09-24-catalogue-1.png), [catalogue 2](design/mouvement/2026-09-24-catalogue-2.png), [écran par écran](design/mouvement/2026-09-24-ecrans.png) ; sur le canevas, les exemples tournent en boucle.
+
+| Durée | Valeur | Pour |
+|---|---|---|
+| `press` | 100 ms | Retour d'appui : boutons pleins assombris (voile `ink` à 8 %), cards et disques à 97 %, liens et icônes à 60 % d'opacité ; relâché en 200 ms. |
+| `fade` | 200 ms | Fondus : changement d'état, fondu enchaîné, tooltip, arrivée d'un contenu chargé, sortie d'un toast. |
+| `base` | 300 ms | Déplacement lancé par l'app (sheet, étape dépliée), entrée d'un toast, fermeture d'une modale, retour d'une page. |
+| `page` | 350 ms | Page poussée, modale qui monte, card vers fiche, mini-lecteur (valeur d'iOS, par défaut dans React Navigation). |
+| `map` | 500 ms | Recadrage de la caméra de la carte. |
+| `shimmer` | 1 200 ms | Balayage des squelettes, en boucle. Rien ne s'affiche pour un chargement de moins de 300 ms. |
+
+Courbes : `standard` `cubic-bezier(0.2, 0, 0, 1)` pour tout ce qui entre à l'écran ou s'y déplace ; `exit` `cubic-bezier(0.3, 0, 1, 1)` pour ce qui quitte l'écran (modale qui descend, sheet qui se ferme) ; `linear` pour les boucles. À la fin d'un geste : ressort sans dépassement (damping 500, stiffness 1000, mass 3), celui de @gorhom/bottom-sheet sur iOS, appliqué aussi à Android.
+
+| Modèle | Où | Règle |
+|---|---|---|
+| M-01 Card vers fiche | E-01, E-04, E-09, E-16 vers E-05 | La photo de la card grandit jusqu'à la photo de la fiche (coins de 12 à 0), la fiche apparaît en fondu dessous ; `page` à l'ouverture, `base` au retour. Glisser vers le bas pour fermer. Sans card visible (liste défilée, tooltip, lien, notification) : M-02. |
+| M-02 Modale qui monte | E-05 sans card, E-06, E-07, éditeur | Monte du bas, onglets compris (`page`, `standard`) ; redescend (`base`, `exit`). Glisser vers le bas pour fermer, sur les deux systèmes. |
+| M-03 Page poussée | « Voir tout », Réglages, Modifier le profil, E-16, carte de E-07 | Arrive de la droite, la page quittée recule d'un tiers sous un voile `ink` à 10 % (`page`) ; retour inverse (`base`). Geste depuis le bord gauche ; sur Android, geste et bouton retour du système. Barre d'onglets fixe. |
+| M-04 Sheet à crans | E-01, E-04, E-02, E-07 | Suit le doigt, se cale sur le cran le plus proche dans le sens du geste (ressort) ; déplacée par l'app : `base`. Vibration de sélection à chaque cran atteint au doigt. |
+| M-05 Sheet modale et voile | E-03, tri, E-10, Créateur certifié, anecdotes, E-17 | Voile de 0 à 40 %, sheet qui monte (`page`) ; fermeture `base` `exit`, par glissé ou sur le voile. Étape suivante dans la sheet : fondu enchaîné et hauteur `base`. Posée sur le clavier, elle suit le clavier. |
+| M-06 Toast | Tous les résultats d'action | Monte de 16 px en fondu (`base`) ; reste 4 s, 6 s ou jusqu'à l'action ; s'efface sur place (`fade`) ; glisser vers le bas pour le chasser. |
+| M-07 Carte | E-01, E-02, E-04 | Caméra `map` (Mapbox `easeTo`) ; tooltip en fondu depuis son ancre, tracé et étapes en fondu, résumé en fondu enchaîné (`fade`). Sur le canevas, le recadrage est simulé par un fondu. |
+| M-08 Changements d'état | Chips, étapes de E-05, sheet de E-04, E-07, E-10, E-15 | Couleurs et coches en fondu (`fade`) ; hauteurs `base` avec contenu en fondu, chevron qui tourne ; contenu remplacé en fondu enchaîné, sans glisser. |
+| M-09 Chargement | E-01, E-04, E-05, E-09, E-16 | Squelettes gris chaud à balayage `shimmer` ; contenu en fondu (`fade`) ; anneau pour un bouton en calcul et le défilement infini. |
+| M-10 Défilement | E-05, E-07 | Lié au doigt : photo à demi-vitesse ; barre blanche (E-05) ou en-tête compact (E-07) en fondu sur 48 px de défilement. |
+| M-11 Mini-lecteur | E-07, tous les onglets | La page descend et s'efface vers la barre d'onglets, le mini-lecteur est déjà dessous ; réouverture en remontant (`page`). |
+| M-12 Actions clés | Favori, note, J'y suis | Cœur plein avec léger rebond (1,2 en 300 ms) ; étoiles en cascade (50 ms) et libellé en fondu ; J'y suis à 97 % pendant l'appui puis statut en fondu enchaîné. |
+
+| Retour tactile | iOS (expo-haptics) | Android (`performAndroidHapticsAsync`) |
+|---|---|---|
+| Favori ajouté | `impactAsync(Light)` | `Toggle_On` |
+| J'y suis | `impactAsync(Medium)` | `Confirm` |
+| Chaque étoile de la note, cran de sheet atteint au doigt | `selectionAsync()` | `Clock_Tick` |
+| Toast de succès | `notificationAsync(Success)` | `Confirm` |
+| Toast d'erreur | `notificationAsync(Error)` | `Reject` |
+
+Rien d'autre ne vibre (ni onglets, ni chips, ni défilement, ni ouverture de page) ; sur iOS, rien ne vibre en mode économie d'énergie.
+
+- **Réduire les animations :** déplacements remplacés par un fondu `fade` sur place ; demi-vitesse, balayage, rebonds et cascades supprimés ; caméra sans animation ; un geste suit toujours le doigt, sans ressort à la fin ; vibrations conservées. Reanimated saute à la fin quand le réglage est actif (`ReduceMotion.System`) : les fondus de remplacement sont en `ReduceMotion.Never`.
+- **Règles générales :** changement d'onglet sans animation (le mini-lecteur reste en place) ; ce qui est posé sur le clavier suit son animation ; alertes et fenêtres du système (Apple, Google, partage) gardent leurs animations ; rien au-delà de 500 ms, sauf les boucles de chargement.
+- **Pour le code :** pages poussées en native stack d'expo-router avec `animation: 'ios_from_right'` sur Android (iOS garde son animation par défaut, la même) ; modales en `slide_from_bottom` sur les deux systèmes, le glisser vers le bas codé avec react-native-gesture-handler et Reanimated (le native stack ne le propose que sur iOS) ; card vers fiche faite à la main (mesurer la photo, l'animer dans une couche au-dessus de tout, ouvrir la fiche sans animation dessous), car les transitions partagées de Reanimated sont expérimentales ; `animationConfigs` explicite et identique sur les deux systèmes pour @gorhom/bottom-sheet, qui anime par défaut en ressort sur iOS et en 250 ms sur Android.
 
 ## Ton et rédaction
 
