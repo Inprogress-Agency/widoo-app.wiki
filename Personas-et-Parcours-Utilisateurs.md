@@ -40,7 +40,7 @@ Critères de succès : aucune demande de compte avant l'étape 7 ; moins de 3 s 
 1. Depuis `E-05`, appui sur Favori sans être connecté.
 2. Sheet de connexion au-dessus de la fiche (Apple, Google, e-mail), sans la quitter. `E-10`
 3. Après connexion, l'action initiale est exécutée automatiquement (le favori est ajouté).
-4. Première connexion : demande de prénom et d'acceptation des CGU ; pas de questionnaire.
+4. Première connexion : prénom ou pseudo, prérempli et facultatif avec Apple ou Google, à saisir avec un e-mail ; les conditions sont acceptées sous les boutons de connexion ; pas de questionnaire. `E-10`
 
 Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 

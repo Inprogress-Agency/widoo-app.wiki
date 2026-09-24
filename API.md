@@ -32,7 +32,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/me` | Profil complet (bio, quartier, anecdotes, à la une), rôle, plan, préférences, `canCreateRoute` (faux pour un compte gratuit qui a déjà son parcours), certification (critères avec valeur, seuil et état). Plus de compteurs du mois (D-023) |
 | PATCH | `/me` | Prénom ou pseudo, avatar, bio (150 caractères), quartier (facultatif), `isPublic`, préférences de notification, `anecdotes` (liste ordonnée `[{ questionKey, answer }]`, 3 au plus, question unique, réponse de 150 caractères) et `featuredRouteIds` (3 au plus, parcours publiés de l'appelant), enregistrés en une transaction par « Enregistrer » de Modifier le profil ; 422 `validation_error` sinon |
 | POST | `/webhooks/revenuecat` | Webhook signé : met à jour `plan` et `plan_expires_at` |
-| DELETE | `/me` | Suppression de compte (anonymisation ou purge selon `mode`) |
+| DELETE | `/me` | Suppression de compte, sans paramètre (D-025) : parcours publiés anonymisés (auteur « Membre Widoo »), tout le reste supprimé |
 | POST | `/me/devices` | Enregistrement du jeton push |
 
 ## Favoris et programmation (auth)

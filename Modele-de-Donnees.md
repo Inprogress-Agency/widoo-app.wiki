@@ -52,7 +52,7 @@ erDiagram
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
 | plan_expires_at | timestamptz | |
 | revenuecat_app_user_id | text | |
-| is_public | boolean | profil public de créateur visible, défaut `true` |
+| is_public | boolean | profil public de créateur visible, défaut `true` ; interrupteur « Profil public » des Réglages (D-025) |
 | bio | text | 150 caractères au plus, facultative, affichée sur le profil (D-023) |
 | neighborhood | text | quartier affiché sur le profil (« Paris 11e »), facultatif |
 | is_certified | boolean | badge Créateur certifié, défaut `false`, recalculé chaque nuit |
