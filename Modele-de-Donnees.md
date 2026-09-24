@@ -197,7 +197,7 @@ Unique `(route_id, position)`.
 `(user_id, position)` et `(user_id, question_key)` uniques (D-023).
 
 ### anecdote_questions
-`key`, `label`, `position`, `is_active`. Huit questions au lancement, gérées côté serveur et servies par `/config`.
+`key`, `label`, `position`, `is_active`. Huit questions au lancement, listées avec leur clé dans [Ecrans › E-09](Ecrans#e-09--mon-profil-et-r%C3%A9glages) (D-026), gérées côté serveur et servies par `/config`.
 
 ### user_featured_routes
 `user_id`, `route_id` (parcours publié de l'utilisateur), `position` (1 à 3) ; `(user_id, position)` et `(user_id, route_id)` uniques. La ligne disparaît si le parcours n'est plus publié (D-023).
