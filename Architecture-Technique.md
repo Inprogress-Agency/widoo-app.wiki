@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #125
 
 ## Choix et justifications
 
@@ -9,6 +9,7 @@
 | Mobile | Expo (SDK courant), expo-router, TypeScript | React Native avec build cloud (EAS), mises à jour OTA, routage par fichiers |
 | Carte | Mapbox (`@rnmapbox/maps`) | Style personnalisé conforme à la maquette, marqueurs riches, geocoding, directions ; coût nul aux volumes du MVP |
 | UI | `@gorhom/bottom-sheet`, `react-native-reanimated`, composants maison | Bottom sheet fluide sans dépendance à une lib UI lourde |
+| Style | NativeWind, thème généré depuis [`tokens.json`](design/design-system/tokens.json) ; `StyleSheet` occasionnellement, pour les cas que NativeWind couvre mal (styles animés, couches Mapbox, valeurs calculées à l'exécution) | Décision d'Ilan du 2026-09-24 (D-024) : standard mobile de l'agence, connu de l'équipe et rapide à écrire ; le preset Tailwind généré pourra servir aussi à l'admin web. Une seule source de valeurs, aucune valeur de style en dur. Écarté : `StyleSheet` partout avec un thème recopié à la main, qui avait divergé de `tokens.json` |
 | Données client | TanStack Query, Zustand pour l'état local, MMKV pour la persistance | Cache, retry, invalidation ; état de filtres et brouillons hors ligne |
 | API | Node 22, Fastify 5, TypeScript, Zod | Validation par schéma, performances, typage partagé ; Express reste possible mais n'apporte rien de plus ici |
 | Base | PostgreSQL 16 + PostGIS sur Cloud SQL, Drizzle ORM | Requêtes géographiques et filtres combinés natifs, relations, migrations versionnées ; Firestore écarté (une seule clause `array-contains-any` par requête, géo par geohash, pas de jointures) |
@@ -76,6 +77,7 @@ Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l
 - Performance : première carte affichée sous 3 s en 4G, liste virtualisée, images via `expo-image` avec tailles servies adaptées.
 - Deep links : `widoo://route/<id>` et `https://widoo.app/r/<id|share_token>` (App Links et Universal Links).
 - i18n : `i18next`, français seul livré, clés en anglais.
+- Style (D-024) : NativeWind. Le preset Tailwind et les correspondances (familles, catégories de lieux, icônes de filtre, pastilles, points d'ambiance) sont générés depuis `tokens.json`, dont le dépôt garde une copie tenue identique à celle du wiki et vérifiée en CI. Le preset remplace les valeurs par défaut de Tailwind, et un lint bloquant refuse toute valeur de style en dur. Des composants de base (texte, icône, bouton, chip, pastille, point d'ambiance, pastille d'étape, card) portent les règles d'accessibilité de [Direction-Artistique](Direction-Artistique#accessibilit%C3%A9--r%C3%A8gles-pour-le-code) ; les écrans les assemblent.
 - Accessibilité : labels sur tous les contrôles, contraste AA, tailles dynamiques.
 
 ## Qualité
