@@ -140,3 +140,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** complète D-019 : les deux règles de suppression de Sentry (empreinte d'appareil, géolocalisation déduite de l'IP) sont posées au niveau de l'organisation et couvrent tous les projets, dont `widoo-api` ; la recette de [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109) a montré que Sentry y ajoutait la ville du serveur émetteur.
 - **Impact tickets :** aucun.
 - **Répond à :** —
+
+### D-021 — 2026-09-24
+- **Pages :** Securite-et-RGPD (Risques acceptés)
+- **Quoi :** trois écarts du staging GCP acceptés par Paul, par délégation d'Ilan, à la revue de [#111](https://github.com/Inprogress-Agency/widoo-app/pull/111) : utilisateur de base unique aux droits larges, TLS vers Cloud SQL sans vérification du certificat, sortie VPC directe au lieu du connecteur. Tous trois à revoir avant la mise en place de la production.
+- **Impact tickets :** à prévoir avec le ticket de la production : rôles de base séparés et vérification du certificat.
+- **Répond à :** —

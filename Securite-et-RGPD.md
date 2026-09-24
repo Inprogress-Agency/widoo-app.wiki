@@ -87,13 +87,37 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Date :** 2026-09-24
 - **Date de révision :** avant la soumission aux stores
 
+### Staging : un seul utilisateur de base aux droits larges
+- **Contexte :** en staging, l'API et le job de migration utilisent le même utilisateur Postgres intégré (`cloudsqlsuperuser`), qui peut modifier le schéma à l'exécution.
+- **Raison de l'acceptation :** staging seulement, données fictives ; un rôle de migration et un rôle d'exécution séparés sont à créer pour la production.
+- **PR :** [#111](https://github.com/Inprogress-Agency/widoo-app/pull/111)
+- **Accepté par :** Paul, par délégation d'Ilan
+- **Date :** 2026-09-24
+- **Date de révision :** avant la mise en place de la production
+
+### Staging : TLS vers Cloud SQL sans vérification du certificat
+- **Contexte :** l'URL de la base utilise `sslmode=require` : la connexion est chiffrée (l'instance refuse le clair) mais le client ne vérifie pas le certificat du serveur ; elle ne passe que par le réseau privé du projet.
+- **Raison de l'acceptation :** instance sans IP publique, joignable seulement depuis le VPC ; vérification du certificat (CA de l'instance) à ajouter pour la production.
+- **PR :** [#111](https://github.com/Inprogress-Agency/widoo-app/pull/111)
+- **Accepté par :** Paul, par délégation d'Ilan
+- **Date :** 2026-09-24
+- **Date de révision :** avant la mise en place de la production
+
+### Staging : sortie VPC directe au lieu du connecteur VPC
+- **Contexte :** le ticket [#24](https://github.com/Inprogress-Agency/widoo-app/issues/24) prévoyait un connecteur VPC ; Cloud Run utilise la sortie VPC directe vers le sous-réseau `widoo-run`.
+- **Raison de l'acceptation :** même accès privé à Cloud SQL, sans les 10 € par mois du connecteur.
+- **PR :** [#111](https://github.com/Inprogress-Agency/widoo-app/pull/111)
+- **Accepté par :** Paul, par délégation d'Ilan
+- **Date :** 2026-09-24
+- **Date de révision :** avant la mise en place de la production
+
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 
 - la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées (durées du tableau Données personnelles) ;
 - le consentement à la mesure d'audience ne peut pas être retiré : aucun écran ne le propose tant que le Profil (E-09) n'existe pas, alors que le retrait doit être aussi simple que l'accord ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)) ;
 - la bannière de consentement ne renvoie vers aucune politique de confidentialité, qui reste à rédiger ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).
 
-Des risques résiduels sont encore déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91) (fusionnée), [#96](https://github.com/Inprogress-Agency/widoo-app/pull/96) et [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97) (gardes d'authentification déclarées route par route), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#110](https://github.com/Inprogress-Agency/widoo-app/pull/110) à [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
+Des risques résiduels sont encore déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91) (fusionnée), [#96](https://github.com/Inprogress-Agency/widoo-app/pull/96) et [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97) (gardes d'authentification déclarées route par route), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
 
 ## Avant lancement
 
