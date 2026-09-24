@@ -128,3 +128,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** deux manques relevés à la revue de [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) (bannière de consentement et PostHog UE), à combler avant la soumission aux stores : retrait du consentement à la mesure d'audience depuis l'app (Profil, E-09), et lien de la bannière vers la politique de confidentialité, à rédiger.
 - **Impact tickets :** à créer par MANAGER : retrait du consentement dans E-09 ; rédaction et publication de la politique de confidentialité, puis lien depuis la bannière.
 - **Répond à :** —
+
+### D-019 — 2026-09-24
+- **Pages :** Securite-et-RGPD (Données personnelles)
+- **Quoi :** réglages obligatoires de PostHog et de Sentry consignés, tels que vérifiés en recette de [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) et [#108](https://github.com/Inprogress-Agency/widoo-app/pull/108) : régions UE, IP non conservée, filtrage serveur de Sentry, et deux règles de suppression sur les projets mobiles (empreinte d'appareil et géolocalisation déduite de l'IP), sans lesquelles les rapports de plantage contenaient la ville de l'utilisateur et un identifiant stable de l'appareil.
+- **Impact tickets :** aucun ticket ; à appliquer à chaque nouveau projet PostHog ou Sentry (API, production).
+- **Répond à :** —
