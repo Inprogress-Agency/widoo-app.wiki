@@ -136,7 +136,7 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | title | text | nullable, sinon nom du lieu |
 | description | text | le mot du créateur : « Le mot de {prénom} » dans E-07, conseil dans E-05 ; facultatif |
 | highlights | text[] | « À ne pas manquer » dans E-07, 1 à 3 points, facultatif (D-029) |
-| audio_path, audio_duration_s | text, smallint | piste « Écouter » de E-07, facultative, à arbitrer pour le MVP (D-029) |
+| audio_path, audio_duration_s | text, smallint | piste audio du créateur, colonne gardée mais hors MVP : aucun écran ni lecteur (D-029) |
 | duration_min | smallint | |
 | cost_per_person | numeric | estimé, nullable |
 | booking_required | boolean | |

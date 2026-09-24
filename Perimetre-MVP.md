@@ -88,6 +88,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 - Autres villes que Paris (le modèle le permet, l'offre non).
 - Import automatique de lieux depuis Google Places à grande échelle (une recherche manuelle assistée à la création reste dans le MVP).
 - Mode hors ligne.
+- Piste audio du créateur sur les étapes, section « Écouter » de E-07 : la colonne est prévue dans le modèle de données, sans écran ni lecteur (décision d'Ilan, D-029).
 
 ## Hypothèses à valider avec le MVP
 

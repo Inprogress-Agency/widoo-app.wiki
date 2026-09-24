@@ -122,7 +122,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 - **Vérification :** Oui confirme le lieu (poids 2, voir [Creation-et-Moderation](Creation-et-Moderation)) ; Signaler ouvre le choix du motif (planche 2). Un lieu sans réponse est reproposé dans E-15.
 - **Contenu de l'étape :** une seule page qui défile. Tout monte ensemble, la photo défile plus lentement et s'assombrit ; quand le titre passe sous la barre du haut, un en-tête compact encre apparaît (vignette, nom, statut ; réduire et carte restent). Glisser vers le bas ou toucher l'en-tête ramène la photo. Sections en cartes `surface-strong-raised` de rayon 20, titres 17 px, dans cet ordre :
   - Pratique : « Ouvert » en vert et horaires du jour, prix, réservation et « Réserver », vérification (« Vérifié par 12 visiteurs le 20 sept. ») ;
-  - Écouter : piste audio du créateur et sa durée (à arbitrer pour le MVP) ;
+  - Écouter : hors MVP (décision d'Ilan, D-029) ; la maquette montre la section, l'app ne la construit pas ;
   - Le mot de {prénom} : texte libre du créateur, 6 lignes puis « Lire la suite » ;
   - À ne pas manquer : 1 à 3 points numérotés ;
   - En images : jusqu'à 5 photos, en défilement horizontal ;
@@ -238,7 +238,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 ### E-12 — Éditeur de parcours (étapes)
 - **Composants :** liste réordonnable des étapes ; par étape : lieu, durée, coût, note de transition (« Le chemin de {prénom} » dans E-07) ; entre deux étapes : distance et temps de marche calculés ; en bas : durée totale, budget, distance, avertissements de cohérence ; boutons Ajouter une étape, Aperçu, Enregistrer en privé, Soumettre.
 - **États :** cohérence OK ; avertissements non bloquants ; erreurs bloquantes (voir [Orchestration](Orchestration)).
-- **Contenu facultatif de l'étape (D-029) :** ce que E-07 affiche en sections : le mot du créateur (texte libre), à ne pas manquer (1 à 3 points), photos de l'étape (5 au plus), piste audio (à arbitrer pour le MVP). Rien d'obligatoire ; une section vide n'apparaît pas dans E-07.
+- **Contenu facultatif de l'étape (D-029) :** ce que E-07 affiche en sections : le mot du créateur (texte libre), à ne pas manquer (1 à 3 points), photos de l'étape (5 au plus). La piste audio est hors MVP : rien à saisir (D-029). Rien d'obligatoire ; une section vide n'apparaît pas dans E-07.
 
 ### E-13 — Recherche ou création d'un lieu
 - **Composants :** recherche dans la base Widoo (nom, catégorie, distance) ; « Créer ce lieu » ; formulaire : nom, adresse avec géocodage et épingle ajustable, catégorie, horaires (facultatif, par jour), site ou lien de réservation, gamme de prix, photo.

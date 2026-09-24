@@ -90,10 +90,11 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 
 - Exposer la programmation : POST/PATCH /me/planned, timeline datée, checklist
 - Construire l'écran Programmer (E-06) — attend la maquette
-- Construire la journée en cours et le lien Google Maps (E-07) — attend la maquette
+- Construire le parcours en cours et le lien Google Maps (E-07) — attend la maquette
 - Construire Mes parcours : À venir, Enregistrés, Passés (E-08) — attend la maquette
 - Envoyer les rappels push J-1 et H-1 des parcours programmés
 - Noter un parcours en fin de sortie (E-15) et afficher les avis — attend la maquette
+- Migration parcours en cours : statut stopped, closed_by, planned_steps.arrived_at, steps.highlights, media.owner_type step, retrait de planned_routes.personal_note — attend la maquette
 
 ## v0.5 — Création et vérification communautaire (3 à 4 semaines)
 
@@ -110,7 +111,7 @@ N'importe quel utilisateur crée un parcours cohérent ; la communauté maintien
 ### Epic — Vérification communautaire
 
 - Enregistrer confirmations et signalements de lieux avec pondération et statuts
-- Afficher et saisir la vérification des lieux dans la fiche et la journée en cours — attend la maquette
+- Afficher et saisir la vérification des lieux dans la fiche et le parcours en cours — attend la maquette
 
 ## v0.6 — Admin et modération (2 semaines)
 

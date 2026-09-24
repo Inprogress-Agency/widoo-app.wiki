@@ -102,7 +102,7 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 | `error-on-strong` | `#FF6B5A` | Icône du toast d'erreur sur surface-strong (6,40:1 ; 4,84:1 sur sa pastille). Le toast d'attention prend amber. |
 | `toast-disc` | `rgba(255, 255, 255, 0.10)` | Pastille de l'icône du toast, sur surface-strong. |
 | `toast-action` | `rgba(255, 255, 255, 0.14)` | Pilule de l'action du toast (« Réessayer ») et boutons en verre de E-07 (« Itinéraire », Oui, Signaler), texte on-strong (11,88:1). |
-| `surface-strong-raised` | `rgba(255, 255, 255, 0.06)` | Cartes des sections sur encre de E-07 (Pratique, Écouter, Le mot…), radius-section ; texte on-strong 15,3:1, info-on-strong 6,6:1, success-on-strong 6,9:1 (D-029). |
+| `surface-strong-raised` | `rgba(255, 255, 255, 0.06)` | Cartes des sections sur encre de E-07 (Pratique, Le mot…), radius-section ; texte on-strong 15,3:1, info-on-strong 6,6:1, success-on-strong 6,9:1 (D-029). |
 
 **Carte**
 

@@ -67,7 +67,7 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 1. Depuis l'accueil, bouton Créer (compte requis). `E-11` Un compte gratuit qui a déjà son parcours voit `E-17` : le premier parcours est offert, les suivants demandent Premium.
 2. Saisie du titre, de la description, choix d'ambiances et de publics, photos.
 3. Ajout des étapes : recherche d'un lieu existant dans Widoo ; sinon création du lieu (nom, adresse géocodée, catégorie, horaires optionnels, site, prix indicatif). `E-12`, `E-13`
-4. Pour chaque étape : durée conseillée, coût estimé, note de transition facultative ; et, tous facultatifs, ce que `E-07` affichera pendant la sortie : le mot du créateur, 1 à 3 points à ne pas manquer, jusqu'à 5 photos, une piste audio (à arbitrer pour le MVP) (D-029).
+4. Pour chaque étape : durée conseillée, coût estimé, note de transition facultative ; et, tous facultatifs, ce que `E-07` affichera pendant la sortie : le mot du créateur, 1 à 3 points à ne pas manquer, jusqu'à 5 photos (D-029) ; la piste audio est hors MVP.
 5. Widoo calcule distances, temps de marche, durée totale, budget, et affiche les avertissements de cohérence (voir [Orchestration](Orchestration)).
 6. Enregistrement en brouillon, ou en privé (utilisable par l'auteur, programmable, partageable par lien), ou soumission à publication.
 7. Soumission : passage en attente de modération ; l'auteur est notifié du résultat avec les motifs en cas de refus.
