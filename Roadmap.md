@@ -24,6 +24,7 @@ Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloq
 - Mettre en place CI, template de PR, CLAUDE.md, SECURITY.md et journal des décisions — prêt
 - Déployer l'API en staging sur GCP : Cloud SQL, Cloud Run, Secret Manager — prêt
 - Générer le thème NativeWind depuis tokens.json et migrer l'app — prêt
+
 ## v0.2 — Découverte (2 à 3 semaines)
 
 Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en sections, filtrer, lire les cards.
@@ -67,6 +68,7 @@ Comprendre un parcours, l'enregistrer, voir qui l'a créé.
 - Ajouter favoris, partage par lien et deep links
 - Afficher le profil public de créateur (E-16) — attend la maquette
 - Migration profil : colonnes users (bio…), tables user_anecdotes, anecdote_questions, user_featured_routes, seuils de certification dans settings — attend la maquette
+
 ### Epic — Fiche parcours et orchestration
 
 - Calculer les transitions entre étapes (Directions + cache) dans packages/orchestration
@@ -121,6 +123,7 @@ Publier et maintenir sans toucher à la base.
 - Construire l'édition des lieux et parcours, l'import CSV et le tableau de bord (A-04, A-05)
 - Planifier le recalcul nocturne et le passage en needs_fix
 - Recalcul nocturne du badge Créateur certifié et attribution ou retrait manuel par l'équipe (A-04) — attend la maquette
+
 ## v1.0 — Lancement Paris (2 à 3 semaines)
 
 Stores et premiers utilisateurs.
