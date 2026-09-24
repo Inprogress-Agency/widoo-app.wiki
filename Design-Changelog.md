@@ -134,3 +134,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** réglages obligatoires de PostHog et de Sentry consignés, tels que vérifiés en recette de [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) et [#108](https://github.com/Inprogress-Agency/widoo-app/pull/108) : régions UE, IP non conservée, filtrage serveur de Sentry, et deux règles de suppression sur les projets mobiles (empreinte d'appareil et géolocalisation déduite de l'IP), sans lesquelles les rapports de plantage contenaient la ville de l'utilisateur et un identifiant stable de l'appareil.
 - **Impact tickets :** aucun ticket ; à appliquer à chaque nouveau projet PostHog ou Sentry (API, production).
 - **Répond à :** —
+
+### D-020 — 2026-09-24
+- **Pages :** Securite-et-RGPD (Données personnelles)
+- **Quoi :** complète D-019 : les deux règles de suppression de Sentry (empreinte d'appareil, géolocalisation déduite de l'IP) sont posées au niveau de l'organisation et couvrent tous les projets, dont `widoo-api` ; la recette de [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109) a montré que Sentry y ajoutait la ville du serveur émetteur.
+- **Impact tickets :** aucun.
+- **Répond à :** —

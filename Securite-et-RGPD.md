@@ -48,9 +48,9 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 - Droits : accès, rectification (profil), effacement (suppression de compte dans l'app), portabilité (export JSON depuis le profil, v1).
 - Mineurs : service réservé aux 16 ans et plus (CGU) ; pas de vérification d'âge au MVP.
 - Sous-traitants : Google Cloud (UE), Firebase, Mapbox, PostHog (UE), Sentry (UE), Expo. Registre des traitements et politique de confidentialité à rédiger avant la soumission aux stores.
-- Réglages obligatoires des sous-traitants, à reproduire sur chaque nouveau projet (staging, production, API) :
+- Réglages obligatoires des sous-traitants, à vérifier sur chaque nouvelle organisation ou nouveau projet :
   - PostHog : organisation et projets sur **PostHog Cloud UE** (`eu.posthog.com`), « Discard client IP data » activé ; l'assistant PostHog AI n'est pas utilisé.
-  - Sentry : organisation en région **UE** (DSN en `.de.sentry.io`) ; « Require Data Scrubber », « Require Using Default Scrubbers » et « Prevent Storing of IP Addresses » activés au niveau de l'organisation ; sur chaque projet mobile, règles avancées « Remove » sur `contexts.app.device_app_hash` (empreinte d'appareil ajoutée par le SDK natif) et `$user.geo.**` (ville et pays que Sentry déduit de l'IP avant de la jeter). Vérifié le 2026-09-24 sur `widoo-mobile` ([#108](https://github.com/Inprogress-Agency/widoo-app/pull/108)).
+  - Sentry : organisation en région **UE** (DSN en `.de.sentry.io`) ; « Require Data Scrubber », « Require Using Default Scrubbers » et « Prevent Storing of IP Addresses » activés au niveau de l'organisation ; au niveau de l'organisation également, règles avancées « Remove » sur `contexts.app.device_app_hash` (empreinte d'appareil ajoutée par le SDK natif iOS) et `$user.geo.**` (ville et pays que Sentry déduit de l'IP de l'émetteur avant de la jeter), qui s'appliquent d'office à tout nouveau projet. Vérifié le 2026-09-24 sur `widoo-mobile` ([#108](https://github.com/Inprogress-Agency/widoo-app/pull/108)) et `widoo-api` ([#109](https://github.com/Inprogress-Agency/widoo-app/pull/109)).
 - Toute nouvelle donnée personnelle, table, export ou sous-traitant revient au cadrage avant tout code : finalité, durée, information de la personne, transfert éventuel ; le tableau ci-dessus est mis à jour en conséquence.
 
 ## Modération et contenu
