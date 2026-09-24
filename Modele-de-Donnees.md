@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -12,6 +12,8 @@ erDiagram
   users ||--o{ favorites : has
   users ||--o{ planned_routes : plans
   users ||--o{ place_signals : sends
+  users ||--o{ user_anecdotes : tells
+  users ||--o{ user_featured_routes : features
   routes ||--|{ steps : contains
   routes ||--o{ media : has
   routes ||--o{ route_revisions : has
@@ -44,14 +46,18 @@ erDiagram
 | id | uuid | |
 | firebase_uid | text unique | |
 | email | text | nullable (Apple relay) |
-| first_name | text | |
+| first_name | text | prénom ou pseudo, affiché sur le profil et les cards |
 | avatar_url | text | |
 | role | enum `user, editor, moderator, admin` | |
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
 | plan_expires_at | timestamptz | |
 | revenuecat_app_user_id | text | |
 | is_public | boolean | profil public de créateur visible, défaut `true` |
-| bio | text | courte, facultative (préparé, non affiché au MVP) |
+| bio | text | 150 caractères au plus, facultative, affichée sur le profil (D-023) |
+| neighborhood | text | quartier affiché sur le profil (« Paris 11e »), facultatif |
+| is_certified | boolean | badge Créateur certifié, défaut `false`, recalculé chaque nuit |
+| certified_override | enum `none, granted, revoked` | choix de l'équipe dans l'admin, l'emporte sur le calcul ; défaut `none` |
+| certified_at | timestamptz | date d'obtention du badge, nullable |
 | trust_score | numeric | pondération des signaux, défaut 1.0 |
 | notification_prefs | jsonb | |
 | created_at, deleted_at | timestamptz | soft delete puis purge |
@@ -180,6 +186,22 @@ Unique `(route_id, position)`.
 | status | enum `visible, hidden` | masquage par un modérateur |
 | created_at, updated_at | timestamptz | |
 
+### user_anecdotes
+| Colonne | Type | Notes |
+|---|---|---|
+| user_id | uuid | |
+| question_key | text | clé de `anecdote_questions` |
+| answer | text | 150 caractères au plus |
+| position | smallint | 1 à 3 |
+
+`(user_id, position)` et `(user_id, question_key)` uniques (D-023).
+
+### anecdote_questions
+`key`, `label`, `position`, `is_active`. Huit questions au lancement, gérées côté serveur et servies par `/config`.
+
+### user_featured_routes
+`user_id`, `route_id` (parcours publié de l'utilisateur), `position` (1 à 3) ; `(user_id, position)` et `(user_id, route_id)` uniques. La ligne disparaît si le parcours n'est plus publié (D-023).
+
 ### badges, user_badges (préparé, non implémenté)
 `badges` : `key`, libellé et description dans `shared`, `icon`. `user_badges` : `user_id`, `badge_key`, `earned_at`. Aucune logique d'attribution au MVP.
 
@@ -206,7 +228,7 @@ Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 `user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur.
 
 ### settings
-Clé/valeur jsonb pour les seuils (buckets de budget et durée, seuils de vérification, limites de règles), lus par l'API au démarrage et rechargeables.
+Clé/valeur jsonb pour les seuils (buckets de budget et durée, seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
 
 ## Requête centrale : parcours dans une zone avec filtres
 
@@ -233,4 +255,4 @@ limit 50;
 Note : `conditions` utilise `@>` (toutes les conditions demandées) car « intérieur » et « sans réservation » sont des exigences, pas des envies. Public et ambiance utilisent `&&` (au moins une).
 
 ## Rétention et RGPD
-Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`.
+Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `user_anecdotes`, `user_featured_routes`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`.

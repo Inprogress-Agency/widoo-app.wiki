@@ -1,6 +1,6 @@
 # Périmètre du MVP
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiatement comment le réaliser, et permettre à la communauté de créer et de vérifier des parcours à Paris.
 
@@ -17,7 +17,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
 | Analytics | Branché dès le premier jour |
 | Back-office | Dashboard admin web : modération, gestion des lieux et des parcours, signalements. Moins urgent, cadré dans le MVP mais livré en dernier jalon avant lancement |
-| Monétisation | Freemium dès le MVP, modèle « consulter libre, agir limité » : tout le catalogue est consultable ; le gratuit est limité en programmations et favoris ; Premium illimité avec accès aux parcours Premium (Widoo ou utilisateurs ; Signature = parcours de l'équipe Widoo, gratuits ou Premium, D-014). Affiliation préparée dans le schéma, non activée |
+| Monétisation | Freemium dès le MVP, recentré le 24 septembre 2026 (D-023) : tout est gratuit et sans limite, favoris et programmations compris, sauf les parcours Premium et la création au-delà du premier parcours ; Premium ouvre les parcours Premium (Widoo ou utilisateurs ; Signature = parcours de l'équipe Widoo, gratuits ou Premium, D-014). Affiliation préparée dans le schéma, non activée |
 | Accueil | Carte plein écran, résultats dans une bottom sheet organisée en sections, chacune avec « Voir tout » vers sa liste complète (E-01, E-04) ; pas de vue liste séparée ni de bascule carte / liste (révisé le 2026-09-22, entrée D-003 du [Design-Changelog](Design-Changelog)). Ordre par un algorithme de recommandation autour de l'utilisateur, simple et explicable (voir [Filtres-et-Recherche](Filtres-et-Recherche#recommandation--autour-de-moi-)) |
 | Notation | Note sur 5 et commentaire facultatif à la fin d'un parcours réalisé ; moyenne affichée et utilisée par la recommandation |
 | Vérification | À chaque étape cochée pendant le Go, puis récapitulatif en fin de parcours pour les étapes non renseignées |
@@ -49,13 +49,13 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Espace personnel
 - Onglet Parcours : « À venir », « Enregistrés », « Passés », « Créés ».
-- Onglet Profil : informations, statistiques personnelles (parcours réalisés, créés), abonnement, réglages, suppression de compte.
-- Profil public de créateur : avatar, prénom, parcours publiés, note moyenne ; accessible depuis toute fiche.
+- Onglet Profil : mon profil tel que les autres le voient (photo, prénom, bio, quartier facultatif, chiffres, à la une, anecdotes, tous mes parcours) avec « Modifier le profil » ; réglages sur une page secondaire (compte, préférences, informations, déconnexion, suppression du compte) ; encart Premium pour un compte gratuit. Espace perso avec statistiques après le MVP.
+- Profil public de créateur : la même page sans « Modifier le profil », accessible depuis toute fiche et toute card ; badge Créateur certifié (critères automatiques recalculés chaque nuit, attribution ou retrait par l'équipe).
 
 ### Freemium
-- Gratuit : catalogue entier consultable, 3 programmations par mois, 10 favoris, création et vérification libres.
-- Premium (abonnement mensuel ou annuel par achat intégré) : programmations et favoris illimités, accès aux parcours Premium.
-- Écran de présentation Premium au moment où une limite est atteinte, jamais avant.
+- Gratuit : tout, sans limite (catalogue, favoris, programmations, Go, vérification, notation), hors parcours Premium, et un premier parcours créé.
+- Premium (abonnement mensuel ou annuel par achat intégré) : accès aux parcours Premium et création de parcours sans limite.
+- Écran de présentation Premium depuis un parcours Premium, depuis « Créer un parcours » quand le premier est déjà créé, ou depuis l'encart Widoo Premium ; rien n'est bloqué avant.
 
 ### Création et modération
 - Éditeur mobile : titre, description, photos, ambiance, public, étapes (recherche d'un lieu ou création d'un lieu), durée par étape, budget par étape.
@@ -96,7 +96,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 3. Les utilisateurs passent à l'action : taux de programmation et de Go par fiche ouverte.
 4. La communauté produit du contenu de qualité : parcours soumis, taux d'acceptation, parcours publiés hors équipe Widoo.
 5. La vérification communautaire fonctionne : confirmations et signalements par lieu, délai de traitement.
-6. Le freemium convertit sans casser l'usage : part des utilisateurs atteignant une limite, taux de conversion Premium, abandon après affichage du paywall.
+6. Le freemium convertit sans casser l'usage : part des utilisateurs qui rencontrent un parcours Premium ou la limite de création, taux de conversion Premium, abandon après affichage du paywall.
 
 Voir [Analytics](Analytics) pour les événements correspondants.
 

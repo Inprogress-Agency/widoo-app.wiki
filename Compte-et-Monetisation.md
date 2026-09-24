@@ -1,10 +1,10 @@
 # Compte et monétisation
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 ## Principe
 
-Consultation intégrale sans compte. Le compte est le prix de l'engagement, jamais celui de la découverte : aucune barrière avant la fiche parcours ; le compte est demandé au premier favori, à la première programmation, à la première création ou au premier signalement, et l'action reprend après la connexion (PU-02 dans [Personas-et-Parcours-Utilisateurs](Personas-et-Parcours-Utilisateurs)). Le freemium est dans le MVP (décision d'Ilan, 21 septembre 2026) sur le modèle « consulter libre, agir limité » : la découverte n'est jamais bloquée, ce sont les actions répétées qui le sont.
+Consultation intégrale sans compte. Le compte est le prix de l'engagement, jamais celui de la découverte : aucune barrière avant la fiche parcours ; le compte est demandé au premier favori, à la première programmation, à la première création ou au premier signalement, et l'action reprend après la connexion (PU-02 dans [Personas-et-Parcours-Utilisateurs](Personas-et-Parcours-Utilisateurs)). Le freemium est dans le MVP (décision d'Ilan, 21 septembre 2026), recentré le 24 septembre 2026 (D-023) : rien n'est limité dans l'usage, favoris et programmations compris ; Premium ouvre les parcours Premium et la création au-delà du premier parcours, offert à tous.
 
 ## Anonyme vs compte
 
@@ -14,11 +14,11 @@ Consultation intégrale sans compte. Le compte est le prix de l'engagement, jama
 | Fiche parcours complète, timeline, étapes | oui | oui |
 | Partager un parcours (lien) | oui | oui |
 | Ouvrir dans Google Maps | pas depuis la fiche ; lancement sans compte à décider avec E-07 (D-014) | une fois le parcours lancé (E-07) |
-| Favoris | — | 10 en gratuit, illimité en Premium |
-| Programmer, notifications | — | 3 par mois calendaire en gratuit, illimité en Premium |
+| Favoris | — | oui, sans limite |
+| Programmer, notifications | — | oui, sans limite |
 | Go avec suivi, notation, historique | — | oui |
 | Parcours Premium (`access = premium`) | fiche sans le détail des étapes 2 et suivantes (D-014) | idem en gratuit ; fiche complète, Programmer et Go en Premium |
-| Créer un parcours | — | oui |
+| Créer un parcours | — | le premier en gratuit, sans limite en Premium |
 | Confirmer ou signaler un lieu | — | oui |
 | Profil public de créateur | consultation | oui |
 
@@ -40,16 +40,16 @@ Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provi
 | | Gratuit | Premium |
 |---|---|---|
 | Catalogue, fiches, recherche, filtres | tout | tout |
-| Favoris | 10 | illimité |
-| Programmations | 3 par mois calendaire | illimité |
+| Favoris, programmations, Go | sans limite | sans limite |
 | Parcours Premium (Widoo ou utilisateurs) | fiche sans le détail des étapes 2 et suivantes, non programmables | complets et programmables |
-| Création, vérification, notation | oui | oui |
+| Création de parcours | le premier | sans limite |
+| Vérification, notation | oui | oui |
 
 - Abonnement mensuel et annuel par achat intégré (Apple et Google l'imposent pour du contenu numérique). Gestion via RevenueCat pour ne pas réimplémenter les reçus, les renouvellements et la restauration ; l'API reçoit les webhooks RevenueCat et met à jour `users.plan` et `plan_expires_at`.
 - Prix décidés (21 septembre 2026) : 4,99 € par mois, 29,99 € par an. Le prix n'est jamais en dur dans l'app, il vient du store.
-- L'écran Premium (E-17) n'apparaît qu'au moment où une limite est atteinte, avec la raison. Aucune relance push au MVP.
-- Compteurs : `users.monthly_plans_count` réinitialisé le 1er du mois (ou calculé à la volée sur `planned_routes`), favoris comptés en base. Les limites sont dans `settings`.
-- Un utilisateur qui repasse en gratuit garde ses favoris existants au-delà de 10 mais ne peut plus en ajouter.
+- L'écran Premium (E-17) s'ouvre depuis « Débloquer avec Premium » et l'encart d'un parcours Premium, depuis « Créer un parcours » quand un compte gratuit a déjà son parcours, et depuis l'encart Widoo Premium (en tête des Réglages, en bas de mon profil et de Modifier le profil, pour un compte gratuit), avec la raison. Rien n'est bloqué avant. Aucune relance push au MVP.
+- Création : un compte gratuit a droit à un parcours ; au-delà, `POST /routes` répond 402 `premium_required` (`details.reason = create_limit`). Compte tout parcours non supprimé, brouillon compris ; supprimer son unique parcours libère la place. La limite est dans `settings` (`free.max_routes`, 1).
+- Un abonné qui repasse en gratuit garde tous ses parcours, publiés ou non, mais ne peut plus en créer ; les parcours Premium redeviennent verrouillés.
 - Signature et Premium sont deux notions distinctes (D-014, précision d'Ilan) : Signature = tout parcours créé par l'équipe Widoo (auteur au rôle `editor`), badge bleu ; Premium = parcours réservé aux abonnés, `routes.access = premium`, badge encre à couronne dorée, qu'il soit de Widoo ou d'un utilisateur. Un Signature peut être gratuit ou Premium. Règle d'attribution de `access = premium` à définir (nombre d'étapes, choix manuel de l'équipe) ; objectif initial de 5 à 10 Signature au lancement conservé. Sans abonnement : l'étape 1 est complète, les suivantes se réduisent à l'heure, la catégorie, la durée et le trajet à pied ; ni nom, ni lieu, ni coordonnées, ni conseil, ni tracé, dans la fiche comme sur la carte (départ seul). Le filtrage se fait dans l'API, pas seulement dans l'app ; le paywall E-17 s'ouvre depuis « Débloquer avec Premium » et l'encart de la fiche.
 
 ### Préparé, non activé
@@ -70,6 +70,8 @@ Publicité display, vente de données, limitation du nombre de parcours consulta
 
 ## Profil public et communauté
 
-- Profil public de créateur (E-16) dès le MVP : avatar, prénom, membre depuis, parcours publiés, note moyenne. Accessible depuis toute fiche et depuis son propre profil. Pas de contact, pas d'abonnement, pas de messagerie.
+- Profil public de créateur (E-16) dès le MVP, même page que mon profil (E-09) sans « Modifier le profil » : photo ou initiale, prénom ou pseudo, badge Créateur certifié, quartier (facultatif) et ancienneté, bio (150 caractères), chiffres (parcours publiés, parcours réalisés, note moyenne, chacun affiché seulement s'il existe), À la une (jusqu'à 3 parcours publiés choisis, dans l'ordre choisi), anecdotes (jusqu'à 3 : une question choisie dans une liste gérée côté serveur, huit au lancement, réponse de 150 caractères), tous ses parcours publiés avec tri (Récents, Mieux notés, Durée) et filtre par ambiance à partir de 4 parcours. Accessible depuis toute fiche et toute card. Pas de contact, pas d'abonnement, pas de messagerie.
+- Créateur certifié (D-023) : sceau bleu sur le profil et après le prénom sur chaque parcours du créateur. Attribué automatiquement quand les trois critères sont remplis : au moins 3 parcours vérifiés (badge Vérifié), note moyenne de 4,5 ou plus sur l'ensemble de ses parcours, au moins 3 parcours réalisés (Go terminés). Recalcul chaque nuit, badge retiré si un critère n'est plus rempli ; un nouveau parcours pas encore vérifié ne le fait pas perdre. Seuils dans `settings`, réglables sans mise à jour de l'app. L'équipe peut attribuer ou retirer le badge dans l'admin, et ce choix l'emporte sur le calcul.
+- Sur son propre profil : encart « Devenez créateur certifié » tant que le badge n'est pas obtenu, avec ce qui manque ; encart « Complétez votre profil » (photo, bio, anecdote) jusqu'à ce que les trois soient faits. Les visiteurs ne voient ni l'un ni l'autre.
 - Un utilisateur peut rendre son profil non public (`users.is_public = false`) : ses parcours affichent alors « Membre Widoo » sans lien.
-- Après le MVP : badges (premier parcours publié, 10 vérifications, parcours 100 fois programmé), abonnement à un créateur, fil d'activité. Le modèle prévoit une table `badges` et `user_badges` sans les implémenter.
+- Après le MVP : espace perso avec statistiques ; badges (premier parcours publié, 10 vérifications, parcours 100 fois programmé), abonnement à un créateur, fil d'activité. Le modèle prévoit une table `badges` et `user_badges` sans les implémenter.

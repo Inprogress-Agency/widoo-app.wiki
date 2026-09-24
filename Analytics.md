@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -39,7 +39,9 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio` | H3 |
 | `route_rated` | `route_id`, `rating`, `has_comment` | qualité |
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
-| `paywall_shown` | `reason` (`plans_limit`, `favorites_limit`, `premium_route`) | H6 |
+| `certified_info_opened` | `creator_id`, `own` | communauté |
+| `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
+| `paywall_shown` | `reason` (`premium_route`, `create_limit`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `create`) | H6 |
 | `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
 
@@ -63,7 +65,7 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 - Contenu : parcours soumis par semaine hors équipe, taux d'acceptation, délai de modération.
 - Fraîcheur : part des lieux `verified` parmi ceux utilisés par des parcours publiés ; objectif 80 %.
 - Notation : part des Go terminés qui donnent une note ; objectif 60 %.
-- Freemium : part des utilisateurs actifs atteignant une limite dans le mois, conversion paywall → achat, churn mensuel.
+- Freemium : part des utilisateurs actifs qui rencontrent un parcours Premium ou la limite de création dans le mois, conversion paywall → achat par raison, churn mensuel.
 
 ## Tableaux PostHog à créer
 

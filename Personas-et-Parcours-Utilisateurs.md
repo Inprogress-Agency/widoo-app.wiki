@@ -1,6 +1,6 @@
 # Personas et parcours utilisateurs
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 ## Personas
 
@@ -38,7 +38,7 @@ Critères de succès : aucune demande de compte avant l'étape 7 ; moins de 3 s 
 ### PU-02 — Créer un compte au moment utile
 
 1. Depuis `E-05`, appui sur Favori sans être connecté.
-2. Feuille de connexion en overlay (Apple, Google, e-mail), sans quitter la fiche. `E-10`
+2. Sheet de connexion au-dessus de la fiche (Apple, Google, e-mail), sans la quitter. `E-10`
 3. Après connexion, l'action initiale est exécutée automatiquement (le favori est ajouté).
 4. Première connexion : demande de prénom et d'acceptation des CGU ; pas de questionnaire.
 
@@ -60,11 +60,11 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 4. Appui sur « Ouvrir dans Google Maps » : ouverture de l'itinéraire complet avec les étapes en points de passage, ou de l'étape suivante seule si le nombre de points dépasse la limite de Google Maps.
 5. Retour dans l'app : chaque étape se coche ; en cochant, « Tout allait bien ici ? » avec Oui ou Signaler, ignorable.
 6. Dernière étape cochée : écran de fin `E-15`, note sur 5 obligatoire, commentaire facultatif, étapes non vérifiées reproposées, note personnelle. Le parcours passe en Passés.
-7. Si l'utilisateur gratuit a atteint 3 programmations dans le mois, Programmer ouvre `E-17` ; Go depuis une fiche reste libre.
+7. Programmer et Go sont sans limite pour tous ; seul un parcours Premium demande l'abonnement (« Débloquer avec Premium » ouvre `E-17`).
 
 ### PU-05 — Créer et publier un parcours
 
-1. Depuis l'accueil, bouton Créer (compte requis). `E-11`
+1. Depuis l'accueil, bouton Créer (compte requis). `E-11` Un compte gratuit qui a déjà son parcours voit `E-17` : le premier parcours est offert, les suivants demandent Premium.
 2. Saisie du titre, de la description, choix d'ambiances et de publics, photos.
 3. Ajout des étapes : recherche d'un lieu existant dans Widoo ; sinon création du lieu (nom, adresse géocodée, catégorie, horaires optionnels, site, prix indicatif). `E-12`, `E-13`
 4. Pour chaque étape : durée conseillée, coût estimé, note de transition facultative.
@@ -83,15 +83,15 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 ### PU-08 — Découvrir un créateur
 
 1. Sur `E-05`, appui sur l'avatar ou le prénom du créateur.
-2. `E-16` : ses parcours publiés, sa note moyenne, depuis quand il est membre.
+2. `E-16` : sa bio, ses chiffres, ses parcours à la une, ses anecdotes, puis tous ses parcours (tri et filtre par ambiance) ; le badge Créateur certifié s'il l'a, avec les critères à l'appui.
 3. Ouverture d'un de ses parcours, retour à la découverte. Aucun abonnement ni contact au MVP.
 
 ### PU-09 — Passer en Premium
 
-1. Quatrième programmation du mois, ou onzième favori, ou Programmer sur un parcours Premium : `E-17` s'ouvre avec la raison.
+1. « Débloquer avec Premium » sur un parcours Premium, « Créer un parcours » quand le premier est déjà créé, ou l'encart Widoo Premium (Réglages, mon profil, Modifier le profil) : `E-17` s'ouvre avec la raison.
 2. Choix mensuel ou annuel, achat intégré Apple ou Google, confirmation du store.
 3. Le webhook RevenueCat met le compte à jour ; l'action initiale s'exécute sans nouvelle manipulation.
-4. Le profil affiche l'abonnement et renvoie vers le store pour le gérer.
+4. Les Réglages affichent l'abonnement et renvoient vers le store pour le gérer ; les encarts Premium disparaissent.
 
 ### PU-07 — Modérer (admin web)
 

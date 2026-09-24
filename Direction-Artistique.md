@@ -1,8 +1,8 @@
 # Direction artistique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** #81
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #81
 
-Cette page reprend tout ce qui a été validé sur maquette du 22 au 23 septembre 2026 (entrées D-003 à D-016 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-023 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
 Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
@@ -143,6 +143,9 @@ Hauteur 26 px, style `status`, plafonnées à 1,3 au texte dynamique. Le contras
 | Signature | `blue-ink` sur `badge-signature-bg`, sans icône (plus de corail, D-014) | parcours créé par l'équipe Widoo |
 | Premium | « Premium » en blanc sur `badge-premium-bg` (encre à 86 %), couronne `crown-simple` pleine en `amber` | parcours réservé aux abonnés, de Widoo ou d'un utilisateur ; cumulable avec Signature |
 | Privé | `ink` sur `bg`, cadenas `lock-simple` | parcours privé, à la place de Vérifié et Signature |
+| Nouveau | « Nouveau » en `ink` sur `bg`, à la place de la note sur la card | parcours publié sans avis ; pas de Vérifié tant qu'il n'est pas vérifié (D-023) |
+
+Créateur certifié (D-023) : pas une pastille sur photo mais un sceau `seal-check` plein en `blue` à côté du prénom (profil, ligne créateur des cards et de la fiche), avec « Créateur certifié » en `blue-ink` sous le prénom sur le profil ; l'appui ouvre l'explication des critères. Distinct du sceau vert de Vérifié par sa couleur, sa place (à côté d'un nom, jamais sur une photo) et son libellé.
 
 Sur une card, Premium se place à côté de la note en haut à gauche ; dans la fiche, après Signature. L'or n'est jamais du texte. Un parcours Premium ouvert sans abonnement : un seul bouton encre « Débloquer avec Premium », étapes 2 et suivantes verrouillées, encart Premium en gris chaud après les étapes ; sur la carte, ni tracé ni étapes, un départ encre à couronne et une tooltip « Parcours Premium, 4 étapes en 7 h » (D-014).
 
