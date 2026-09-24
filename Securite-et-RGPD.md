@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -68,9 +68,25 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Date de révision :** AAAA-MM-JJ
 ```
 
-Aucun risque accepté à ce jour.
+### Révocation des jetons Firebase non vérifiée
+- **Contexte :** l'API vérifie la signature, l'audience, l'émetteur et l'expiration de chaque jeton, mais pas sa révocation (`verifyIdToken` sans `checkRevoked`). Un compte désactivé ou déconnecté depuis la console Firebase garde l'accès jusqu'à l'expiration de son jeton, une heure au plus.
+- **Raison de l'acceptation :** vérifier la révocation coûte un appel à Firebase à chaque requête ; un compte supprimé par l'utilisateur est refusé immédiatement par la base (`users.deleted_at`).
+- **PR :** [#95](https://github.com/Inprogress-Agency/widoo-app/pull/95)
+- **Accepté par :** Paul, par délégation d'Ilan
+- **Date :** 2026-09-24
+- **Date de révision :** avant la soumission aux stores
 
-Des risques résiduels sont déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision d'Ilan : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91), [#95](https://github.com/Inprogress-Agency/widoo-app/pull/95) à [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#110](https://github.com/Inprogress-Agency/widoo-app/pull/110) à [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
+### Réinscription impossible pendant 30 jours après suppression du compte
+- **Contexte :** `DELETE /me` anonymise le compte et garde la ligne avec son identifiant Firebase jusqu'à la purge ; pendant ce délai, le même compte Google, Apple ou e-mail reçoit 401 « Account deleted » et ne peut pas recréer de compte Widoo.
+- **Raison de l'acceptation :** garder la trace du compte supprimé jusqu'à la purge ; le cas d'un utilisateur qui change d'avis est rare au MVP. À revoir avec le parcours de suppression (E-09).
+- **PR :** [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97)
+- **Accepté par :** Paul, par délégation d'Ilan
+- **Date :** 2026-09-24
+- **Date de révision :** avant la soumission aux stores
+
+Manque connu, qui n'est pas un risque accepté : la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas encore implémentées. Elles doivent l'être avant la soumission aux stores (durées du tableau Données personnelles).
+
+Des risques résiduels sont encore déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91) (fusionnée), [#96](https://github.com/Inprogress-Agency/widoo-app/pull/96) et [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97) (gardes d'authentification déclarées route par route), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#110](https://github.com/Inprogress-Agency/widoo-app/pull/110) à [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
 
 ## Avant lancement
 
