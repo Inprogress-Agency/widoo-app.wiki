@@ -38,6 +38,7 @@ Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en s
 - Créer un jeu de données de démonstration : 10 parcours Paris — prêt
 - Instrumenter les événements analytics de la découverte — prêt
 - Construire la liste complète « Voir tout » d'une section de la sheet (E-04) — prêt
+- Passe de réglage du mouvement sur appareil — prêt
 
 ### Epic — Exploitation et outillage
 
