@@ -38,6 +38,7 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `go_arrived` | `route_id`, `step_index`, `suggested` (pastille « Vous semblez être sur place » affichée) | D-029 |
 | `go_step_done` | `route_id`, `step_index` | |
 | `go_stopped` | `route_id`, `steps_done_ratio` | « Arrêter le parcours », D-029 |
+| `go_step_skipped` | `route_id`, `step_index`, `reason` (`signaled`, `late`, `user`) | « Passer cette étape », D-033 |
 | `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 |
 | `route_rated` | `route_id`, `rating`, `has_comment`, `source` (`go_end`, `past`) | qualité ; note facultative depuis D-029 |
 | `creator_profile_opened` | `creator_id`, `source` | communauté |

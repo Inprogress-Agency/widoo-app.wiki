@@ -2,7 +2,7 @@
 
 > **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #81
 
-Cette page reprend tout ce qui a été validé sur maquette du 22 au 24 septembre 2026 (entrées D-003 à D-030 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
+Cette page reprend tout ce qui a été validé sur maquette du 22 au 25 septembre 2026 (entrées D-003 à D-033 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur le [canevas Claude Design](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
 Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, cette page et le design system sont mis à jour ensemble. Dans le code, on référence un token par son nom (`blue-ink`), jamais par sa valeur.
 
@@ -65,8 +65,8 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 |---|---|---|
 | `coral` | `#F2592A` | Cœur du favori actif (3,37:1, composant). |
 | `amber` | `#F5B301` | Étoiles de note, soleil de la météo, couronne Premium. Icône seulement, jamais du texte (1,85:1 sur bg). |
-| `alert` | `#8C5A00` | Alerte « lieu signalé » : texte, icône triangle, point « ! » sur la pastille d'étape. 5,87:1 sur bg (D-014). |
-| `alert-soft` | `#FFF4D6` | Encadré d'alerte en tête d'une étape signalée (alert dessus : 5,36:1). |
+| `alert` | `#8C5A00` | Alerte « lieu signalé » : texte, icône triangle, point « ! » sur la pastille d'étape (fiche et parcours en cours). 5,87:1 sur bg (D-014, D-033). |
+| `alert-soft` | `#FFF4D6` | Encadré d'alerte en tête d'une étape signalée (fiche) et alerte d'étape de E-07, lieu signalé ou bientôt fermé (alert dessus : 5,36:1, D-033). |
 
 **Pastilles et chips d'ambiance**
 
@@ -271,7 +271,7 @@ Contrastes des icônes sur `surface-strong` : 8,09:1, 7,69:1, 9,67:1, 6,40:1 (4,
 
 ## Parcours en cours (page immersive)
 
-E-07 (D-029) est la seule page sombre de l'app, sur le modèle de l'écran « En cours de lecture » d'une app de musique : une seule page qui défile. En haut, la photo de l'étape en plein cadre (600 px) sous un voile dégradé vers `surface-strong` ; dessus, le statut (« En route vers l'étape 2 », « Étape 2 sur 4, vous y êtes »), le nom en 30/36 800 `on-strong`, la progression (un segment de 4 px par étape, `on-strong` sur blanc à 28 %, pastille de 12 px) et les commandes de 52 px, toujours dans cet ordre : « Itinéraire » à gauche en verre (`toast-action`), « J'y suis » à droite en blanc, texte `ink`. En faisant défiler, la photo se réduit dans un en-tête compact `surface-strong` et le contenu de l'étape suit en sections : cartes `surface-strong-raised`, `radius-section` (20), titres 17/22 800 `on-strong`, icônes, liens et numéros `info-on-strong`, « Ouvert » `success-on-strong`. Disques posés sur la photo : encre à 40 %, icône `on-strong`. Mini-lecteur : `surface-strong`, 64 px, `radius-section`, `shadow-tabbar`, au-dessus de la barre d'onglets sur tous les onglets. Détails : `mappings.immersive` et [Ecrans › E-07](Ecrans#e-07--parcours-en-cours-go).
+E-07 (D-029) est la seule page sombre de l'app, sur le modèle de l'écran « En cours de lecture » d'une app de musique : une seule page qui défile. En haut, la photo de l'étape en plein cadre (600 px) sous un voile dégradé vers `surface-strong` ; dessus, le statut (« En route vers l'étape 2 », « Étape 2 sur 4, vous y êtes »), le nom en 30/36 800 `on-strong`, la progression (un segment de 4 px par étape, `on-strong` sur blanc à 28 %, pastille de 12 px) et les commandes de 52 px, toujours dans cet ordre : « Itinéraire » à gauche en verre (`toast-action`), « J'y suis » à droite en blanc, texte `ink`. En faisant défiler, la photo se réduit dans un en-tête compact `surface-strong` et le contenu de l'étape suit en sections : cartes `surface-strong-raised`, `radius-section` (20), titres 17/22 800 `on-strong`, icônes, liens et numéros `info-on-strong`, « Ouvert » `success-on-strong`. Disques posés sur la photo : encre à 40 %, icône `on-strong`. Mini-lecteur : `surface-strong`, 64 px, `radius-section`, `shadow-tabbar`, au-dessus de la barre d'onglets sur tous les onglets. États (D-033) : alerte d'étape en `alert` sur `alert-soft`, rayon 16, au-dessus du titre, avec « Passer cette étape » souligné (lieu signalé ou bientôt fermé) ; étape passée à 45 % dans la progression et « Passée » dans la timeline ; pastille « Hors connexion » encre à 55 % sous la barre du haut ; toasts posés sur la sheet blanche, jamais sur la page sombre. Détails : `mappings.immersive` et [Ecrans › E-07](Ecrans#e-07--parcours-en-cours-go).
 
 ## Mouvement
 
@@ -325,6 +325,7 @@ Moderne, accessible, chaleureux, lifestyle, urbain, premium sans être luxueux, 
 - Phrases courtes, verbes d'action. Une erreur dit ce qui s'est passé et quoi faire, sans s'excuser.
 - Pas de point médian « · » en interface, sauf dans la ligne « ambiance · quartier » des cards et de la fiche. Ailleurs : retour à la ligne, parenthèses, valeur alignée à droite.
 - Formats : heures `10:00` ; durées « 7 h », « 2 h 30 », « 45 min » ; distances « 1,1 km » ; budget « 40 € » avec « par pers. » en petit, « Gratuit pour tous ».
+- Pas de nom d'écran ou de rubrique seul dans une phrase : « vos parcours passés », jamais « Passés » (D-033).
 - Widoo trouve des zones et des parcours, jamais une adresse ni un lieu isolé : « Rechercher une zone ou un parcours ».
 
 ## Interdits

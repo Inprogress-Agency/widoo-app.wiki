@@ -57,9 +57,9 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 1. Depuis `E-05` (« C'est parti ») ou `E-08`, lancement. Sans compte, la sheet de connexion `E-10` s'ouvre d'abord (D-029).
 2. Si le parcours n'est pas programmé, il démarre maintenant.
 3. Page du parcours en cours `E-07` : l'étape vers laquelle on va, en plein cadre ; « Itinéraire » ouvre Google Maps à pied jusqu'à elle ; la sheet « Le parcours » montre toutes les étapes et propose tout le parcours dans Google Maps (points de passage, dans la limite de Google Maps).
-4. Arrivé, appui sur « J'y suis » (l'app le suggère à moins de 100 m quand elle est ouverte) ; « Tout allait bien ici ? » avec Oui ou Signaler, ignorable. Le contenu de l'étape se lit en faisant défiler : pratique, écoute, le mot du créateur, à ne pas manquer, photos, la suite.
-5. « Étape suivante » relance l'étape d'après. Pendant la sortie, la page se réduit en mini-lecteur au-dessus des onglets.
-6. « Terminer la sortie » : écran de fin `E-15`, note sur 5 demandée mais facultative, commentaire facultatif, lieux non vérifiés reproposés. Le parcours passe en Passés. « Arrêter le parcours » l'arrête sans note ; une sortie laissée ouverte se clôt seule le lendemain à 4 h.
+4. Arrivé, appui sur « J'y suis » (l'app le suggère à moins de 100 m quand elle est ouverte) ; « Tout allait bien ici ? » avec Oui ou Signaler, ignorable. Le contenu de l'étape se lit en faisant défiler : pratique, le mot du créateur, à ne pas manquer, photos, la suite.
+5. « Étape suivante » relance l'étape d'après. Une étape signalée fermée, ou qui sera fermée à l'arrivée, propose « Passer cette étape » ; les heures se recalculent. Pendant la sortie, la page se réduit en mini-lecteur au-dessus des onglets ; sans réseau, elle continue, tout étant gardé sur le téléphone au lancement (D-033).
+6. « Terminer la sortie » : écran de fin `E-15`, note sur 5 demandée mais facultative, commentaire facultatif, lieux non vérifiés reproposés. Le parcours passe dans les parcours passés. « Arrêter le parcours » l'y range, marqué « Arrêté », sans note et relançable ; une sortie laissée ouverte se clôt seule le lendemain à 4 h, et une notification propose de la noter (D-033).
 7. Programmer et Go sont sans limite pour tous ; seul un parcours Premium demande l'abonnement (« Débloquer avec Premium » ouvre `E-17`).
 
 ### PU-05 — Créer et publier un parcours

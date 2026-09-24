@@ -169,14 +169,14 @@ Unique `(route_id, position)`.
 | user_id, route_id | uuid | |
 | route_revision_snapshot | jsonb | ce que l'utilisateur a programmé, figé |
 | starts_at | timestamptz | |
-| status | enum `planned, in_progress, completed, stopped, cancelled` | `stopped` : « Arrêter le parcours », sans note (D-029) |
+| status | enum `planned, in_progress, completed, stopped, cancelled` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) |
 | timeline | jsonb | heures calculées par étape |
 | checklist | jsonb | réservations cochées |
 | completed_at | timestamptz | « Terminer la sortie », ou clôture automatique le lendemain à 4 h |
-| closed_by | enum `user, auto` | nullable ; clôture automatique détaillée avec la planche 2 de E-07 (D-029) |
+| closed_by | enum `user, auto` | nullable ; `auto` : sortie restée ouverte, close à 4:00 le lendemain (D-033) |
 
 ### planned_steps
-`planned_route_id`, `step_id`, `arrived_at` (« J'y suis », D-029), `done_at` (« Étape suivante », « Fait à 10:22 » dans la timeline de E-07), `signal_id` (nullable, la confirmation ou le signalement fait à cette étape). Sert au suivi Go et à la pondération des confirmations.
+`planned_route_id`, `step_id`, `arrived_at` (« J'y suis », D-029), `done_at` (« Étape suivante », « Fait à 10:22 » dans la timeline de E-07), `skipped_at` (« Passer cette étape », D-033 ; une étape passée ne compte pas comme faite), `signal_id` (nullable, la confirmation ou le signalement fait à cette étape). Sert au suivi Go et à la pondération des confirmations.
 
 ### route_ratings
 | Colonne | Type | Notes |
@@ -228,7 +228,7 @@ Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 `route_id`, `actor_id`, `action` (`publish, request_changes, reject, unpublish, edit`), `reason_code`, `message`, `created_at`. Journal immuable.
 
 ### notifications
-`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur.
+`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033).
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
