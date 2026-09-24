@@ -84,7 +84,11 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Date :** 2026-09-24
 - **Date de révision :** avant la soumission aux stores
 
-Manque connu, qui n'est pas un risque accepté : la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas encore implémentées. Elles doivent l'être avant la soumission aux stores (durées du tableau Données personnelles).
+Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
+
+- la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées (durées du tableau Données personnelles) ;
+- le consentement à la mesure d'audience ne peut pas être retiré : aucun écran ne le propose tant que le Profil (E-09) n'existe pas, alors que le retrait doit être aussi simple que l'accord ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)) ;
+- la bannière de consentement ne renvoie vers aucune politique de confidentialité, qui reste à rédiger ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).
 
 Des risques résiduels sont encore déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91) (fusionnée), [#96](https://github.com/Inprogress-Agency/widoo-app/pull/96) et [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97) (gardes d'authentification déclarées route par route), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#110](https://github.com/Inprogress-Agency/widoo-app/pull/110) à [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
 

@@ -122,3 +122,9 @@ Journal des évolutions de spécification. Chaque entrée porte un identifiant m
 - **Quoi :** deux premiers risques acceptés, par Paul sur délégation d'Ilan, à la revue des PR de l'authentification (#20) : révocation des jetons Firebase non vérifiée, un compte désactivé dans la console garde l'accès une heure au plus ([#95](https://github.com/Inprogress-Agency/widoo-app/pull/95)) ; réinscription impossible pendant 30 jours après suppression du compte ([#97](https://github.com/Inprogress-Agency/widoo-app/pull/97)). Révision des deux avant la soumission aux stores. Manque consigné à part, sans acceptation : la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées.
 - **Impact tickets :** ticket à créer par MANAGER : purge à 30 jours des comptes supprimés et suppression du compte Firebase, avant les stores.
 - **Répond à :** —
+
+### D-018 — 2026-09-24
+- **Pages :** Securite-et-RGPD (Risques acceptés › manques connus)
+- **Quoi :** deux manques relevés à la revue de [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) (bannière de consentement et PostHog UE), à combler avant la soumission aux stores : retrait du consentement à la mesure d'audience depuis l'app (Profil, E-09), et lien de la bannière vers la politique de confidentialité, à rédiger.
+- **Impact tickets :** à créer par MANAGER : retrait du consentement dans E-09 ; rédaction et publication de la politique de confidentialité, puis lien depuis la bannière.
+- **Répond à :** —
