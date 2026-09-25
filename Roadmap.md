@@ -8,7 +8,9 @@ Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléph
 
 Claude Design : design system, maquettes E-01 à E-17 et A-01 à A-05, style de carte Mapbox. Validation des pages du wiki (🟢). Chaque epic mobile attend ses maquettes : les tickets `needs-design` passent en `status:ready` quand l'écran est validé.
 
-## v0.1 — Socle technique (1 à 2 semaines)
+> Dates recalées le 25/09 après la livraison de v0.1 en 3 jours ; elles se recalent d'un bloc si le rythme change. Conditions : maquettes #76, #77, #78 validées avant fin octobre ; compte Apple Developer ouvert ; 30 à 50 parcours de lancement rédigés avant fin novembre.
+
+## v0.1 — Socle technique (livrée le 25/09)
 
 Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloque.
 
@@ -25,7 +27,7 @@ Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloq
 - Déployer l'API en staging sur GCP : Cloud SQL, Cloud Run, Secret Manager — fait
 - Générer le thème NativeWind depuis tokens.json et migrer l'app — fait
 
-## v0.2 — Découverte (2 à 3 semaines)
+## v0.2 — Découverte (cible 07/10)
 
 Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en sections, filtrer, lire les cards.
 
@@ -62,7 +64,7 @@ Ce qui fait tourner et livrer le produit sans être une fonctionnalité : CI, d�
 - Passer la clé de budget premium à high et aligner les libellés de budget et de durée — prêt
 - Synchroniser tokens.json : icônes manquantes, dont celle de la chip Gratuit, et tailles d'icônes — attend la maquette
 
-## v0.3 — Fiche, orchestration et compte (2 à 3 semaines)
+## v0.3 — Fiche, orchestration et compte (cible 17/10)
 
 Comprendre un parcours, l'enregistrer, voir qui l'a créé.
 
@@ -81,7 +83,7 @@ Comprendre un parcours, l'enregistrer, voir qui l'a créé.
 - Exposer GET /routes/:id et /routes/:id/timeline, stocker computed
 - Construire la fiche parcours (E-05) — attend la maquette
 
-## v0.4 — Programmer, partir, noter, payer (2 à 3 semaines)
+## v0.4 — Programmer, partir, noter, payer (cible 31/10)
 
 Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter ; premiers abonnements.
 
@@ -100,7 +102,7 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 - Noter un parcours en fin de sortie (E-15) et afficher les avis — attend la maquette
 - Migration parcours en cours : statut stopped, closed_by, planned_steps.arrived_at, steps.highlights, media.owner_type step, retrait de planned_routes.personal_note — attend la maquette
 
-## v0.5 — Création et vérification communautaire (3 à 4 semaines)
+## v0.5 — Création et vérification communautaire (cible 14/11)
 
 N'importe quel utilisateur crée un parcours cohérent ; la communauté maintient les lieux.
 
@@ -117,7 +119,7 @@ N'importe quel utilisateur crée un parcours cohérent ; la communauté maintien
 - Enregistrer confirmations et signalements de lieux avec pondération et statuts
 - Afficher et saisir la vérification des lieux dans la fiche et le parcours en cours — attend la maquette
 
-## v0.6 — Admin et modération (2 semaines)
+## v0.6 — Admin et modération (cible 25/11)
 
 Publier et maintenir sans toucher à la base.
 
@@ -130,7 +132,7 @@ Publier et maintenir sans toucher à la base.
 - Planifier le recalcul nocturne et le passage en needs_fix
 - Recalcul nocturne du badge Créateur certifié et attribution ou retrait manuel par l'équipe (A-04) — attend la maquette
 
-## v1.0 — Lancement Paris (2 à 3 semaines)
+## v1.0 — Lancement Paris (cible 12/12)
 
 Stores et premiers utilisateurs.
 
