@@ -95,7 +95,7 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 - Exposer la programmation : POST/PATCH /me/planned, timeline datée, checklist
 - Construire l'écran Programmer (E-06) — attend la maquette
 - Construire le parcours en cours et le lien Google Maps (E-07) — attend la maquette
-- Construire Mes parcours : À venir, Enregistrés, Passés (E-08) — attend la maquette
+- Construire Mes parcours : À venir, Favoris, Passés, Créés (E-08) — attend la maquette
 - Envoyer les rappels push J-1 et H-1 des parcours programmés
 - Noter un parcours en fin de sortie (E-15) et afficher les avis — attend la maquette
 - Migration parcours en cours : statut stopped, closed_by, planned_steps.arrived_at, steps.highlights, media.owner_type step, retrait de planned_routes.personal_note — attend la maquette
