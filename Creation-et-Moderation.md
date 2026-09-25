@@ -71,13 +71,14 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 ### Signaux
 - **Confirmation sur place** : pendant le Go, après « J'y suis » à chaque étape, « Tout allait bien ici ? Oui ». Poids 2 : l'utilisateur y est. Les étapes non renseignées sont reproposées en fin de parcours (E-15), poids 1,5.
 - **Confirmation à distance** : « Toujours ouvert ? Oui » depuis une fiche. Poids 1.
-- **Signalement** : motif parmi `closed_permanently`, `closed_temporarily`, `wrong_hours`, `wrong_address`, `other`, commentaire facultatif.
+- **Signalement** : motif parmi `closed_today`, `closed_temporarily`, `closed_permanently`, `wrong_hours`, `wrong_address`, `works`, `crowded`, `not_as_described`, `other` (D-036) ; commentaire seulement pour `other` (80 caractères, lu en modération dans A-03, jamais publié).
 - **Vérification admin** : action d'un modérateur, poids maximal, remet les compteurs à zéro.
 
 ### État d'un lieu
 - `verified_at` : date de la dernière vérification retenue. Mise à jour par une vérification admin ou par 3 confirmations pondérées depuis la dernière mise à jour.
 - `verification_status` : `verified` (vérifié il y a moins de 90 jours), `stale` (plus de 90 jours), `flagged` (signalements concordants au-dessus du seuil), `closed`.
-- Seuil de `flagged` : 2 signalements de même motif par des comptes distincts en 30 jours, ou 1 signalement `closed_permanently` par un utilisateur ayant terminé un Go contenant ce lieu.
+- Seuil de `flagged` : 2 signalements de même motif par des comptes distincts en 30 jours, ou 1 signalement `closed_permanently` par un utilisateur ayant terminé un Go contenant ce lieu. `closed_today`, `works` et `crowded` ne comptent pas pour ce seuil.
+- Alertes de terrain (D-036) : `closed_today` prévient les visiteurs du lieu jusqu'à minuit, `crowded` pendant 3 h, `works` pendant 7 jours (alerte d'étape de E-07, sans passer par `flagged`) ; `not_as_described` et `other` vont en modération.
 
 ### Effets
 - `stale` : badge « À vérifier » discret sur l'étape, incitation à confirmer.

@@ -214,8 +214,8 @@ Unique `(route_id, position)`.
 | id | uuid | |
 | place_id, user_id | uuid | |
 | kind | enum `confirm, report` | |
-| reason | enum `closed_permanently, closed_temporarily, wrong_hours, wrong_address, other` | pour `report` |
-| comment | text | |
+| reason | enum `closed_today, closed_temporarily, closed_permanently, wrong_hours, wrong_address, works, crowded, not_as_described, other` | pour `report` ; valeurs `closed_today`, `works`, `crowded`, `not_as_described` ajoutées par D-036 |
+| comment | text | seulement pour `other`, 80 caractères (D-036) |
 | weight | numeric | calculé à l'insertion |
 | context_planned_route_id | uuid | nullable |
 | status | enum `open, accepted, rejected` | |
