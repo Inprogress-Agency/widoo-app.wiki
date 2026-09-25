@@ -77,7 +77,8 @@ erDiagram
 | price_range | enum `free, low, medium, high` | indicatif |
 | website_url, phone | text | |
 | external_refs | jsonb | ids Google Places, OSM, pour plus tard |
-| verification_status | enum `verified, stale, flagged, closed` | |
+| verification_status | enum `unverified, verified, stale, flagged, closed` | `unverified` par défaut pour un lieu créé par un utilisateur, jusqu'à la modération ou une première vérification ; la règle `unverified_place` s'appuie dessus (D-049) |
+| always_open | boolean | « Accessible à toute heure » (parc, rue, point de vue) : pas d'horaires, ne lève pas `hours_unknown` (D-049) |
 | verified_at | timestamptz | |
 | confirmations_since_verified | numeric | pondéré |
 | created_by | uuid | |
@@ -137,7 +138,7 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | position | smallint | ordre |
 | place_id | uuid | |
 | title | text | nullable, sinon nom du lieu |
-| description | text | le mot du créateur : « Le mot de {prénom} » dans E-07, conseil dans E-05 ; facultatif |
+| description | text | 600 caractères au plus ; le mot du créateur : « Le mot de {prénom} » dans E-07, conseil dans E-05 ; facultatif |
 | highlights | text[] | « À ne pas manquer » dans E-07, 1 à 3 points, facultatif (D-029) |
 | audio_path, audio_duration_s | text, smallint | piste audio du créateur, colonne gardée mais hors MVP : aucun écran ni lecteur (D-029) |
 | duration_min | smallint | |

@@ -33,7 +33,7 @@ Pour chaque paire d'étapes consécutives : distance et durée de trajet selon l
 - Arrivée après la fermeture ou avant l'ouverture : conflit `closed_at_arrival`.
 - Jour de fermeture : conflit `closed_that_day`.
 - Fin d'étape après la fermeture : avertissement `closes_during_step`.
-- Sans horaires connus : avertissement discret `hours_unknown`, incitation à vérifier.
+- Sans horaires connus : avertissement discret `hours_unknown`, incitation à vérifier ; pas d'avertissement pour un lieu « Accessible à toute heure » (`places.always_open`, D-049).
 
 ## Règles de cohérence
 
@@ -49,11 +49,12 @@ Les règles s'appliquent à l'éditeur (E-12) et à la modération. Une règle b
 | `total_too_long` | Durée totale > 14 h | bloquant |
 | `too_many_transitions` | Temps de trajet > 40 % de la durée totale | avertissement |
 | `duplicate_place` | Même lieu deux fois | avertissement |
-| `closed_at_arrival` | Horaires incompatibles avec la timeline par défaut | avertissement |
+| `closed_at_arrival` | Horaires incompatibles avec la timeline par défaut | avertissement, avec proposition d'une heure de départ qui rend le parcours compatible (D-049) |
 | `unverified_place` | Lieu jamais vérifié ou signalé ouvert | avertissement, visible en modération |
 | `missing_photo` | Aucune photo sur le parcours | bloquant pour la publication |
+| `missing_step_photo` | Une étape sans photo, ni de l'étape ni du lieu | bloquant pour la publication, pas pour un parcours privé (D-049) |
 | `missing_description` | Description < 80 caractères | bloquant pour la publication |
-| `back_and_forth` | L'ordre des étapes allonge le trajet de plus de 50 % par rapport à un ordre optimisé | avertissement, avec proposition « Réordonner » |
+| `back_and_forth` | L'ordre des étapes allonge le trajet de plus de 50 % par rapport à un ordre optimisé | avertissement, avec proposition « Réordonner » : ordre par plus proche voisin, annulable (D-049) |
 
 Les seuils de ces règles (2 et 10 étapes, 10 min et 6 h, 30 et 45 min, 14 h, 40 %, 80 caractères, 50 %) sont conservés ; ils vivent dans `settings`, réglables sans déploiement.
 
