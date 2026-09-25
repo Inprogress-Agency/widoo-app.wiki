@@ -44,6 +44,8 @@ Un parcours publié puis modifié par son auteur crée une révision `pending` ;
 - Photos : compressées côté client (max 1600 px, JPEG 80 %), envoyées vers le stockage via URL signée. Pas de photo sans lieu ou parcours associé.
 - Le créateur ne saisit ni distance, ni temps de marche, ni durée totale, ni budget total : tout est calculé. Il saisit la durée conseillée et le coût par étape.
 - Aperçu identique à la fiche publique avant soumission.
+- La condition PMR n'est affichée que si le créateur l'a cochée ; « Sans réservation » est dérivé des étapes (D-050).
+- Photos du lieu : l'éditeur propose des photos libres de Wikimedia Commons autour du lieu, avec leur crédit (D-050).
 - Les parcours de l'équipe Widoo sont créés par des comptes ayant le rôle `editor` ; ils affichent « Par Widoo » et sont publiés sans passer par la file (mais restent soumis aux règles bloquantes).
 
 ## Charte de publication
@@ -53,7 +55,7 @@ Un parcours est publié s'il respecte les règles bloquantes de l'orchestration 
 1. Un vrai parcours, pas une liste : les étapes s'enchaînent et forment un moment cohérent.
 2. Des lieux réels, ouverts au public, avec une adresse exacte.
 3. Une description qui explique le pourquoi et l'ambiance, sans texte copié d'un site tiers.
-4. Des photos personnelles ou libres de droits, sans visage reconnaissable au premier plan sans consentement, sans mineur.
+4. Des photos personnelles ou libres de droits (Wikimedia Commons, avec leur crédit affiché : auteur, licence, source), sans visage reconnaissable au premier plan sans consentement, sans mineur.
 5. Aucun contenu promotionnel déguisé, aucune coordonnée personnelle. Les liens affiliés du créateur sont autorisés s'il les déclare (case « C'est un lien affilié ») : ils s'affichent « Lien affilié » près de « Réserver » et sont contrôlés en modération (D-048).
 6. Aucun contenu illicite, dangereux, discriminatoire ; aucun lieu privé ou interdit d'accès.
 

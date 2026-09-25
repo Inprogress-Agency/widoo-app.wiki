@@ -8,7 +8,8 @@ L'orchestration est le moteur qui rend un parcours cohérent sans effort du cré
 
 - Liste ordonnée d'étapes, chacune avec un lieu (coordonnées, horaires facultatifs, catégorie, intérieur/extérieur), une durée conseillée, un coût estimé par personne, un indicateur de réservation.
 - Mode de déplacement de chaque trajet, choisi par le créateur (proposé selon la distance : à pied jusqu'à 1,5 km, métro au-delà). Le transport du parcours en est dérivé : le mode qui couvre le plus de distance (D-048).
-- Départ conseillé du parcours (`routes.suggested_start`).
+- Départ choisi par le créateur (`routes.suggested_start`) ; vide, il est calculé : l'heure la plus proche de 10:00 (14:00 pour une demi-journée) où chaque lieu est ouvert à l'arrivée (D-050).
+- Dates de fin des lieux et étapes éphémères (`ends_on`).
 - Facultatif : date et heure de départ, nombre de personnes.
 
 ## Calculs
@@ -26,6 +27,10 @@ Pour chaque paire d'étapes consécutives : distance et durée de trajet selon l
 - Budget par personne = somme des coûts estimés. Affiché « ≈ 25 € par pers. », jamais « env. » : somme arrondie aux 5 € les plus proches, « ≈ 5 € » pour une somme non nulle qui s'arrondirait à zéro, « Gratuit » si elle est nulle ; plus de fourchette. Lecteur d'écran : « environ 25 euros par personne ». À confirmer : le palier de budget se calcule sur la somme exacte, l'arrondi ne servant qu'à l'affichage.
 - Effort : `easy` si marche < 3 km et dénivelé négligeable ; `moderate` < 7 km ; `intense` au-delà. Le dénivelé n'est pas calculé au MVP.
 - Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)).
+
+### Accès et À prévoir (D-050)
+- Accès : station de transport la plus proche de la première étape, depuis les données ouvertes d'Île-de-France Mobilités, rangée dans `computed`.
+- Suggestions « À prévoir » calculées (réservation, fermeture proche, météo, etc.), rangées dans `computed` ; celles que le créateur désactive sont dans `routes.tips_hidden`.
 
 ### Timeline
 À partir d'une heure de départ (par défaut : le départ conseillé du parcours s'il est renseigné, sinon 10 h pour une journée, 14 h pour une demi-journée, maintenant pour Go), chaque étape reçoit une heure d'arrivée et de départ. Pour chaque étape avec horaires connus :
@@ -69,7 +74,7 @@ Le score de cohérence affiché en modération est le nombre d'avertissements re
 
 ## Recalcul périodique
 
-Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification.
+Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé ou dont un lieu ou une étape éphémère a passé sa date de fin (règles `ended_place` et `ended_step` : le lieu éphémère sort de Widoo, le parcours passe « à corriger », l'auteur est prévenu ; programmer après la date le signale dans E-06, D-050) ; (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification.
 
 ## Hors MVP
 

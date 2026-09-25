@@ -79,6 +79,7 @@ erDiagram
 | external_refs | jsonb | ids Google Places, OSM, pour plus tard |
 | verification_status | enum `unverified, verified, stale, flagged, closed` | `unverified` par défaut pour un lieu créé par un utilisateur, jusqu'à la modération ou une première vérification ; la règle `unverified_place` s'appuie dessus (D-049) |
 | always_open | boolean | « Accessible à toute heure » (parc, rue, point de vue) : pas d'horaires, ne lève pas `hours_unknown` (D-049) |
+| ends_on | date | lieu éphémère (exposition, pop-up), facultatif ; la date passée, le lieu sort de Widoo (D-050) |
 | verified_at | timestamptz | |
 | confirmations_since_verified | numeric | pondéré |
 | created_by | uuid | |
@@ -107,17 +108,17 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | access | enum `free, premium` | `free` |
 | sponsored | boolean | `false` |
 | share_token | text unique | pour les liens privés |
-| title, description | text | |
-| moods | text[] | clés d'ambiance |
+| title, description | text | titre 60 caractères au plus (D-050) |
+| moods | text[] | clés d'ambiance, ordonnées : la première est la principale (point d'ambiance, ligne « ambiance · quartier ») (D-050) |
 | audiences | text[] | |
 | conditions | text[] | saisies + dérivées |
 | transport | enum `walk, bike, metro, car` | dérivé des trajets : mode qui couvre le plus de distance ; les autres modes servent de valeurs secondaires du filtre (D-048) |
-| suggested_start | time | départ conseillé, réglable en tête de la liste dans l'éditeur ; base de la timeline (D-048) |
-| tips | text[] | « À prévoir », 3 lignes au plus (D-048) |
-| getting_there | text | « Comment venir », facultatif (D-048) |
+| suggested_start | time | heure de départ choisie par le créateur ; vide = calculée (D-048, D-050) |
+| tips | text[] | « À prévoir » : lignes du créateur seulement, 3 au plus ; les suggestions sont calculées dans `computed` (D-048, D-050) |
+| tips_hidden | text[] | clés des suggestions « À prévoir » désactivées par le créateur (D-050) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
-| computed | jsonb | résultat d'orchestration : durée, budget min/max, distance, marche, effort, filtres dérivés, avertissements, `computed_at` |
+| computed | jsonb | résultat d'orchestration : durée, budget, distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
 | duration_bucket | enum | dérivé, indexé |
 | budget_bucket | enum | dérivé, indexé |
 | published_at | timestamptz | |
@@ -150,6 +151,7 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | transition | jsonb | distance_m, duration_min, mode, estimated ; `mode` choisi par le créateur pour chaque trajet, proposé selon la distance (à pied jusqu'à 1,5 km, métro au-delà), modifiable (D-048) |
 | booking_note | text | précision de réservation, 80 caractères (D-048) |
 | booking_is_affiliate | boolean | case « C'est un lien affilié » ; affiche « Lien affilié » près de « Réserver » (D-048) |
+| ends_on | date | étape éphémère, facultative (D-050) |
 
 Unique `(route_id, position)`.
 
@@ -157,12 +159,14 @@ Unique `(route_id, position)`.
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| owner_type | enum `route, place, step` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) |
+| owner_type | enum `route, place, step` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) ; `route` : photos du parcours, 6 au plus, préremplies avec la première photo de chaque étape, `position` 0 = couverture (D-050) |
 | owner_id | uuid | |
 | storage_path | text | |
 | width, height | int | |
 | position | smallint | |
 | uploaded_by | uuid | |
+| source | enum `upload, commons` | photo envoyée ou photo libre de Wikimedia Commons (D-050) |
+| author, license, source_url | text | crédit d'une photo libre, affiché partout où la photo apparaît (D-050) |
 | created_at | timestamptz | |
 
 ### favorites
