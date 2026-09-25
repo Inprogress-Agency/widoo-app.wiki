@@ -22,7 +22,7 @@ Pour chaque paire d'étapes consécutives : distance et durée de trajet selon l
 ### Agrégats
 - Distance totale, temps de trajet total, temps de marche total (transitions à pied uniquement).
 - Durée totale = somme des durées d'étapes + somme des transitions.
-- Budget par personne = somme des coûts estimés. Affiché « env. 25 € par pers. » : somme arrondie aux 5 € les plus proches, « Gratuit » si elle est nulle ; plus de fourchette. À confirmer : une somme non nulle arrondie à zéro s'affiche « env. 5 € », et le palier de budget se calcule sur la somme exacte, l'arrondi ne servant qu'à l'affichage.
+- Budget par personne = somme des coûts estimés. Affiché « ≈ 25 € par pers. », jamais « env. » : somme arrondie aux 5 € les plus proches, « ≈ 5 € » pour une somme non nulle qui s'arrondirait à zéro, « Gratuit » si elle est nulle ; plus de fourchette. Lecteur d'écran : « environ 25 euros par personne ». À confirmer : le palier de budget se calcule sur la somme exacte, l'arrondi ne servant qu'à l'affichage.
 - Effort : `easy` si marche < 3 km et dénivelé négligeable ; `moderate` < 7 km ; `intense` au-delà. Le dénivelé n'est pas calculé au MVP.
 - Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)).
 

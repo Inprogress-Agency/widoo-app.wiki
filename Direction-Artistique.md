@@ -324,7 +324,7 @@ Moderne, accessible, chaleureux, lifestyle, urbain, premium sans être luxueux, 
 - **On vouvoie** (décision d'Ilan, 2026-09-23) : « Élargissez la zone », « Débloquez les 3 autres étapes », « Connectez-vous pour enregistrer ce parcours ».
 - Phrases courtes, verbes d'action. Une erreur dit ce qui s'est passé et quoi faire, sans s'excuser.
 - Pas de point médian « · » en interface, sauf dans la ligne « ambiance · quartier » des cards et de la fiche. Ailleurs : retour à la ligne, parenthèses, valeur alignée à droite.
-- Formats : heures `10:00` ; durées « 7 h », « 2 h 30 », « 45 min » ; distances « 1,1 km » ; budget « 40 € » avec « par pers. » en petit, « Gratuit pour tous ».
+- Formats : heures `10:00` ; durées « 7 h », « 2 h 30 », « 45 min » ; distances « 1,1 km » ; budget « ≈ 25 € » avec « par pers. » en petit, jamais « env. » : somme arrondie à 5 €, « ≈ 5 € » pour un petit montant, « Gratuit » si elle est nulle ; lecteur d'écran « environ 25 euros par personne » (D-032).
 - Pas de nom d'écran ou de rubrique seul dans une phrase : « vos parcours passés », jamais « Passés » (D-033).
 - Widoo trouve des zones et des parcours, jamais une adresse ni un lieu isolé : « Rechercher une zone ou un parcours ».
 
