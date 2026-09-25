@@ -175,10 +175,20 @@ Hauteur 26 px, style `status`, plafonnées à 1,3 au texte dynamique. Le contras
 | Premium | « Premium » en blanc sur `badge-premium-bg` (encre à 86 %), couronne `crown-simple` pleine en `amber` | parcours réservé aux abonnés, de Widoo ou d'un utilisateur ; cumulable avec Signature |
 | Privé | `ink` sur `bg`, cadenas `lock-simple` | parcours privé, à la place de Vérifié et Signature |
 | Nouveau | « Nouveau » en `ink` sur `bg`, à la place de la note sur la card | parcours publié sans avis ; pas de Vérifié tant qu'il n'est pas vérifié (D-023) |
+| Crédit | « © J. Moreau » en blanc à 72 % sur encre à 40 %, 11/22 600 (12/26 sur la couverture, à gauche de « 1 / 6 ») ; appuyé : encre pleine, texte blanc, bulle `surface-strong` avec auteur, licence et « Voir sur Wikimedia Commons » | photo libre de Wikimedia Commons, discrète par choix d'Ilan ; hors exigence de contraste, le crédit complet est dans la bulle et le libellé (D-052) |
 
 Créateur certifié (D-023) : pas une pastille sur photo mais un sceau `seal-check` plein en `blue` à côté du prénom (profil, ligne créateur des cards et de la fiche), avec « Créateur certifié » en `blue-ink` sous le prénom sur le profil ; l'appui ouvre l'explication des critères. Distinct du sceau vert de Vérifié par sa couleur, sa place (à côté d'un nom, jamais sur une photo) et son libellé.
 
 Sur une card, Premium se place à côté de la note en haut à gauche ; dans la fiche, après Signature. L'or n'est jamais du texte. Un parcours Premium ouvert sans abonnement : un seul bouton encre « Débloquer avec Premium », étapes 2 et suivantes verrouillées, encart Premium en gris chaud après les étapes ; sur la carte, ni tracé ni étapes, un départ encre à couronne et une tooltip « Parcours Premium, 4 étapes en 7 h » (D-014).
+
+## Mentions de l'éditeur côté visiteur (D-052)
+
+Report sur la fiche (E-05), la programmation (E-06), « Votre sortie » (E-08) et le parcours en cours (E-07) de ce que l'éditeur saisit ; valeurs dans `mappings.photoCredit`, `affiliate`, `ephemeral`, `transitModes`, `access` ([planche](design/composants/2026-09-26-composants-report-editeur.png)).
+
+- **Lien affilié :** « Lien affilié » en `label` 12/16 500, `muted` (`on-strong-muted` sur E-07), collé sous « Réserver » et aligné comme lui, seulement pour un lien déclaré affilié par le créateur ou un lien partenaire de Widoo. Mention gardée à chaque lien après vérification (LCEN art. 20, DSA art. 26 : marquage visible, en temps réel) ; une mention dans les CGU ne suffit pas.
+- **Étape ou lieu éphémère :** sablier `hourglass-medium` ; « Jusqu'au 17 janv. » en `muted` après la catégorie ou l'état de la ligne (flexWrap) ; « Jusqu'au dimanche 17 janvier 2027 » dans le détail, l'année seulement si ce n'est pas l'année en cours. Après la date : alerte `alert` sur `alert-soft` dans E-06, avec la dernière date possible ; ligne `alert` sous les tuiles de la fiche.
+- **Trajets :** « {durée} {à pied, à vélo, en métro, en voiture} ({distance}) » avec l'icône du mode des filtres (`person-simple-walk`, `bicycle`, `subway`, `car`).
+- **Crédit d'une photo libre :** voir [Pastilles sur photo](#pastilles-sur-photo) ; seule exception à « jamais d'opacité sur un texte ».
 
 ## Typographie
 
@@ -444,7 +454,7 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 - Décoratifs, hors exigence : étoile jaune (la note est le chiffre), poignée de sheet, filets, squelettes, pointillés de la tuile « Ajouter » (le « + » et le mot en `blue-ink` portent le sens).
 - Champs : fond blanc et filet `line`, reconnus par leur libellé au-dessus (E-09, E-10, éditeur) ; si un audit demande 3:1 sur le contour, passer le filet en `control-border` (#7F8A9C, 3,49:1) dans le composant champ, partout (D-051).
 - Jamais d'information portée par la couleur seule : chip active = fond encre + coche ; étape = couleur + icône de catégorie ; favori = cœur plein ; Vérifié et Signature = pastille avec texte ; note d'un avis = étoile + chiffre (« ★ 5 »), jamais des étoiles seules ; note à donner (E-15) = étoiles pleines face à des étoiles en contour `#7F8A9C` (3,49:1), avec le libellé de la note (D-034).
-- Jamais d'opacité sur un texte : un compteur ou un texte secondaire prend une couleur pleine contrôlée (le compteur des chips d'ambiance à 80 % tombait à 3,69:1, D-028). Interrupteur : piste active `#4E74C8` (4,51:1), inactive `#7F8A9C` (3,49:1), pastille blanche.
+- Jamais d'opacité sur un texte : un compteur ou un texte secondaire prend une couleur pleine contrôlée (le compteur des chips d'ambiance à 80 % tombait à 3,69:1, D-028) ; seule exception, le crédit d'une photo libre, volontairement discret (D-052). Interrupteur : piste active `#4E74C8` (4,51:1), inactive `#7F8A9C` (3,49:1), pastille blanche.
 
 **Lecteur d'écran (VoiceOver, TalkBack)**
 - Chaque contrôle a un libellé (`accessibilityLabel`) et un rôle (`accessibilityRole`) ; une icône seule est libellée, une icône décorative est masquée (`accessibilityElementsHidden`, `importantForAccessibility="no"`). États annoncés par `accessibilityState` (`selected`, `checked`, `disabled`, `busy`).
