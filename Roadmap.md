@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-25 · **Tickets :** —
 
 Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
 
@@ -14,16 +14,16 @@ Un monorepo qui build, une API qui répond, une app qui s'ouvre, une CI qui bloq
 
 ### Epic — Socle technique
 
-- Initialiser le monorepo pnpm + Turborepo avec lint, types et tests — prêt
-- Créer packages/shared : taxonomies, libellés et schémas Zod de base — prêt
-- Mettre en place l'API Fastify : health, config, erreurs, logs, OpenAPI — prêt
-- Modéliser la base avec Drizzle : première migration et seed Paris — prêt
-- Vérifier le jeton Firebase et gérer utilisateurs et rôles côté API — prêt
-- Initialiser l'app Expo avec expo-router, onglets, thème et client API — prêt
-- Brancher PostHog et Sentry sur le mobile et l'API avec consentement — prêt
-- Mettre en place CI, template de PR, CLAUDE.md, SECURITY.md et journal des décisions — prêt
-- Déployer l'API en staging sur GCP : Cloud SQL, Cloud Run, Secret Manager — prêt
-- Générer le thème NativeWind depuis tokens.json et migrer l'app — prêt
+- Initialiser le monorepo pnpm + Turborepo avec lint, types et tests — fait
+- Créer packages/shared : taxonomies, libellés et schémas Zod de base — fait
+- Mettre en place l'API Fastify : health, config, erreurs, logs, OpenAPI — fait
+- Modéliser la base avec Drizzle : première migration et seed Paris — fait
+- Vérifier le jeton Firebase et gérer utilisateurs et rôles côté API — fait
+- Initialiser l'app Expo avec expo-router, onglets, thème et client API — fait
+- Brancher PostHog et Sentry sur le mobile et l'API avec consentement — fait
+- Mettre en place CI, template de PR, CLAUDE.md, SECURITY.md et journal des décisions — fait
+- Déployer l'API en staging sur GCP : Cloud SQL, Cloud Run, Secret Manager — fait
+- Générer le thème NativeWind depuis tokens.json et migrer l'app — fait
 
 ## v0.2 — Découverte (2 à 3 semaines)
 
@@ -39,6 +39,7 @@ Ouvrir l'app, voir des parcours autour de soi sur la carte et dans la sheet en s
 - Instrumenter les événements analytics de la découverte — prêt
 - Construire la liste complète « Voir tout » d'une section de la sheet (E-04) — prêt
 - Passe de réglage du mouvement sur appareil — prêt
+- Aligner Direction-Artistique et E-01 sur le code : interligne sur Android et onglets inactifs — attend la maquette
 
 ### Epic — Exploitation et outillage
 
@@ -58,6 +59,8 @@ Ce qui fait tourner et livrer le produit sans être une fonctionnalité : CI, d�
 - Ajouter la recherche géographique avec proxy de géocodage (E-02) — prêt
 - Afficher le bandeau météo contextuel sur l'accueil — prêt
 - Calculer le score de recommandation « autour de moi » côté API — prêt
+- Passer la clé de budget premium à high et aligner les libellés de budget et de durée — prêt
+- Synchroniser tokens.json : icônes manquantes, dont celle de la chip Gratuit, et tailles d'icônes — attend la maquette
 
 ## v0.3 — Fiche, orchestration et compte (2 à 3 semaines)
 

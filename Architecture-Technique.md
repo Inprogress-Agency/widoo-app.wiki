@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #125
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-25 · **Tickets :** #125 #135
 
 ## Choix et justifications
 
@@ -9,7 +9,7 @@
 | Mobile | Expo (SDK courant), expo-router, TypeScript | React Native avec build cloud (EAS), mises à jour OTA, routage par fichiers |
 | Carte | Mapbox (`@rnmapbox/maps`) | Style personnalisé conforme à la maquette, marqueurs riches, geocoding, directions ; coût nul aux volumes du MVP |
 | UI | `@gorhom/bottom-sheet`, `react-native-reanimated`, composants maison | Bottom sheet fluide sans dépendance à une lib UI lourde |
-| Style | NativeWind, thème généré depuis [`tokens.json`](design/design-system/tokens.json) ; `StyleSheet` occasionnellement, pour les cas que NativeWind couvre mal (styles animés, couches Mapbox, valeurs calculées à l'exécution) | Décision d'Ilan du 2026-09-24 (D-024) : standard mobile de l'agence, connu de l'équipe et rapide à écrire ; le preset Tailwind généré pourra servir aussi à l'admin web. Une seule source de valeurs, aucune valeur de style en dur. Écarté : `StyleSheet` partout avec un thème recopié à la main, qui avait divergé de `tokens.json`. Essai de compatibilité avec Expo SDK 57 et React Native 0.86 dans #125 : Paul y consigne le résultat |
+| Style | NativeWind, thème généré depuis [`tokens.json`](design/design-system/tokens.json) ; `StyleSheet` occasionnellement, pour les cas que NativeWind couvre mal (styles animés, couches Mapbox, valeurs calculées à l'exécution) | Décision d'Ilan du 2026-09-24 (D-024) : standard mobile de l'agence, connu de l'équipe et rapide à écrire ; le preset Tailwind généré pourra servir aussi à l'admin web. Une seule source de valeurs, aucune valeur de style en dur. Écarté : `StyleSheet` partout avec un thème recopié à la main, qui avait divergé de `tokens.json`. Essai de compatibilité concluant ([résultat sur #125](https://github.com/Inprogress-Agency/widoo-app/issues/125#issuecomment-5829739070)) : NativeWind 4.2.7, dernière version stable, et Tailwind CSS 3.4.19, avec Expo SDK 57 et React Native 0.86 ; rendu et rechargement à chaud vérifiés en build de développement, sur simulateur iOS 26.4 et émulateur Android API 34. Écartée : la v5 de NativeWind, qui n'existait qu'en RC. Livré par la PR [#132](https://github.com/Inprogress-Agency/widoo-app/pull/132), fusionnée le 2026-09-25 ; précisions dans la section [Mobile](#mobile) |
 | Données client | TanStack Query, Zustand pour l'état local, MMKV pour la persistance | Cache, retry, invalidation ; état de filtres et brouillons hors ligne |
 | API | Node 22, Fastify 5, TypeScript, Zod | Validation par schéma, performances, typage partagé ; Express reste possible mais n'apporte rien de plus ici |
 | Base | PostgreSQL 16 + PostGIS sur Cloud SQL, Drizzle ORM | Requêtes géographiques et filtres combinés natifs, relations, migrations versionnées ; Firestore écarté (une seule clause `array-contains-any` par requête, géo par geohash, pas de jointures) |
@@ -77,7 +77,16 @@ Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l
 - Performance : première carte affichée sous 3 s en 4G, liste virtualisée, images via `expo-image` avec tailles servies adaptées.
 - Deep links : `widoo://route/<id>` et `https://widoo.app/r/<id|share_token>` (App Links et Universal Links).
 - i18n : `i18next`, français seul livré, clés en anglais.
-- Style (D-024) : NativeWind. Le preset Tailwind et les correspondances (familles, catégories de lieux, icônes de filtre, pastilles, points d'ambiance) sont générés depuis `tokens.json`, dont le dépôt garde une copie tenue identique à celle du wiki et vérifiée en CI. Le preset remplace les valeurs par défaut de Tailwind, et un lint bloquant refuse toute valeur de style en dur. Des composants de base (texte, icône, bouton, chip, pastille, point d'ambiance, pastille d'étape, card) portent les règles d'accessibilité de [Direction-Artistique](Direction-Artistique#accessibilit%C3%A9--r%C3%A8gles-pour-le-code) ; les écrans les assemblent.
+- Style (D-024) : NativeWind, livré par [#125](https://github.com/Inprogress-Agency/widoo-app/issues/125) (PR [#132](https://github.com/Inprogress-Agency/widoo-app/pull/132), fusionnée le 2026-09-25).
+  - Une seule source de valeurs : le paquet `packages/tokens` garde une copie de `tokens.json`, tenue identique à celle du wiki et vérifiée en CI, et en génère le preset Tailwind et le module typé `@widoo/tokens`, qui porte les valeurs et les correspondances (familles, catégories de lieux, icônes de filtre, pastilles, points d'ambiance, mouvement). Le preset remplace les valeurs par défaut de Tailwind, et un lint bloquant refuse toute valeur de style en dur.
+  - Le preset de NativeWind garde ses plugins, qui traduisent les classes en styles React Native, mais son thème est écarté : seuls les tokens restent.
+  - Ombre : `shadow-tabbar` est posée par le `boxShadow` natif, avec la valeur du token, et non par une classe : NativeWind ferait d'une classe d'ombre une `elevation` Android, différente des maquettes.
+  - Mouvement : les animations passent par Reanimated et les constantes générées de `mappings.motion`, jamais par les classes `transition-*` ou `animate-*` : une telle classe, activée après le premier rendu, fait remonter le composant par NativeWind.
+  - Un `Pressable` ne prend pas de `style` en fonction (`({ pressed }) => …`) : NativeWind ne l'applique plus. L'état d'appui passe par les variantes `active:` ou par un état React.
+  - Avec pnpm, `react-native-css-interop` est une dépendance directe de l'app : NativeWind en injecte les imports dans chaque fichier.
+  - Interligne sur Android : le composant `Text` garde l'interligne de la police plutôt que celui des tokens, qu'il applique sur iOS, parce qu'Android 14 rogne les jambages à 150 % de texte. La règle reste à valider dans Direction-Artistique par [#135](https://github.com/Inprogress-Agency/widoo-app/issues/135).
+  - `StyleSheet` : à la livraison, un seul cas, le voile animé du bouton (Reanimated), avec la couleur du thème généré.
+  - Des composants de base (texte, icône, bouton, chip, pastille, point d'ambiance, pastille d'étape, card) portent les règles d'accessibilité de [Direction-Artistique](Direction-Artistique#accessibilit%C3%A9--r%C3%A8gles-pour-le-code) ; les écrans les assemblent.
 - Accessibilité : labels sur tous les contrôles, contraste AA, tailles dynamiques.
 
 ## Qualité
