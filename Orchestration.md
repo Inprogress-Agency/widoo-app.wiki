@@ -1,6 +1,6 @@
 # Orchestration
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-21 · **Tickets :** —
+> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-09-25 · **Tickets :** #34 #35 #36 #40 #42 #56
 
 L'orchestration est le moteur qui rend un parcours cohérent sans effort du créateur ni de l'utilisateur. Elle vit côté API, dans un module isolé (`packages/orchestration`), testable sans base de données. Elle est appelée à la création, à chaque modification d'étape, à la programmation (recalcul avec une date) et périodiquement pour les parcours publiés (horaires et fermetures).
 
@@ -15,14 +15,14 @@ L'orchestration est le moteur qui rend un parcours cohérent sans effort du cré
 ### Transitions
 Pour chaque paire d'étapes consécutives : distance et durée de trajet selon le mode de transport.
 
-- À pied et vélo : Mapbox Directions (profil `walking` / `cycling`). Réponse mise en cache par paire de coordonnées arrondies à 5 décimales et par profil, sans expiration (les rues bougent peu), invalidée si un lieu est déplacé.
+- À pied et vélo : Mapbox Directions (profil `walking` / `cycling`). Réponse mise en cache par paire de coordonnées arrondies à 5 décimales et par profil, pour la durée de stockage que permettent les CGU de Mapbox, à vérifier ; à défaut, 30 jours. Le cache est invalidé si un lieu est déplacé.
 - Métro et voiture : au MVP, estimation par distance à vol d'oiseau avec un coefficient (métro : 1,4 × distance à 20 km/h plus 8 min ; voiture : Mapbox Directions `driving`). Le transport en commun précis est hors MVP.
 - Repli en cas d'indisponibilité de l'API : distance à vol d'oiseau × 1,3 à 4,5 km/h, marqué `estimated = true`.
 
 ### Agrégats
 - Distance totale, temps de trajet total, temps de marche total (transitions à pied uniquement).
 - Durée totale = somme des durées d'étapes + somme des transitions.
-- Budget par personne = somme des coûts estimés ; budget affiché en fourchette (± 20 %).
+- Budget par personne = somme des coûts estimés. Affiché « env. 25 € par pers. » : somme arrondie aux 5 € les plus proches, « Gratuit » si elle est nulle ; plus de fourchette. À confirmer : une somme non nulle arrondie à zéro s'affiche « env. 5 € », et le palier de budget se calcule sur la somme exacte, l'arrondi ne servant qu'à l'affichage.
 - Effort : `easy` si marche < 3 km et dénivelé négligeable ; `moderate` < 7 km ; `intense` au-delà. Le dénivelé n'est pas calculé au MVP.
 - Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)).
 
@@ -54,6 +54,8 @@ Les règles s'appliquent à l'éditeur (E-12) et à la modération. Une règle b
 | `missing_description` | Description < 80 caractères | bloquant pour la publication |
 | `back_and_forth` | L'ordre des étapes allonge le trajet de plus de 50 % par rapport à un ordre optimisé | avertissement, avec proposition « Réordonner » |
 
+Les seuils de ces règles (2 et 10 étapes, 10 min et 6 h, 30 et 45 min, 14 h, 40 %, 80 caractères, 50 %) sont conservés ; ils vivent dans `settings`, réglables sans déploiement.
+
 Le score de cohérence affiché en modération est le nombre d'avertissements restants ; il n'est pas montré à l'utilisateur final.
 
 ## Ce que voit l'utilisateur final
@@ -61,11 +63,11 @@ Le score de cohérence affiché en modération est le nombre d'avertissements re
 - Fiche : durée, budget, distance, marche, effort, nombre d'étapes, transport, et pour chaque transition « 8 min à pied · 600 m ».
 - Timeline suggérée avec les horaires d'ouverture du jour, avertissement si un lieu est fermé à l'heure prévue.
 - Programmation : la même timeline recalculée pour la date choisie, plus la checklist des réservations.
-- Go : ordre des étapes et lien Google Maps construit avec les coordonnées des étapes. Google Maps accepte un nombre limité de points de passage dans une URL (à vérifier au moment du ticket, l'ordre de grandeur est une dizaine) ; au-delà, le lien pointe vers l'étape suivante seulement.
+- Go : plus de lien Google Maps unique pour tout le parcours. Depuis le parcours en cours (E-07), « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape (D-029).
 
 ## Recalcul périodique
 
-Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé (horaires, coordonnées, fermeture) et dépublie ou marque « à corriger » ceux qui violent une règle bloquante, avec notification à l'auteur.
+Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification.
 
 ## Hors MVP
 
