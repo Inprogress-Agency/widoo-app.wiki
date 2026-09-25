@@ -275,6 +275,9 @@ Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 p
 | `card-list-h` | 388px | Hauteur de la card de liste. |
 | `sheet-rest` | 120px | Partie visible de la sheet au repos, au-dessus de la barre d'onglets. |
 | `hero-h` | 380px | Photo de tête de la fiche. |
+| `icon-s` | 16px | Icône des lignes d'état et des pastilles (D-054). |
+| `icon-m` | 20px | Icône des chips (D-054). |
+| `icon-l` | 24px | Icône des onglets (D-054). |
 
 Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets blanche flottante, toast et mini-lecteur uniquement.
 
@@ -288,6 +291,7 @@ Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets bla
 - Culture, Nature, Shopping et Gastronomie reprennent l'icône et la teinte de leur famille.
 - Extérieur prend un banc (`park`) : le soleil est réservé à la météo et à Beau temps (D-010).
 - La couronne (Premium), le sceau (Vérifié) et l'étincelle (Insolite) ne se remplacent jamais l'une par l'autre.
+- Tailles (D-054) : `icon-s` 16 px pour les lignes d'état et les pastilles, `icon-m` 20 px pour les chips, `icon-l` 24 px pour les onglets ; le composant `Icon` prend ces tokens, jamais l'échelle d'espacement.
 - Chevrons et croix (D-053) : `caret-right` pour une ligne qui ouvre une page (`uiIcons.open-row`), `caret-down` et `caret-up` pour déplier et replier une étape (`expand-step`, `collapse-step`), `x` en gras pour retirer (`remove` : photo, ligne, filtre actif) comme pour fermer (`close`).
 
 ## Toast
