@@ -44,7 +44,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/me/planned` | Query `status=` |
 | POST | `/me/planned` | `{ routeId, startsAt }` → programmation avec timeline et checklist. 402 `premium_required` (parcours Premium pour un non-abonné) ; sans limite sinon (D-023) |
 | POST | `/me/planned/:id/rating` | `{ rating, comment? }` ; exige un Go terminé ; crée ou met à jour `route_ratings` |
-| PATCH | `/me/planned/:id` | `startsAt`, `checklist`, `status` (`in_progress`, `completed`, `cancelled`), `personalNote` |
+| PATCH | `/me/planned/:id` | `startsAt`, `checklist`, `status` (`planned` pour « Rétablir » ou « Reprogrammer », `in_progress`, `completed`, `cancelled`) ; changer `startsAt` recalcule la timeline et recale les rappels ; parcours Premium sans abonnement : 402 `premium_required` sur `startsAt` et `in_progress` (D-038). `personalNote` retiré (D-029) |
 | POST | `/me/planned/:id/steps/:stepId/done` | Coche une étape (Go) ; corps facultatif `{ signal: { kind, reason?, comment? } }` pour la vérification sur place |
 | GET | `/me/planned/:id/maps-url` | URL Google Maps à pied jusqu'à une étape, construite côté serveur : une URL par étape, jamais pour tout le parcours (D-032) |
 

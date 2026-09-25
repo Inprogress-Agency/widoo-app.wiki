@@ -169,7 +169,7 @@ Unique `(route_id, position)`.
 | user_id, route_id | uuid | |
 | route_revision_snapshot | jsonb | ce que l'utilisateur a programmé, figé |
 | starts_at | timestamptz | |
-| status | enum `planned, in_progress, completed, stopped, cancelled` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) |
+| status | enum `planned, in_progress, completed, stopped, cancelled, missed` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) ; `missed` : date passée sans lancement, posé par le job de 4:00 du lendemain, « Pas fait » dans les parcours passés, « Reprogrammer » remet `planned` avec un nouveau `starts_at`, ne compte pas dans les parcours réalisés ; `cancelled` : « Annuler la sortie », réversible par « Rétablir » tant que le toast est affiché (D-038) |
 | timeline | jsonb | heures calculées par étape |
 | checklist | jsonb | réservations cochées |
 | completed_at | timestamptz | « Terminer la sortie », ou clôture automatique le lendemain à 4 h |

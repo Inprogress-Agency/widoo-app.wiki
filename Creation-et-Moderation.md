@@ -33,6 +33,8 @@ stateDiagram-v2
 | `rejected` | auteur | non | non |
 | `unpublished` | auteur, modérateurs | non | non |
 
+Côté auteur (Parcours › Créés, D-038) : `rejected` en pastille rouge « Refusé » avec le motif et « Reprendre » (retour en `draft`) ; `unpublished` en pastille « Retiré » avec la raison, la ligne ouvre l'éditeur.
+
 Un parcours publié puis modifié par son auteur crée une révision `pending` ; la version publiée reste en ligne jusqu'à validation de la révision.
 
 ## Éditeur (E-11 à E-14)

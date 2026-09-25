@@ -30,8 +30,11 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `auth_prompted` | `intent` (`favorite`, `plan`, `go`, `create`, `signal`) | |
 | `auth_completed` | `provider`, `intent`, `is_new_user` | |
 | `favorite_added` / `favorite_removed` | `route_id` | H3 |
-| `route_planned` | `route_id`, `days_ahead`, `has_conflicts`, `bookings_count` | H3 |
+| `route_planned` | `route_id`, `days_ahead`, `has_conflicts`, `bookings_count`, `source` (`route`, `past` pour « Reprogrammer », D-038) | H3 |
 | `plan_checklist_item_done` | `route_id`, `provider` | |
+| `plan_changed` | `route_id`, `days_moved` | « Modifier la sortie », D-038 |
+| `plan_cancelled` / `plan_restored` | `route_id`, `days_ahead` | « Annuler la sortie » et « Rétablir », D-038 |
+| `plan_missed` | `route_id` | serveur, job de 4:00 du lendemain, D-038 |
 | `booking_link_opened` | `route_id`, `step_id`, `provider`, `context` (`route`, `plan`, `go`) | monétisation |
 | `go_started` | `route_id`, `was_planned` | H3 |
 | `maps_opened` | `route_id`, `mode` (`full`, `next_step`) | |
@@ -44,7 +47,7 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
-| `paywall_shown` | `reason` (`premium_route`, `create_limit`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `create`) | H6 |
+| `paywall_shown` | `reason` (`premium_route`, `create_limit`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `create`, `planned`) | H6 |
 | `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
 

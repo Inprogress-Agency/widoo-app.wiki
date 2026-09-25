@@ -51,6 +51,7 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 3. Affichage de la checklist de préparation : réservations à faire (liens externes), billets, remarques (« Prévoir des chaussures confortables »).
 4. Confirmation : le parcours apparaît dans Parcours › À venir ; sa page « Votre sortie » garde la date, la préparation et le programme. `E-08`
 5. Notification push la veille à 18:00 et une heure avant le départ.
+6. Changer d'avis : « Changer » déplace la sortie (sheet « Modifier la sortie »), « Annuler la sortie » la retire (« Rétablir » dans le toast) ; une date passée sans lancement la range dans les parcours passés, « Pas fait », avec « Reprogrammer » (D-038).
 
 ### PU-04 — Partir (Go)
 
