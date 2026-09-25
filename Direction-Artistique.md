@@ -1,6 +1,6 @@
 # Direction artistique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** #81
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-25 · **Tickets :** #81 #135
 
 Cette page reprend tout ce qui a été validé sur maquette du 22 au 25 septembre 2026 (entrées D-003 à D-033 du [Design-Changelog](Design-Changelog)). Les valeurs sont dans **[`design/design-system/tokens.json`](design/design-system/tokens.json)**, source unique pour Claude Design et pour le thème de l'app ; le [design system Widoo](https://claude.ai/artifact/Bba7xo4ePmqBf7EZqmJoyc) dans Claude Design utilise le même fichier. Les maquettes sont sur trois canevas Claude Design, [Découverte](https://claude.ai/artifact/8xdbKyHFehTvkynTLa8JW6) (E-01 à E-05), [Sortie et compte](https://claude.ai/artifact/QAL6Do77Dd9Ma3PJD294cD) (E-06 à E-17, mouvement, icônes) et [Sandbox](https://claude.ai/artifact/Cah1YCpg2XU9bkqSPygdnG) (pistes écartées), et exportées dans [design/](design/E-01/2026-09-22-vue-carte.png).
 
@@ -189,6 +189,8 @@ Police unique **Plus Jakarta Sans** (Google Fonts, licence OFL), fichiers 400 à
 | `status` | 13 / 18 | 600 |  | Lignes d'état discrètes, pastilles sur photo (Vérifié, Signature, Premium, Privé). |
 | `caption` | 12 / 16 | 500 |  | Libellé sous la valeur d'une tuile. Plus petit texte autorisé (plafond 1,3). |
 | `map-label` | 13 / 16 | 800 | 0.1em, capitales | Noms de quartiers sur la carte (map-label). |
+
+L'interligne de ce tableau vaut pour **iOS et les maquettes seulement** : sur Android, le texte garde l'interligne de la police, qui suit l'agrandissement du texte système (règle dans [Accessibilité › Taille de texte](#accessibilité--règles-pour-le-code), D-043, ticket [#135](https://github.com/Inprogress-Agency/widoo-app/issues/135)). Les valeurs de `tokens.json` ne changent pas.
 
 ## Formes et tailles
 
@@ -405,6 +407,7 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 
 **Taille de texte (Dynamic Type, `fontScale`)**
 - Tout texte suit le réglage système (`allowFontScaling`, valeur par défaut). Aucune hauteur fixe sur un composant qui contient du texte : cards, boutons, bandeaux, lignes de liste prennent la hauteur de leur contenu ; un carrousel aligne ses cards sur la plus haute ; les tags passent sur deux rangées.
+- Pas d'interligne fixe sur Android (D-043) : l'interligne des styles de texte (`lineHeight` de `tokens.json`, tableau de [Typographie](#typographie)) s'applique sur iOS seulement ; sur Android, le texte garde l'interligne de la police. Raison : Android 14 agrandit les grands textes de façon non linéaire, un `lineHeight` fixé grandit moins vite que la police et rogne les jambages à 150 % (« g » de « configuration », reproduit sur API 34). La règle est posée une fois, dans le composant `Text` du design system ; aucun écran ne fixe d'interligne. Conséquence acceptée : à 100 %, le rythme vertical d'Android peut différer de quelques pixels des maquettes, ce que la règle « aucune hauteur fixe » absorbe. Écartés : un interligne fixe sur les deux plateformes (jambages rognés) ; un interligne recalculé selon `fontScale` (il faudrait reproduire la courbe d'Android, fragile d'une version à l'autre, et ce serait un branchement sur `fontScale` de plus) ; supprimer l'interligne partout (iOS perdrait le rythme des maquettes, sans problème à corriger).
 - Plafond `maxFontSizeMultiplier={1.3}` sur les composants denses, posé dans les composants de base du design system : chips, barre d'onglets, étiquettes de marqueurs, compteur de filtres (reste rond, 26 px max), pilule de tri, pastilles sur photo (note, favori, Vérifié, Signature, Premium, Privé, compteur de photos), tuiles d'infos et barre collée de la fiche parcours, barre du haut des pages secondaires (Modifier le profil, Réglages, Supprimer mon compte : titre centré sur deux lignes au besoin), action du toast, bouton « Continuer avec un e-mail » (D-028), barre du haut et en-tête compact de E-07, mini-lecteur (nom sur une ligne, nom complet dans son libellé), tuiles et barre collée de E-15 (D-034), segments de l'onglet Parcours, pastilles de statut, petits boutons de 36 px, barres collées de la sheet Programmer et de « Votre sortie » (D-039).
 - Deux reflows seulement, à partir de `PixelRatio.getFontScale() >= 1.3` (hook `useFontScale()`) : la tooltip de la carte se réduit au nom du parcours et à la note ; le résumé de parcours remonte « Voir le parcours » sous le titre et le créateur, l'étape, le prix et les tags passant en dessous. Rien d'autre ne branche sur `fontScale`.
 - Objectif de recette : 150 % (xxxLarge) sans troncature d'un texte essentiel (titre, prix, durée, distance, étape, messages d'état). Le placeholder de recherche peut se raccourcir en « Qu'est-ce qu'on fait ? » sur l'accueil et en « Zone ou parcours » dans la recherche (E-02).
