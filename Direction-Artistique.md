@@ -13,7 +13,7 @@ Toute évolution d'une valeur passe par une entrée D-xxx, puis `tokens.json`, c
 | `color` | 59 couleurs, thème `light` (Clair, validé) et `dark` (Sombre, proposition non validée) |
 | `type` | Plus Jakarta Sans, 20 styles en trois groupes (Titres, Chiffres, Texte) |
 | `spacing`, `radius`, `size`, `shadow` | espacements, rayons, tailles de composants, ombre de la barre d'onglets |
-| `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, règles d'accessibilité chiffrées, ton, mouvement (`mappings.motion`, D-030) |
+| `mappings` | familles d'activité, catégories de lieu (`places.category`) → famille → icône, icônes des filtres et de l'interface (Phosphor), pastilles, surfaces sombres, tooltip de la carte (`mappings.mapTooltip`, D-041), règles d'accessibilité chiffrées, ton, mouvement (`mappings.motion`, D-030, D-042) |
 
 ## Principes
 
@@ -239,7 +239,7 @@ Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 p
 | `marker` | 56px | Marqueur photo de la carte (liseré blanc de 3 px). |
 | `marker-active` | 68px | Marqueur sélectionné (liseré blue). |
 | `thumb` | 48px | Vignette de la tooltip. |
-| `tooltip-w` | 260px | Largeur de la tooltip de la carte. |
+| `tooltip-min-w` | 260px | Largeur minimale de la tooltip de la carte ; elle prend la largeur de son titre sur une ligne, 80 % de l'écran au plus (`mappings.mapTooltip`, D-041). |
 | `card-w` | 270px | Card de carrousel (hauteur 348). |
 | `card-h` | 348px | Hauteur de la card de carrousel. |
 | `card-list-w` | 358px | Card de liste « Voir tout » (hauteur 388, tag public en plus). |
@@ -287,7 +287,7 @@ Page plein écran au fond `blue`, la seule de l'app (D-040, piste A retenue par 
 
 ## Mouvement
 
-Validé le 24 septembre 2026 (D-030), à ajuster sur appareil selon le ressenti. Sobre et natif, identique sur iOS et Android : de 200 à 350 ms, sans rebond ; un geste suit le doigt et finit sa course selon sa vitesse ; le réglage système « Réduire les animations » est respecté partout. Valeurs : `mappings.motion`. Planches : [principes](design/mouvement/2026-09-24-principes.png), [catalogue 1](design/mouvement/2026-09-24-catalogue-1.png), [catalogue 2](design/mouvement/2026-09-24-catalogue-2.png), [écran par écran](design/mouvement/2026-09-24-ecrans.png) ; sur le canevas Sortie et compte, page « Mouvement », les exemples tournent en boucle.
+Validé le 24 septembre 2026 (D-030), barre d'onglets le 25 (D-042), à ajuster sur appareil selon le ressenti. Sobre et natif, identique sur iOS et Android : de 200 à 350 ms, sans rebond sauf la barre d'onglets (M-13) ; un geste suit le doigt et finit sa course selon sa vitesse ; le réglage système « Réduire les animations » est respecté partout. Valeurs : `mappings.motion`. Planches : [principes](design/mouvement/2026-09-25-principes.png), [catalogue 1](design/mouvement/2026-09-24-catalogue-1.png), [catalogue 2](design/mouvement/2026-09-24-catalogue-2.png), [écran par écran](design/mouvement/2026-09-25-ecrans.png), [barre d'onglets](design/mouvement/2026-09-25-barre-onglets.png) ; sur le canevas Sortie et compte, page « Mouvement », les exemples tournent en boucle.
 
 | Durée | Valeur | Pour |
 |---|---|---|
@@ -298,7 +298,7 @@ Validé le 24 septembre 2026 (D-030), à ajuster sur appareil selon le ressenti.
 | `map` | 500 ms | Recadrage de la caméra de la carte. |
 | `shimmer` | 1 200 ms | Balayage des squelettes, en boucle. Rien ne s'affiche pour un chargement de moins de 300 ms. |
 
-Courbes : `standard` `cubic-bezier(0.2, 0, 0, 1)` pour tout ce qui entre à l'écran ou s'y déplace ; `exit` `cubic-bezier(0.3, 0, 1, 1)` pour ce qui quitte l'écran (modale qui descend, sheet qui se ferme) ; `linear` pour les boucles. À la fin d'un geste : ressort sans dépassement (damping 500, stiffness 1000, mass 3), celui de @gorhom/bottom-sheet sur iOS, appliqué aussi à Android.
+Courbes : `standard` `cubic-bezier(0.2, 0, 0, 1)` pour tout ce qui entre à l'écran ou s'y déplace ; `exit` `cubic-bezier(0.3, 0, 1, 1)` pour ce qui quitte l'écran (modale qui descend, sheet qui se ferme) ; `linear` pour les boucles. À la fin d'un geste : ressort sans dépassement (damping 500, stiffness 1000, mass 3), celui de @gorhom/bottom-sheet sur iOS, appliqué aussi à Android. Barre d'onglets : ressort à léger rebond (stiffness 380, damping 28, mass 1 : environ 4 % de dépassement, posé en 350 ms environ), le seul ressort qui dépasse (D-042).
 
 | Modèle | Où | Règle |
 |---|---|---|
@@ -314,6 +314,7 @@ Courbes : `standard` `cubic-bezier(0.2, 0, 0, 1)` pour tout ce qui entre à l'é
 | M-10 Défilement | E-05, E-07 | Lié au doigt : photo à demi-vitesse ; barre blanche (E-05) ou en-tête compact (E-07) en fondu sur 48 px de défilement. |
 | M-11 Mini-lecteur | E-07, tous les onglets | La page descend et s'efface vers la barre d'onglets, le mini-lecteur est déjà dessous ; réouverture en remontant (`page`). |
 | M-12 Actions clés | Favori, note, J'y suis | Cœur plein avec léger rebond (1,2 en 300 ms) ; étoiles en cascade (50 ms) et libellé en fondu ; J'y suis à 97 % pendant l'appui puis statut en fondu enchaîné. |
+| M-13 Barre d'onglets | Barre d'onglets, sur tous les onglets | La pastille encre glisse jusqu'à l'onglet choisi et prend sa largeur, les autres onglets s'élargissent ou se resserrent avec elle (ressort `springTabBar`) ; l'ancien libellé s'efface (100 ms, `exit`) ; le nouveau se déroule depuis l'icône 80 ms après le départ (`fade`, `standard`, glissement de 6 px) ; icône en fondu enchaîné (`fade`), du trait `ink` au plein `blue-on-strong`. Le contenu de l'onglet change sans animation ; appui sur l'onglet actif sans effet ; un nouvel appui en cours de trajet change la cible sans saut ; pas de vibration (D-042). |
 
 | Retour tactile | iOS (expo-haptics) | Android (`performAndroidHapticsAsync`) |
 |---|---|---|
@@ -325,9 +326,9 @@ Courbes : `standard` `cubic-bezier(0.2, 0, 0, 1)` pour tout ce qui entre à l'é
 
 Rien d'autre ne vibre (ni onglets, ni chips, ni défilement, ni ouverture de page) ; sur iOS, rien ne vibre en mode économie d'énergie.
 
-- **Réduire les animations :** déplacements remplacés par un fondu `fade` sur place ; demi-vitesse, balayage, rebonds et cascades supprimés ; caméra sans animation ; un geste suit toujours le doigt, sans ressort à la fin ; vibrations conservées. Reanimated saute à la fin quand le réglage est actif (`ReduceMotion.System`) : les fondus de remplacement sont en `ReduceMotion.Never`.
-- **Règles générales :** changement d'onglet sans animation (le mini-lecteur reste en place) ; ce qui est posé sur le clavier suit son animation ; alertes et fenêtres du système (Apple, Google, partage) gardent leurs animations ; rien au-delà de 500 ms, sauf les boucles de chargement.
-- **Pour le code :** pages poussées en native stack d'expo-router avec `animation: 'ios_from_right'` sur Android (iOS garde son animation par défaut, la même) ; modales en `slide_from_bottom` sur les deux systèmes, le glisser vers le bas codé avec react-native-gesture-handler et Reanimated (le native stack ne le propose que sur iOS) ; card vers fiche faite à la main (mesurer la photo, l'animer dans une couche au-dessus de tout, ouvrir la fiche sans animation dessous), car les transitions partagées de Reanimated sont expérimentales ; `animationConfigs` explicite et identique sur les deux systèmes pour @gorhom/bottom-sheet, qui anime par défaut en ressort sur iOS et en 250 ms sur Android.
+- **Réduire les animations :** déplacements remplacés par un fondu `fade` sur place ; demi-vitesse, balayage, rebonds et cascades supprimés ; caméra sans animation ; barre d'onglets : largeurs sans mouvement, pastille en fondu `fade` sur le nouvel onglet ; un geste suit toujours le doigt, sans ressort à la fin ; vibrations conservées. Reanimated saute à la fin quand le réglage est actif (`ReduceMotion.System`) : les fondus de remplacement sont en `ReduceMotion.Never`.
+- **Règles générales :** changement d'onglet : seule la barre bouge (M-13), le contenu change sans animation et le mini-lecteur reste en place ; ce qui est posé sur le clavier suit son animation ; alertes et fenêtres du système (Apple, Google, partage) gardent leurs animations ; rien au-delà de 500 ms, sauf les boucles de chargement.
+- **Pour le code :** pages poussées en native stack d'expo-router avec `animation: 'ios_from_right'` sur Android (iOS garde son animation par défaut, la même) ; modales en `slide_from_bottom` sur les deux systèmes, le glisser vers le bas codé avec react-native-gesture-handler et Reanimated (le native stack ne le propose que sur iOS) ; card vers fiche faite à la main (mesurer la photo, l'animer dans une couche au-dessus de tout, ouvrir la fiche sans animation dessous), car les transitions partagées de Reanimated sont expérimentales ; `animationConfigs` explicite et identique sur les deux systèmes pour @gorhom/bottom-sheet, qui anime par défaut en ressort sur iOS et en 250 ms sur Android ; barre d'onglets en Reanimated sur le fil d'interface (`withSpring` pour la position et la largeur de la pastille, `withTiming` pour le libellé et l'icône).
 
 ## Ton et rédaction
 
@@ -346,7 +347,7 @@ Look agence de voyage, guide touristique institutionnel, application de randonn�
 
 ## Carte
 
-Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18 avec étiquette de durée, 68 px et liseré `blue` une fois sélectionnés ; au tap, tooltip encre de 260 px, tracé `blue` et pastilles d'étape par famille (D-004).
+Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18 avec étiquette de durée, 68 px et liseré `blue` une fois sélectionnés ; au tap, tooltip encre à la largeur de son titre, de 260 px à 80 % de l'écran (D-041), tracé `blue` et pastilles d'étape par famille (D-004).
 
 ## Thème sombre (proposition, non validé)
 
@@ -400,7 +401,7 @@ Le MVP est livré en clair. Les valeurs `dark` de `tokens.json` sont dérivées 
 
 ## Accessibilité — règles pour le code
 
-Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » (ticket #79). Elles s'appliquent à tout écran mobile ; le tableau des contrastes et des libellés de référence est sur le canevas Claude Design Découverte (page Composants) et dans [design/composants](design/composants/2026-09-23-composants.png) ; celui de la recherche et des filtres dans [design/composants](design/composants/2026-09-23-controle-accessibilite-recherche-filtres.png) (ticket #70) ; celui de la fiche parcours dans [design/composants](design/composants/2026-09-23-controle-accessibilite-fiche.png) (ticket #71) ; celui du profil et de la connexion dans [design/composants](design/composants/2026-09-24-controle-accessibilite-profil-connexion.png) (ticket #72) ; celui du parcours en cours et de la fin de parcours dans [design/composants](design/composants/2026-09-25-controle-accessibilite-parcours-en-cours.png) (ticket [#74](https://github.com/Inprogress-Agency/widoo-app/issues/74), D-034).
+Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » (ticket #79). Elles s'appliquent à tout écran mobile ; le tableau des contrastes et des libellés de référence est sur le canevas Claude Design Découverte (page Composants) et dans [design/composants](design/composants/2026-09-25-composants.png) ; celui de la recherche et des filtres dans [design/composants](design/composants/2026-09-23-controle-accessibilite-recherche-filtres.png) (ticket #70) ; celui de la fiche parcours dans [design/composants](design/composants/2026-09-23-controle-accessibilite-fiche.png) (ticket #71) ; celui du profil et de la connexion dans [design/composants](design/composants/2026-09-24-controle-accessibilite-profil-connexion.png) (ticket #72) ; celui du parcours en cours et de la fin de parcours dans [design/composants](design/composants/2026-09-25-controle-accessibilite-parcours-en-cours.png) (ticket [#74](https://github.com/Inprogress-Agency/widoo-app/issues/74), D-034).
 
 **Taille de texte (Dynamic Type, `fontScale`)**
 - Tout texte suit le réglage système (`allowFontScaling`, valeur par défaut). Aucune hauteur fixe sur un composant qui contient du texte : cards, boutons, bandeaux, lignes de liste prennent la hauteur de leur contenu ; un carrousel aligne ses cards sur la plus haute ; les tags passent sur deux rangées.
