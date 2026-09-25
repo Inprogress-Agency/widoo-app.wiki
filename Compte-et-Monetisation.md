@@ -78,3 +78,7 @@ Publicité display, vente de données, limitation du nombre de parcours consulta
 - Sur son propre profil : encart « Devenez créateur certifié » tant que le badge n'est pas obtenu, avec ce qui manque ; encart « Complétez votre profil » (photo, bio, anecdote) jusqu'à ce que les trois soient faits. Les visiteurs ne voient ni l'un ni l'autre.
 - Un utilisateur peut rendre son profil non public par l'interrupteur « Profil public » des Réglages (`users.is_public = false`, D-025) : ses parcours affichent alors « Membre Widoo » sans lien ni sceau, son profil est introuvable par lien ; tout revient quand il réactive.
 - Après le MVP : espace perso avec statistiques ; badges (premier parcours publié, 10 vérifications, parcours 100 fois programmé), abonnement à un créateur, fil d'activité. Le modèle prévoit une table `badges` et `user_badges` sans les implémenter.
+
+## Liens de réservation et affiliation
+
+Quand une étape a à la fois un lien de réservation du créateur et un lien partenaire de Widoo, c'est le lien du créateur qui s'affiche (décision d'Ilan du 2026-09-25, D-048) : c'est sa rémunération, et ce qui l'incite à créer. Le lien partenaire de Widoo ne sert que si le créateur n'en a pas mis. Un lien déclaré affilié s'affiche avec la mention « Lien affilié » près de « Réserver ».
