@@ -48,7 +48,7 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
 | `paywall_shown` | `reason` (`premium_route`, `create_limit`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `create`, `planned`) | H6 |
-| `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`) | H6 |
+| `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`), `trial` (essai de 7 jours, D-040) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
 
 ### Création et qualité
