@@ -110,7 +110,10 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | moods | text[] | clés d'ambiance |
 | audiences | text[] | |
 | conditions | text[] | saisies + dérivées |
-| transport | enum `walk, bike, metro, car` | |
+| transport | enum `walk, bike, metro, car` | dérivé des trajets : mode qui couvre le plus de distance ; les autres modes servent de valeurs secondaires du filtre (D-048) |
+| suggested_start | time | départ conseillé, réglable en tête de la liste dans l'éditeur ; base de la timeline (D-048) |
+| tips | text[] | « À prévoir », 3 lignes au plus (D-048) |
+| getting_there | text | « Comment venir », facultatif (D-048) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
 | computed | jsonb | résultat d'orchestration : durée, budget min/max, distance, marche, effort, filtres dérivés, avertissements, `computed_at` |
@@ -143,7 +146,9 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | booking_url | text | |
 | booking_provider | enum `restaurant, ticketing, activity, other` | |
 | transition_note | text | « Passer par la rue des Rosiers » ; « Le chemin de {prénom} » dans E-07, facultatif |
-| transition | jsonb | distance_m, duration_min, mode, estimated, calculé |
+| transition | jsonb | distance_m, duration_min, mode, estimated ; `mode` choisi par le créateur pour chaque trajet, proposé selon la distance (à pied jusqu'à 1,5 km, métro au-delà), modifiable (D-048) |
+| booking_note | text | précision de réservation, 80 caractères (D-048) |
+| booking_is_affiliate | boolean | case « C'est un lien affilié » ; affiche « Lien affilié » près de « Réserver » (D-048) |
 
 Unique `(route_id, position)`.
 

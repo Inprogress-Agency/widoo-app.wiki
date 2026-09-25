@@ -54,7 +54,7 @@ Un parcours est publié s'il respecte les règles bloquantes de l'orchestration 
 2. Des lieux réels, ouverts au public, avec une adresse exacte.
 3. Une description qui explique le pourquoi et l'ambiance, sans texte copié d'un site tiers.
 4. Des photos personnelles ou libres de droits, sans visage reconnaissable au premier plan sans consentement, sans mineur.
-5. Aucun contenu promotionnel déguisé, aucun lien d'affiliation personnel, aucune coordonnée personnelle.
+5. Aucun contenu promotionnel déguisé, aucune coordonnée personnelle. Les liens affiliés du créateur sont autorisés s'il les déclare (case « C'est un lien affilié ») : ils s'affichent « Lien affilié » près de « Réserver » et sont contrôlés en modération (D-048).
 6. Aucun contenu illicite, dangereux, discriminatoire ; aucun lieu privé ou interdit d'accès.
 
 Les motifs de refus sont codifiés (`not_a_route`, `place_invalid`, `description_insufficient`, `photos_invalid`, `promotional`, `policy_violation`, `duplicate`) et accompagnés d'un message libre au créateur.

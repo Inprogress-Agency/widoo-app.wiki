@@ -7,13 +7,14 @@ L'orchestration est le moteur qui rend un parcours cohérent sans effort du cré
 ## Entrées
 
 - Liste ordonnée d'étapes, chacune avec un lieu (coordonnées, horaires facultatifs, catégorie, intérieur/extérieur), une durée conseillée, un coût estimé par personne, un indicateur de réservation.
-- Mode de transport conseillé du parcours.
+- Mode de déplacement de chaque trajet, choisi par le créateur (proposé selon la distance : à pied jusqu'à 1,5 km, métro au-delà). Le transport du parcours en est dérivé : le mode qui couvre le plus de distance (D-048).
+- Départ conseillé du parcours (`routes.suggested_start`).
 - Facultatif : date et heure de départ, nombre de personnes.
 
 ## Calculs
 
 ### Transitions
-Pour chaque paire d'étapes consécutives : distance et durée de trajet selon le mode de transport.
+Pour chaque paire d'étapes consécutives : distance et durée de trajet selon le mode choisi pour ce trajet.
 
 - À pied et vélo : Mapbox Directions (profil `walking` / `cycling`). Réponse mise en cache par paire de coordonnées arrondies à 5 décimales et par profil, pour la durée de stockage que permettent les CGU de Mapbox, à vérifier ; à défaut, 30 jours. Le cache est invalidé si un lieu est déplacé.
 - Métro et voiture : au MVP, estimation par distance à vol d'oiseau avec un coefficient (métro : 1,4 × distance à 20 km/h plus 8 min ; voiture : Mapbox Directions `driving`). Le transport en commun précis est hors MVP.
@@ -27,7 +28,7 @@ Pour chaque paire d'étapes consécutives : distance et durée de trajet selon l
 - Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)).
 
 ### Timeline
-À partir d'une heure de départ (par défaut : 10 h pour une journée, 14 h pour une demi-journée, maintenant pour Go), chaque étape reçoit une heure d'arrivée et de départ. Pour chaque étape avec horaires connus :
+À partir d'une heure de départ (par défaut : le départ conseillé du parcours s'il est renseigné, sinon 10 h pour une journée, 14 h pour une demi-journée, maintenant pour Go), chaque étape reçoit une heure d'arrivée et de départ. Pour chaque étape avec horaires connus :
 
 - Arrivée après la fermeture ou avant l'ouverture : conflit `closed_at_arrival`.
 - Jour de fermeture : conflit `closed_that_day`.
