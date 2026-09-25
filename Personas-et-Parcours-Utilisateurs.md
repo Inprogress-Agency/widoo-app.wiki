@@ -47,10 +47,10 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 ### PU-03 — Programmer un parcours
 
 1. Depuis `E-05`, appui sur Programmer.
-2. Choix d'une date et d'une heure de départ ; Widoo recalcule la timeline et signale les étapes fermées à cette heure. `E-06`
+2. Dans une sheet sur la fiche, choix du jour et de l'heure de départ ; Widoo recalcule la timeline, signale un lieu fermé à l'arrivée et propose une autre heure ; on peut programmer quand même. `E-06`
 3. Affichage de la checklist de préparation : réservations à faire (liens externes), billets, remarques (« Prévoir des chaussures confortables »).
-4. Confirmation : le parcours apparaît dans Parcours › À venir. `E-08`
-5. Notification push la veille et une heure avant le départ.
+4. Confirmation : le parcours apparaît dans Parcours › À venir ; sa page « Votre sortie » garde la date, la préparation et le programme. `E-08`
+5. Notification push la veille à 18:00 et une heure avant le départ.
 
 ### PU-04 — Partir (Go)
 

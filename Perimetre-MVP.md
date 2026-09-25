@@ -48,7 +48,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 - Fin de parcours : note sur 5, commentaire facultatif, récapitulatif des vérifications manquantes.
 
 ### Espace personnel
-- Onglet Parcours : « À venir », « Enregistrés », « Passés », « Créés ».
+- Onglet Parcours : « À venir », « Favoris », « Passés », « Créés » ; une sortie programmée a sa page « Votre sortie » (date, préparation, programme, « C'est parti ») (D-035).
 - Onglet Profil : mon profil tel que les autres le voient (photo, prénom, bio, quartier facultatif, chiffres, à la une, anecdotes, tous mes parcours) avec « Modifier le profil » ; réglages sur une page secondaire (compte, préférences, informations, déconnexion, suppression du compte) ; encart Premium pour un compte gratuit. Espace perso avec statistiques après le MVP.
 - Profil public de créateur : la même page sans « Modifier le profil », accessible depuis toute fiche et toute card ; badge Créateur certifié (critères automatiques recalculés chaque nuit, attribution ou retrait par l'équipe).
 
