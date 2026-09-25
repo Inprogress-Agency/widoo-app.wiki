@@ -46,7 +46,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | POST | `/me/planned/:id/rating` | `{ rating, comment? }` ; exige un Go terminé ; crée ou met à jour `route_ratings` |
 | PATCH | `/me/planned/:id` | `startsAt`, `checklist`, `status` (`in_progress`, `completed`, `cancelled`), `personalNote` |
 | POST | `/me/planned/:id/steps/:stepId/done` | Coche une étape (Go) ; corps facultatif `{ signal: { kind, reason?, comment? } }` pour la vérification sur place |
-| GET | `/me/planned/:id/maps-url` | URL Google Maps construite côté serveur (règle de limite de points) |
+| GET | `/me/planned/:id/maps-url` | URL Google Maps à pied jusqu'à une étape, construite côté serveur : une URL par étape, jamais pour tout le parcours (D-032) |
 
 ## Création (auth)
 

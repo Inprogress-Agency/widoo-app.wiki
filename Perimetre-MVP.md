@@ -11,7 +11,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Ville | Paris uniquement ; modèle de données multi-villes |
 | Création de parcours | Dans le MVP, via l'app mobile, par les utilisateurs et par l'équipe Widoo. Création libre, publication publique soumise à modération |
 | Cohérence des parcours | Calculée par l'app (distances, temps, durée, budget), pas saisie par le créateur |
-| Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Le bouton « Go » ouvre Google Maps avec les étapes en points de passage, ou l'étape suivante seule au-delà de la limite de points (voir [Orchestration](Orchestration)) |
+| Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Pendant le parcours en cours, « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape ; aucun lien pour tout le parcours (D-032, voir [Orchestration](Orchestration)) |
 | Vérification communautaire | Dès le MVP, à la Waze : confirmation et signalement par les utilisateurs, date de dernière vérification par lieu |
 | Météo | Suggestions contextuelles pluie / beau temps sur l'accueil, via une API météo |
 | Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
@@ -44,7 +44,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Programmer et partir
 - Programmer : choisir date et heure de départ ; Widoo affiche la checklist des réservations et billets (liens externes).
-- Go : page du parcours en cours (E-07) ; Google Maps vers l'étape suivante ou avec les étapes en points de passage ; arrivée par « J'y suis », vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
+- Go : page du parcours en cours (E-07) ; Google Maps à pied vers l'étape suivante, étape par étape (D-032) ; arrivée par « J'y suis », vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
 - Fin de parcours : note sur 5, commentaire facultatif, récapitulatif des vérifications manquantes.
 
 ### Espace personnel
