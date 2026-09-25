@@ -96,6 +96,23 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 | `mood-relax` | `#1F87B5` | Point d'ambiance Détente (4,05:1 sur bg, 3,71:1 sur surface). |
 | `mood-sport` | `#5E8F12` | Point d'ambiance Sportif (3,88:1 sur bg, 3,56:1 sur surface). |
 
+**Chips des cinq autres ambiances (D-050)**
+
+Plus aucune chip d'ambiance grise : Romantique, Insolite, Instagrammable, Détente et Sportif prennent une teinte tirée de leur point, texte et icône au moins à 6:1 sur leur fond (valeurs sombres : proposition, au moins 4,5:1).
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `mood-romantic-soft` | `#F9E6EA` | Fond de la chip Romantique. |
+| `mood-romantic-ink` | `#9A2F46` | Texte et icône de la chip Romantique (6,11:1 sur mood-romantic-soft). |
+| `mood-unusual-soft` | `#F2E6F7` | Fond de la chip Insolite. |
+| `mood-unusual-ink` | `#7E349D` | Texte et icône de la chip Insolite (6,09:1 sur mood-unusual-soft). |
+| `mood-instagrammable-soft` | `#F6E5F1` | Fond de la chip Instagrammable. |
+| `mood-instagrammable-ink` | `#952B77` | Texte et icône de la chip Instagrammable (6,02:1 sur mood-instagrammable-soft). |
+| `mood-relax-soft` | `#E2EFF5` | Fond de la chip Détente. |
+| `mood-relax-ink` | `#165E7F` | Texte et icône de la chip Détente (6,08:1 sur mood-relax-soft). |
+| `mood-sport-soft` | `#EAF0E0` | Fond de la chip Sportif. |
+| `mood-sport-ink` | `#40610C` | Texte et icône de la chip Sportif (6,15:1 sur mood-sport-soft). |
+
 **Toast et parcours en cours (D-025, D-029)**
 
 | Token | Valeur | Usage |
@@ -120,7 +137,7 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 
 ## Familles d'activité
 
-Couleur des pastilles d'étape et des marqueurs, icône blanche dessus (D-004), identique dans les deux thèmes. La chip d'ambiance reprend la famille en teinte douce (Shopping `#5A3FA8` sur `#ECE7F8`, D-010).
+Couleur des pastilles d'étape et des marqueurs, icône blanche dessus (D-004), identique dans les deux thèmes. La chip d'ambiance reprend la famille en teinte douce (Shopping `#5A3FA8` sur `#ECE7F8`, D-010). Les cinq ambiances sans famille (Romantique, Insolite, Instagrammable, Détente, Sportif) prennent une teinte tirée de leur point, `mood-*-ink` sur `mood-*-soft` (D-050), dans les filtres (E-03) comme dans l'éditeur (E-11). Dans l'éditeur, posées sur le fond `surface` des sections, les chips sans teinte (Pour qui) sont blanches au repos (D-050).
 
 | Famille | Token | Catégories de lieu (`places.category`, icône) | Chip d'ambiance |
 |---|---|---|---|
@@ -133,7 +150,7 @@ Couleur des pastilles d'étape et des marqueurs, icône blanche dessus (D-004), 
 
 ## Points d'ambiance
 
-Point de 8 px devant la ligne « ambiance · quartier » des cards (sur `surface`) et de la fiche (sur `bg`). Décoratif, le nom suit toujours ; chaque couleur tient quand même 3:1 sur les deux fonds. Neuf couleurs distinctes (écart minimal ΔE2000 11,5, distinctes aussi en deutéranopie et protanopie). Les quatre ambiances liées à une famille en reprennent la couleur ; Nature passe au vert de la famille `#2A8A62` (l'ancien `#4FA88B` était à 2,87:1), il ne reste qu'un vert Nature (D-016). Clés : `packages/shared` (moods), correspondance dans `mappings.moodDots`.
+Point de 8 px devant la ligne « ambiance · quartier » des cards (sur `surface`) et de la fiche (sur `bg`). Décoratif, le nom suit toujours ; chaque couleur tient quand même 3:1 sur les deux fonds. Neuf couleurs distinctes (écart minimal ΔE2000 11,5, distinctes aussi en deutéranopie et protanopie). Les quatre ambiances liées à une famille en reprennent la couleur ; Nature passe au vert de la famille `#2A8A62` (l'ancien `#4FA88B` était à 2,87:1), il ne reste qu'un vert Nature (D-016). Clés : `packages/shared` (moods), correspondance dans `mappings.moodDots`, avec la teinte de chip des cinq ambiances sans famille (`chip`, D-050).
 
 | Ambiance | Token | Valeur | Contraste sur `bg` / `surface` |
 |---|---|---|---|
