@@ -195,7 +195,7 @@ Report sur la fiche (E-05), la programmation (E-06), « Votre sortie » (E-08) e
 Sur la fiche (E-05) et le profil (E-09, E-16) ; valeurs dans `mappings.communityCheck`.
 
 - **Dernière vérification :** « Dernière vérification il y a 4 mois » sous la ligne d'une étape `stale`, `label` 13/18 500 `muted`, sceau `seal-check` au trait en `green-ink` (`icon-s`) ; jamais de pastille, jamais plein. « Pas encore vérifié » sans sceau.
-- **Signaler ce parcours :** lien 14/20 600 `muted` avec `flag` ; sheet à motifs en radios de 24 px (lignes de 48 px, filet `line`), le deuxième temps « Quel lieu ? » reprend les pastilles de catégorie ; « Vous avez signalé ce parcours » avec `flag` plein, non cliquable.
+- **Signaler ce parcours :** lien 14/20 600 `muted` avec `flag` ; sheet à motifs en radios de 24 px (lignes de 48 px, filet `line`), le deuxième temps « Quel lieu ? » reprend les pastilles de catégorie ; « Vous avez signalé ce parcours » avec `flag` plein, non cliquable, suivi de la date pendant 7 jours ; « Envoyer » en `#E8E7E2` et `muted` tant qu'aucun motif n'est choisi ; hors connexion, toast d'information (D-057).
 - **Sur le terrain :** carte `surface` rayon 16, disque `bg` de 44 px avec `seal-check` au trait `green-ink` 22, titre 15/20 700, texte 13/18 500 `muted`.
 
 ## Typographie

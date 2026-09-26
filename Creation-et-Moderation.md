@@ -90,7 +90,7 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 - `closed` (décision admin) : les parcours concernés passent en `needs_fix`, l'auteur est notifié et doit remplacer l'étape.
 
 ### Anti-abus
-- Un signal par utilisateur et par lieu par 7 jours.
+- Un signal par utilisateur et par lieu par 7 jours. Pendant une sortie (E-07, E-15), « Tout allait bien ici ? » est reposé même pour un lieu confirmé il y a moins de 7 jours ; la réponse est acceptée sans erreur mais ne compte pas (D-057, choix d'Ilan).
 - Compte requis. Les comptes de moins de 24 h ont un poids de 0,5.
 - Un utilisateur dont 3 signalements sont rejetés par un modérateur voit ses signaux ignorés pendant 90 jours (journalisé, sans notification).
 
@@ -98,7 +98,9 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 - Depuis la fiche (E-05), lien « Signaler ce parcours ». Motifs `route_reports.reason` : `place_changed` (« Un lieu a fermé ou a changé », avec l'étape `step_id` et une précision facultative de 80 caractères), `inappropriate`, `dangerous_place`, `hidden_ad`, `copied_content`, `false_info`, `other` (commentaire de 80 caractères).
 - Lu seulement par l'équipe (A-03), jamais publié ; le créateur ne sait pas qui a signalé. Le parcours reste visible tant que l'équipe n'a pas tranché.
 - `place_changed` ne compte pas dans le seuil automatique du lieu : l'équipe vérifie, puis corrige le lieu, le passe en `closed` (parcours concernés en `needs_fix`) ou rejette.
-- Compte requis. Sans compte, déjà signalé et hors connexion : planche 2 de #77.
+- Compte requis : sans compte, connexion (E-10) puis reprise sur les motifs (D-057).
+- Un signalement par utilisateur et par parcours sur 7 jours glissants ; la fiche montre la date du signalement tant qu'il court ou que l'équipe n'a pas tranché. Pas de signalement de ses propres parcours.
+- Hors connexion : le signalement est gardé sur le téléphone et envoyé au retour du réseau.
 
 ### Retour au signaleur (D-056)
 Quand un signalement de lieu ou de parcours mène à une correction (lieu fermé ou corrigé, parcours corrigé ou retiré), le signaleur reçoit une notification « Merci pour votre signalement » qui dit ce qui change. Rien quand le signalement est rejeté.
