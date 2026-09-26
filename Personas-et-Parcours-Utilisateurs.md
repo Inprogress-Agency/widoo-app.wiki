@@ -75,11 +75,12 @@ Critère : l'utilisateur retrouve exactement le contexte d'avant la connexion.
 
 ### PU-06 — Vérifier et signaler (à la Waze)
 
-1. Sur place, après « J'y suis » dans `E-07` (poids fort) ; en fin de parcours dans `E-15` pour les étapes oubliées ; ou à distance depuis une étape de `E-05` (poids faible), bloc « Vérifié il y a 12 jours · Toujours ouvert ? » avec Oui / Signaler.
+1. Sur place, après « J'y suis » dans `E-07` (poids fort) ; en fin de parcours dans `E-15` pour les étapes oubliées . Depuis la fiche (`E-05`), on ne vérifie pas un lieu : on voit la date de la dernière vérification, et un lieu fermé se signale par « Signaler ce parcours », lu par l'équipe (D-056).
 2. Oui : incrémente les confirmations pondérées, met à jour la date de vérification au seuil.
 3. Signaler : grille de motifs façon Waze (D-036) : fermé (aujourd'hui, temporairement ou définitivement), horaires faux, mal placé, travaux ou accès difficile, complet ou longue attente, plus comme décrit, autre. Un appui suffit, sauf fermé (précision) et autre (texte de 80 caractères, lu par la modération, jamais publié).
 4. À partir d'un seuil de signalements concordants, le lieu passe en « à vérifier » : bandeau d'alerte sur tous les parcours qui l'utilisent, entrée dans la file admin.
 5. Le modérateur traite : correction, fermeture du lieu (les parcours concernés passent en « à corriger » et leurs auteurs sont notifiés), ou rejet du signalement.
+6. Le signaleur est prévenu quand son signalement mène à une correction ; les lieux qu'il a confirmés sur place s'affichent dans « Sur le terrain » sur son profil (D-056).
 
 ### PU-08 — Découvrir un créateur
 

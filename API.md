@@ -16,7 +16,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/routes/search` | Parcours dans une zone avec filtres. Query : `bbox=w,s,e,n`, `audiences[]`, `moods[]`, `conditions[]`, `durations[]`, `budgets[]`, `transports[]`, `sort=recommended|distance|duration|rating`, `near=lat,lng`, `cursor`, `limit`. Réponse : cards allégées avec `reason` (raison principale du classement), `author` (`id`, `firstName`, `avatarUrl`, ou « Widoo » pour un parcours officiel) et `steps[].category` (valeur de `places.category`, pour les pastilles de la carte) + `clusters` si zone trop large. Sert la carte et la sheet (D-004) |
-| GET | `/users/:id/profile` | Profil public (D-023) : avatar, prénom, membre depuis, quartier, bio, `certified` et `certification` (critères avec valeur, seuil et état, pour la sheet d'explication), chiffres `routesPublished`, `routesCompleted`, `ratingAvg` (chacun `null` s'il n'existe pas), anecdotes dans l'ordre (`questionKey`, libellé, réponse), parcours à la une dans l'ordre (cards), parcours publiés (cards ; query `sort=recent|rating|duration`, `moods[]`, `cursor`) et `moodCounts` pour les chips. 404 si `is_public = false` |
+| GET | `/users/:id/profile` | Profil public (D-023) : avatar, prénom, membre depuis, quartier, bio, `certified` et `certification` (critères avec valeur, seuil et état, pour la sheet d'explication), chiffres `routesPublished`, `routesCompleted`, `ratingAvg` (chacun `null` s'il n'existe pas), `verifiedPlaces` (lieux distincts confirmés sur place ou après la sortie, `null` à zéro, D-056), anecdotes dans l'ordre (`questionKey`, libellé, réponse), parcours à la une dans l'ordre (cards), parcours publiés (cards ; query `sort=recent|rating|duration`, `moods[]`, `cursor`) et `moodCounts` pour les chips. 404 si `is_public = false` |
 | GET | `/routes/:id/ratings` | Avis visibles, paginés |
 | GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres. `breakdown=all_but_one` ajoute `without` : le nombre de parcours obtenu en retirant chaque filtre actif pris isolément, groupe par groupe et jamais valeur par valeur, pour les suggestions du zéro résultat de E-03 (D-010) |
 | GET | `/routes/:id` | Fiche complète (étapes, lieux, horaires du jour, `computed`, vérification, lieux signalés). `?token=` pour un parcours privé. Parcours `access = premium` pour un appelant non abonné : étape 1 complète, étapes suivantes réduites à heure, catégorie, durée et trajet, sans lieu, coordonnées ni conseil, et pas de tracé (D-014). Parcours retiré : `410` avec la date du retrait |
@@ -68,7 +68,8 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/places/search` | Query `q=`, `near=`, `category=` : lieux Widoo existants |
 | POST | `/places` | Création ; répond 409 avec le candidat si un lieu proche de même nom existe, sauf `force=true` |
 | PATCH | `/places/:id` | Auteur du lieu tant qu'il n'est utilisé que par ses parcours ; sinon modérateur |
-| POST | `/places/:id/signals` | `{ kind: 'confirm'|'report', reason?, comment?, plannedRouteId? }` |
+| POST | `/places/:id/signals` | `{ kind: 'confirm'|'report', reason?, comment?, plannedRouteId }` ; `plannedRouteId` obligatoire depuis D-056 (plus de confirmation à distance) |
+| POST | `/routes/:id/reports` | `{ reason, stepId?, comment? }` (D-056) ; `stepId` pour `place_changed` ; un signalement par utilisateur et par parcours sur 7 jours glissants (409 sinon) |
 
 ## Admin (rôle moderator ou admin)
 
@@ -83,6 +84,8 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | POST | `/admin/places/:id/verify` | Remet `verified`, purge les signaux ouverts |
 | POST | `/admin/places/:id/close` | Passe `closed`, parcours concernés en `needs_fix` |
 | POST | `/admin/signals/:id/reject` | |
+| GET | `/admin/reports` | Signalements de parcours ouverts, avec l'étape pour `place_changed` (D-056) |
+| POST | `/admin/reports/:id/resolve` | `{ outcome: 'accepted'|'rejected', note? }` ; `accepted` envoie le retour au signaleur (`report_resolved`) |
 | POST | `/admin/ratings/:id/hide` | Masque un commentaire |
 | POST | `/admin/users/:id/certification` | `{ override: 'none'|'granted'|'revoked' }` : attribue ou retire le badge Créateur certifié, l'emporte sur le calcul (D-023) |
 | POST | `/internal/certification` | Recalcul nocturne du badge Créateur certifié selon les seuils de `settings` |

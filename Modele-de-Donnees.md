@@ -12,6 +12,7 @@ erDiagram
   users ||--o{ favorites : has
   users ||--o{ planned_routes : plans
   users ||--o{ place_signals : sends
+  users ||--o{ route_reports : sends
   users ||--o{ user_anecdotes : tells
   users ||--o{ user_featured_routes : features
   routes ||--|{ steps : contains
@@ -22,6 +23,7 @@ erDiagram
   places ||--o{ media : has
   steps ||--o{ media : has
   places ||--o{ place_signals : receives
+  routes ||--o{ route_reports : receives
   cities ||--o{ places : contains
   cities ||--o{ routes : contains
   planned_routes ||--o{ planned_steps : tracks
@@ -227,18 +229,32 @@ Unique `(route_id, position)`.
 | reason | enum `closed_today, closed_temporarily, closed_permanently, wrong_hours, wrong_address, works, crowded, not_as_described, other` | pour `report` ; valeurs `closed_today`, `works`, `crowded`, `not_as_described` ajoutées par D-036 |
 | comment | text | seulement pour `other`, 80 caractères (D-036) |
 | weight | numeric | calculé à l'insertion |
-| context_planned_route_id | uuid | nullable |
+| context_planned_route_id | uuid | obligatoire depuis D-056 : un lieu ne se confirme ou ne se signale que pendant ou après une sortie (E-07, E-15) |
 | status | enum `open, accepted, rejected` | |
 | reviewed_by, reviewed_at | | |
 | created_at | timestamptz | |
 
 Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 
+### route_reports (D-056)
+| Colonne | Type | Notes |
+|---|---|---|
+| id | uuid | |
+| route_id, user_id | uuid | |
+| step_id | uuid | nullable ; pour `place_changed` |
+| reason | enum `place_changed, inappropriate, dangerous_place, hidden_ad, copied_content, false_info, other` | |
+| comment | text | 80 caractères ; obligatoire pour `other`, facultatif pour `place_changed` |
+| status | enum `open, accepted, rejected` | |
+| reviewed_by, reviewed_at | | |
+| created_at | timestamptz | |
+
+Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux distincts des `place_signals` `confirm` de l'utilisateur), pas de colonne.
+
 ### moderation_actions
 `route_id`, `actor_id`, `action` (`publish, request_changes, reject, unpublish, edit`), `reason_code`, `message`, `created_at`. Journal immuable.
 
 ### notifications
-`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033).
+`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056).
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
@@ -268,4 +284,4 @@ limit 50;
 Note : `conditions` utilise `@>` (toutes les conditions demandées) car « intérieur » et « sans réservation » sont des exigences, pas des envies. Public et ambiance utilisent `&&` (au moins une).
 
 ## Rétention et RGPD
-Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `user_anecdotes`, `user_featured_routes`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`.
+Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `user_anecdotes`, `user_featured_routes`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_reports`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`.

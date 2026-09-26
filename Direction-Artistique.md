@@ -190,6 +190,14 @@ Report sur la fiche (E-05), la programmation (E-06), « Votre sortie » (E-08) e
 - **Trajets :** « {durée} {à pied, à vélo, en métro, en voiture} ({distance}) » avec l'icône du mode des filtres (`person-simple-walk`, `bicycle`, `subway`, `car`).
 - **Crédit d'une photo libre :** voir [Pastilles sur photo](#pastilles-sur-photo) ; seule exception à « jamais d'opacité sur un texte ».
 
+## Vérification communautaire (D-056)
+
+Sur la fiche (E-05) et le profil (E-09, E-16) ; valeurs dans `mappings.communityCheck`.
+
+- **Dernière vérification :** « Dernière vérification il y a 4 mois » sous la ligne d'une étape `stale`, `label` 13/18 500 `muted`, sceau `seal-check` au trait en `green-ink` (`icon-s`) ; jamais de pastille, jamais plein. « Pas encore vérifié » sans sceau.
+- **Signaler ce parcours :** lien 14/20 600 `muted` avec `flag` ; sheet à motifs en radios de 24 px (lignes de 48 px, filet `line`), le deuxième temps « Quel lieu ? » reprend les pastilles de catégorie ; « Vous avez signalé ce parcours » avec `flag` plein, non cliquable.
+- **Sur le terrain :** carte `surface` rayon 16, disque `bg` de 44 px avec `seal-check` au trait `green-ink` 22, titre 15/20 700, texte 13/18 500 `muted`.
+
 ## Typographie
 
 Police unique **Plus Jakarta Sans** (Google Fonts, licence OFL), fichiers 400 à 800 dans le design system (les chemins `type.fonts` de `tokens.json` sont relatifs à celui-ci) : 800 pour les titres et les chiffres, 700 pour les noms et les boutons, 500 et 400 pour le texte. Baloo 2 et Poppins sont abandonnées (D-003). Plus petit texte : `caption` 12 px, libellé de tuile. Pas de capitales hors des noms de quartiers sur la carte.
@@ -292,6 +300,7 @@ Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets bla
 - Extérieur prend un banc (`park`) : le soleil est réservé à la météo et à Beau temps (D-010).
 - La couronne (Premium), le sceau (Vérifié) et l'étincelle (Insolite) ne se remplacent jamais l'une par l'autre.
 - Tailles (D-054) : `icon-s` 16 px pour les lignes d'état et les pastilles, `icon-m` 20 px pour les chips, `icon-l` 24 px pour les onglets ; le composant `Icon` prend ces tokens, jamais l'échelle d'espacement.
+- Vérification (D-056) : `seal-check` au trait en `green-ink` pour la dernière vérification et « Sur le terrain » (`last-check`, `field-work`), jamais plein ; `flag` pour « Signaler ce parcours » (`report-route`), `flag` plein une fois signalé (`route-reported`).
 - Chevrons et croix (D-053) : `caret-right` pour une ligne qui ouvre une page (`uiIcons.open-row`), `caret-down` et `caret-up` pour déplier et replier une étape (`expand-step`, `collapse-step`), `x` en gras pour retirer (`remove` : photo, ligne, filtre actif) comme pour fermer (`close`).
 
 ## Toast

@@ -74,7 +74,7 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 
 ### Signaux
 - **Confirmation sur place** : pendant le Go, après « J'y suis » à chaque étape, « Tout allait bien ici ? Oui ». Poids 2 : l'utilisateur y est. Les étapes non renseignées sont reproposées en fin de parcours (E-15), poids 1,5.
-- **Confirmation à distance** : « Toujours ouvert ? Oui » depuis une fiche. Poids 1.
+- **Rien depuis la fiche** (D-056, choix d'Ilan) : on ne confirme ni ne signale un lieu sans y être allé. La confirmation à distance (« Toujours ouvert ? Oui », poids 1) est retirée ; depuis la fiche, un lieu fermé ou changé se signale par « Signaler ce parcours » (motif `place_changed`, ci-dessous), lu par l'équipe.
 - **Signalement** : motif parmi `closed_today`, `closed_temporarily`, `closed_permanently`, `wrong_hours`, `wrong_address`, `works`, `crowded`, `not_as_described`, `other` (D-036) ; commentaire seulement pour `other` (80 caractères, lu en modération dans A-03, jamais publié).
 - **Vérification admin** : action d'un modérateur, poids maximal, remet les compteurs à zéro.
 
@@ -85,7 +85,7 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 - Alertes de terrain (D-036) : `closed_today` prévient les visiteurs du lieu jusqu'à minuit, `crowded` pendant 3 h, `works` pendant 7 jours (alerte d'étape de E-07, sans passer par `flagged`) ; `not_as_described` et `other` vont en modération.
 
 ### Effets
-- `stale` : badge « À vérifier » discret sur l'étape, incitation à confirmer.
+- `stale` : « Dernière vérification il y a N mois » en petit sous l'étape de la fiche (E-05), sans badge ni question (D-056) ; « Pas encore vérifié » pour un lieu sans `verified_at`. Rien sur les cards. La ligne disparaît quand le lieu redevient `verified`.
 - `flagged` : bandeau d'alerte sur tous les parcours concernés (« Un lieu de ce parcours a été signalé fermé »), entrée dans A-03, notification aux auteurs des parcours concernés.
 - `closed` (décision admin) : les parcours concernés passent en `needs_fix`, l'auteur est notifié et doit remplacer l'étape.
 
@@ -93,6 +93,18 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 - Un signal par utilisateur et par lieu par 7 jours.
 - Compte requis. Les comptes de moins de 24 h ont un poids de 0,5.
 - Un utilisateur dont 3 signalements sont rejetés par un modérateur voit ses signaux ignorés pendant 90 jours (journalisé, sans notification).
+
+### Signaler un parcours (D-056)
+- Depuis la fiche (E-05), lien « Signaler ce parcours ». Motifs `route_reports.reason` : `place_changed` (« Un lieu a fermé ou a changé », avec l'étape `step_id` et une précision facultative de 80 caractères), `inappropriate`, `dangerous_place`, `hidden_ad`, `copied_content`, `false_info`, `other` (commentaire de 80 caractères).
+- Lu seulement par l'équipe (A-03), jamais publié ; le créateur ne sait pas qui a signalé. Le parcours reste visible tant que l'équipe n'a pas tranché.
+- `place_changed` ne compte pas dans le seuil automatique du lieu : l'équipe vérifie, puis corrige le lieu, le passe en `closed` (parcours concernés en `needs_fix`) ou rejette.
+- Compte requis. Sans compte, déjà signalé et hors connexion : planche 2 de #77.
+
+### Retour au signaleur (D-056)
+Quand un signalement de lieu ou de parcours mène à une correction (lieu fermé ou corrigé, parcours corrigé ou retiré), le signaleur reçoit une notification « Merci pour votre signalement » qui dit ce qui change. Rien quand le signalement est rejeté.
+
+### Lieux vérifiés sur le profil (D-056)
+Nombre de lieux distincts qu'un utilisateur a confirmés sur place (E-07) ou après la sortie (E-15), dans la section « Sur le terrain » de son profil (E-09, E-16) ; section absente à zéro. Les signalements n'y comptent pas.
 
 ## Notation des parcours
 

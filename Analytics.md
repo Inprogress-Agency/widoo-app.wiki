@@ -60,7 +60,8 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `create_coherence_warning` | `codes[]` | H4 |
 | `create_saved_private` / `create_submitted` | `steps_count`, `warnings_count` | H4 |
 | `moderation_decision` (serveur) | `decision`, `reason_code`, `hours_in_queue` | H4 |
-| `place_confirmed` / `place_reported` | `reason`, `context` | H5 |
+| `place_confirmed` / `place_reported` | `reason`, `context` (`go` ou `end`, plus de confirmation depuis la fiche, D-056) | H5 |
+| `route_reported` | `route_id`, `reason`, `step_index` | D-056 |
 | `place_flagged` (serveur) | `place_id`, `routes_affected` | H5 |
 
 ## KPI du MVP
