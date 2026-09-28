@@ -55,7 +55,7 @@ Plus de palette de travail : `#FAF9F6` (fond) et `#BFD7EA` (bleu clair) sont aba
 |---|---|---|
 | `blue` | `#4E74C8` | Action principale : boutons pleins (« C'est parti », « Voir N parcours »), liens sur bg, marqueur sélectionné, tracé du parcours, compteur de filtres, « Voir tout », anneaux de chargement. 4,51:1 sur bg ; jamais en texte sur surface (4,1:1). Fond de la page Premium (E-17), seule page bleue (D-040). |
 | `on-blue` | `#FFFFFF` | Texte et icônes sur blue. |
-| `blue-on-strong` | `#5A7FCF` | Icône pleine de l'onglet actif, sur surface-strong. |
+| `blue-on-strong` | `#5A7FCF` | Icône pleine de l'onglet actif, sur surface-strong. Aussi le bleu du logo : fond de l'icône d'app et de l'écran de lancement (E-18, D-060). Jamais derrière un texte blanc (3,91:1) : la page Premium garde `blue` (choix d'Ilan, D-060). |
 | `blue-ink` | `#3A4FA8` | Texte bleu sur surface ou blue-soft : lien « Activer », « Voir le profil », suggestions « +12 », texte de la pastille Signature, initiale d'avatar (D-007). |
 | `blue-soft` | `#E4ECFA` | Fond d'avatar, fond de la pastille Signature (translucide sur photo). |
 
@@ -301,6 +301,7 @@ Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets bla
 - Extérieur prend un banc (`park`) : le soleil est réservé à la météo et à Beau temps (D-010).
 - La couronne (Premium), le sceau (Vérifié) et l'étincelle (Insolite) ne se remplacent jamais l'une par l'autre.
 - Tailles (D-054) : `icon-s` 16 px pour les lignes d'état et les pastilles, `icon-m` 20 px pour les chips, `icon-l` 24 px pour les onglets ; le composant `Icon` prend ces tokens, jamais l'échelle d'espacement.
+- Premier lancement (D-060) : `bell-slash` en `muted` pour « Rappels désactivés » (`reminders-off`), `chart-bar` pour la ligne « Mesure d'audience » des Réglages (`analytics`), `user` dans un disque blanc pour le bouton connexion de l'accueil sans compte (`sign-in`), `bell` plein en `blue-ink` dans la sheet « Recevoir un rappel ? ».
 - Vérification (D-056) : `seal-check` au trait en `green-ink` pour la dernière vérification et « Sur le terrain » (`last-check`, `field-work`), jamais plein ; `flag` pour « Signaler ce parcours » (`report-route`), `flag` plein une fois signalé (`route-reported`).
 - Chevrons et croix (D-053) : `caret-right` pour une ligne qui ouvre une page (`uiIcons.open-row`), `caret-down` et `caret-up` pour déplier et replier une étape (`expand-step`, `collapse-step`), `x` en gras pour retirer (`remove` : photo, ligne, filtre actif) comme pour fermer (`close`).
 
@@ -485,6 +486,8 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 ## Logo
 
 Logo « W » validé ([logo.png](concept/logo.png)), déclinaison horizontale « widoo » avec pictogramme. Il n'apparaît pas dans l'interface (plus d'en-tête logo, D-003), sauf comme avatar des parcours de l'équipe (« Par Widoo ») et sur l'icône d'app, à produire en 1024 px sans transparence.
+
+Fichier source ([logo-widoo.svg](design/design-system/logo-widoo.svg), fourni par Ilan le 2026-09-28, D-060) : carré `#5A7FCF` (`blue-on-strong`) arrondi à 218 sur 1096 ; W en un seul tracé de 126 px à bouts ronds, dégradé `#FAF9F6` → `#BFD7EA` du haut à gauche vers le bas à droite, ombre portée légère (8,7 px en bas à droite, flou 13, noir à 12 %) ; les deux branches du W sortent largement du carré, qui les coupe. Toute reprise du logo part de ce fichier, jamais d'un tracé redessiné (retour d'Ilan : le ruban redessiné pour l'écran de lancement a été écarté). À l'export, retirer `shape-rendering="crispEdges"` du tracé. Icône d'app et écran de lancement : [Ecrans › E-18](Ecrans#e-18--premier-lancement) (`mappings.firstLaunch` de tokens.json).
 
 ## Références de ton (non de copie)
 

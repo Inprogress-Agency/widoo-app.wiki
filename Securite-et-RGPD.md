@@ -107,8 +107,8 @@ Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumi
 
 - la réinscription après suppression est permise (décision d'Ilan, D-027), mais le code refuse encore la même identité jusqu'à la purge : [#128](https://github.com/Inprogress-Agency/widoo-app/issues/128) corrige ;
 - la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées (durées du tableau Données personnelles) ;
-- le consentement à la mesure d'audience ne peut pas être retiré : aucun écran ne le propose tant que le Profil (E-09) n'existe pas, alors que le retrait doit être aussi simple que l'accord ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)) ;
-- la bannière de consentement ne renvoie vers aucune politique de confidentialité, qui reste à rédiger ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).
+- le consentement à la mesure d'audience ne peut pas encore être retiré dans l'app : le retrait est dessiné (interrupteur « Mesure d'audience » des Réglages, E-09, avec ou sans compte, D-060) mais pas implémenté ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107), [#188](https://github.com/Inprogress-Agency/widoo-app/issues/188)) ;
+- la politique de confidentialité reste à rédiger et à publier : la sheet de consentement du premier lancement (E-18, D-060) et les Réglages y renvoient ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).
 
 Des risques résiduels sont encore déclarés dans les PR de l'epic [#13](https://github.com/Inprogress-Agency/widoo-app/issues/13), en attente de décision : [#91](https://github.com/Inprogress-Agency/widoo-app/pull/91) (fusionnée), [#96](https://github.com/Inprogress-Agency/widoo-app/pull/96) et [#97](https://github.com/Inprogress-Agency/widoo-app/pull/97) (gardes d'authentification déclarées route par route), [#107](https://github.com/Inprogress-Agency/widoo-app/pull/107) à [#109](https://github.com/Inprogress-Agency/widoo-app/pull/109), [#112](https://github.com/Inprogress-Agency/widoo-app/pull/112).
 
