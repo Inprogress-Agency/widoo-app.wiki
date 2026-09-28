@@ -52,8 +52,8 @@ Le fichier créé par « Télécharger mes données » est préparé à votre de
   - PostHog, dans l'Union européenne : mesure d'audience, seulement avec votre accord ;
   - Sentry, dans l'Union européenne : rapports de plantage ;
   - RevenueCat : suivi des abonnements achetés dans les stores [lieu de traitement à vérifier] ;
-  - [fournisseur de traduction automatique] : traduction des parcours publiés ; il reçoit le texte des parcours, pas votre profil ;
-  - [prestataire d'envoi d'e-mails] : liens de connexion, de confirmation d'adresse et réponses du support.
+  - Google Cloud Vertex AI (Union européenne) : traduction des parcours publiés et des avis ; il reçoit le texte, pas votre profil ;
+  - Brevo (France, Union européenne) : envoi des e-mails de connexion, de confirmation d'adresse et des réponses du support.
 - Apple et Google, quand vous vous connectez avec leur compte ou achetez Premium par leur store : ils agissent alors selon leurs propres politiques.
 - Google Maps, quand vous touchez « Itinéraire » pendant une sortie : l'adresse de l'étape suivante lui est transmise et Google Maps s'ouvre, selon la politique de Google.
 - Les autorités, si la loi nous y oblige.
@@ -100,7 +100,7 @@ Nous vous prévenons dans l'app de tout changement important de cette politique 
 ## Avant publication (équipe)
 
 - Mentions complétées le 2026-09-28.
-- Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat ; nommer le fournisseur de traduction automatique (table `route_translations`, décision d'Ilan du 2026-09-28) et le prestataire d'envoi d'e-mails.
+- Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat ; traduction (Vertex AI, UE) et e-mails (Brevo, UE) choisis le 2026-09-28.
 - Avis laissés par une personne qui supprime son compte : gardés, signés « Membre Widoo » (décision d'Ilan du 2026-09-28, reporté dans Compte-et-Monetisation).
 - Durées à fixer : journal de modération, données d'abonnement après la fin de l'abonnement, messages au support (3 ans proposés).
 - Nouveaux traitements à reporter dans [Securite-et-RGPD](Securite-et-RGPD) avant tout code : messages au support, changement d'adresse en attente, langue et préférences de notification (D-062, D-063).
