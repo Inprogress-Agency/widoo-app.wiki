@@ -74,7 +74,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Transverse
 - Analytics produit, crash reporting, notifications push (rappel de parcours programmé).
-- Français et anglais (décision d'Ilan du 2026-09-28, D-062) : interface, notifications et e-mails ; langue du téléphone par défaut, choix dans Réglages › Langue (E-19) ; les parcours restent dans la langue de leur créateur.
+- Français et anglais (décision d'Ilan du 2026-09-28, D-062) : interface, notifications et e-mails ; langue du téléphone par défaut, choix dans Réglages › Langue (E-19) ; les parcours sont traduits automatiquement à la publication et à chaque modification (décision d'Ilan du 2026-09-28), avec la mention « Traduit automatiquement » et « Voir l'original » ; la langue d'origine reste celle du créateur.
 - iOS et Android.
 
 ## Hors MVP
