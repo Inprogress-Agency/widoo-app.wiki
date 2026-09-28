@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-25 · **Tickets :** #125 #135
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #125 #135 #162
 
 ## Choix et justifications
 
@@ -60,6 +60,29 @@ Langue : code, identifiants, commits et noms de fichiers en anglais ; wiki, issu
 Une fusion sur `main` n'autorise pas un déploiement en production. L'API staging se déploie automatiquement depuis `main` ; la production se déploie par une action manuelle d'Ilan ou de Paul, après un staging vert. Un rollback applicatif ne restaure pas une donnée supprimée.
 
 Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l'app (seules les clés publiques Mapbox et Firebase sont embarquées, restreintes par bundle id).
+
+### PostHog et Sentry par environnement
+
+Règle ([D-059](Design-Changelog#d-059--2026-09-28), [#162](https://github.com/Inprogress-Agency/widoo-app/issues/162)) :
+
+| Env | PostHog | Sentry |
+|---|---|---|
+| local (Metro, build `development`) | **aucune clé** : rien n'est envoyé ; journal console seulement (`EXPO_PUBLIC_ANALYTICS_DEBUG=1`) | aucun DSN par défaut ; pour tester un rapport, DSN du projet existant avec l'environnement `development` |
+| preview (staging) | projet **Widoo — staging** | projets `widoo-mobile` et `widoo-api`, environnement `preview` (mobile) et `staging` (API) |
+| production | projet **Widoo — production** | mêmes projets, environnement `production` |
+
+- **Le développement local n'envoie aucun événement produit.** Une clé PostHog dans `apps/mobile/.env.local` n'est pas prévue ; et comme ce fichier est relu à l'exécution même quand la variable est vidée dans le shell, l'app ignore la clé en développement : seul un build `preview` ou `production` crée le client PostHog. Pour vérifier un événement, le journal local suffit (nom, propriétés, consentement) ; l'arrivée réelle dans PostHog se vérifie sur un build `preview`, dans le projet staging.
+- **Staging et production sont deux projets PostHog distincts**, dans la même organisation PostHog Cloud UE, chacun avec les réglages obligatoires de [Securite-et-RGPD](Securite-et-RGPD#données-personnelles) (« Discard client IP data », pas de PostHog AI). Les tableaux de [Analytics](Analytics#tableaux-posthog-à-créer) se construisent sur le projet production ; le projet staging sert à la recette et peut être vidé sans perte.
+- **Sentry garde un projet par surface** (`widoo-mobile`, `widoo-api`) et sépare les environnements par son champ `environment`, toujours renseigné (`EXPO_PUBLIC_APP_ENV` posé par `eas.json` pour le mobile, `SENTRY_ENVIRONMENT` pour l'API). Les alertes et le suivi des régressions filtrent sur `production`.
+- **Les clés vivent dans l'environnement EAS du profil** (`preview`, `production`) pour le mobile et dans Secret Manager pour l'API ; jamais dans un fichier versionné, ni dans l'environnement EAS `development`. La clé PostHog et le DSN Sentry sont publics par nature (écriture seule) : le risque n'est pas la fuite, c'est le mélange des données.
+
+Pourquoi : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) se mesurent sur les funnels et les personnes de PostHog, qui n'ont pas de filtre d'environnement fiable : un seul événement de développement ou de recette fausse un funnel, crée une personne et touche les feature flags, et ne se retire qu'à la main. Sentry, lui, traite l'environnement comme une dimension de premier rang (issues, alertes, releases) : un projet par environnement doublerait les vérifications de [D-019](Design-Changelog#d-019--2026-09-24) sans rien séparer de plus.
+
+Écarté :
+- **un projet PostHog de développement partagé** : les sessions de chacun s'y mêlent sans rien valider que le journal local ne montre déjà, et il faudrait tenir ses réglages RGPD pour un projet qui ne sert à aucune mesure ;
+- **la clé de staging en local** : c'est le cas relevé dans [#162](https://github.com/Inprogress-Agency/widoo-app/issues/162), qui mêle les sessions de développement à la recette et, par erreur de copie, à la production ;
+- **un seul projet PostHog pour staging et production**, filtré par une propriété d'environnement : chaque tableau et chaque cohorte devrait porter le filtre, et un oubli fausse la mesure ;
+- **un projet Sentry par environnement** : voir la raison ci-dessus.
 
 ## API
 
