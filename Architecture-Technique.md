@@ -99,7 +99,7 @@ Pourquoi : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le
 - Hors ligne : consultation du cache TanStack Query et brouillons persistés ; création complète requiert le réseau (géocodage, calcul).
 - Performance : première carte affichée sous 3 s en 4G, liste virtualisée, images via `expo-image` avec tailles servies adaptées.
 - Deep links : `widoo://route/<id>` et `https://widoo.app/r/<id|share_token>` (App Links et Universal Links).
-- i18n : `i18next`, français seul livré, clés en anglais.
+- i18n : `i18next`, français et anglais livrés (D-062), clés en anglais ; langue du téléphone par défaut, choix appliqué sans redémarrer ; `users.locale` pour les textes envoyés par le serveur.
 - Style (D-024) : NativeWind, livré par [#125](https://github.com/Inprogress-Agency/widoo-app/issues/125) (PR [#132](https://github.com/Inprogress-Agency/widoo-app/pull/132), fusionnée le 2026-09-25).
   - Une seule source de valeurs : le paquet `packages/tokens` garde une copie de `tokens.json`, tenue identique à celle du wiki et vérifiée en CI, et en génère le preset Tailwind et le module typé `@widoo/tokens`, qui porte les valeurs et les correspondances (familles, catégories de lieux, icônes de filtre, pastilles, points d'ambiance, mouvement). Le preset remplace les valeurs par défaut de Tailwind, et un lint bloquant refuse toute valeur de style en dur.
   - Le preset de NativeWind garde ses plugins, qui traduisent les classes en styles React Native, mais son thème est écarté : seuls les tokens restent.

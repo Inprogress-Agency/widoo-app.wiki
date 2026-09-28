@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -62,8 +62,12 @@ erDiagram
 | certified_override | enum `none, granted, revoked` | choix de l'équipe dans l'admin, l'emporte sur le calcul ; défaut `none` |
 | certified_at | timestamptz | date d'obtention du badge, nullable |
 | trust_score | numeric | pondération des signaux, défaut 1.0 |
-| notification_prefs | jsonb | |
+| notification_prefs | jsonb | `{ reminders, next_day, my_routes }`, booléens, `true` par défaut (D-062, E-19) : `reminders` rappels de la veille et de H-1 ; `next_day` notification `go_closed` de 10:00 ; `my_routes` publication, corrections demandées, `report_resolved` |
+| locale | text | nullable : `fr` ou `en` ; nul = langue du téléphone (D-062). Langue des notifications et des e-mails |
 | created_at, deleted_at | timestamptz | soft delete puis purge |
+
+### email_changes (D-062)
+`user_id`, `new_email`, `token_hash`, `expires_at`, `created_at`, `confirmed_at`, `cancelled_at`. Une demande en attente par utilisateur au plus (une nouvelle demande remplace l'ancienne) ; l'adresse de `users` ne change qu'à la confirmation. Durée de validité du lien : même valeur que le lien de connexion de E-10.
 
 ### places
 | Colonne | Type | Notes |

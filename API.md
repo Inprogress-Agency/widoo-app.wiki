@@ -1,13 +1,13 @@
 # API
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
 
 Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqué. Les schémas Zod dans `packages/shared` font foi ; cette page en est le résumé lisible.
 
 ## Conventions
 
 - Pagination par curseur : `?cursor=&limit=` (max 50), réponse `{ items, nextCursor }`.
-- Erreurs : `{ code, message, details? }`, codes HTTP standards. Codes métier stables : `validation_error`, `unauthorized`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `coherence_blocked`, `premium_required` (en 402, avec `details.reason` pour alimenter E-17 : `premium_route` ou `create_limit`, et `details.limit` pour la création ; D-023).
+- Erreurs : `{ code, message, details? }`, codes HTTP standards. Codes métier stables : `validation_error`, `unauthorized`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `coherence_blocked`, `link_expired` (en 410 : lien de confirmation expiré, déjà utilisé ou annulé, D-062), `premium_required` (en 402, avec `details.reason` pour alimenter E-17 : `premium_route` ou `create_limit`, et `details.limit` pour la création ; D-023).
 - Dates ISO 8601 UTC ; coordonnées `{ lat, lng }`.
 - Toutes les lectures publiques sont cachables (`Cache-Control` court, ETag).
 
@@ -30,10 +30,13 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/me` | Profil complet (bio, quartier, anecdotes, à la une), rôle, plan, préférences, `canCreateRoute` (faux pour un compte gratuit qui a déjà son parcours), certification (critères avec valeur, seuil et état). Plus de compteurs du mois (D-023) |
-| PATCH | `/me` | Prénom ou pseudo, avatar, bio (150 caractères), quartier (facultatif), `isPublic`, préférences de notification, `anecdotes` (liste ordonnée `[{ questionKey, answer }]`, 3 au plus, question unique, réponse de 150 caractères) et `featuredRouteIds` (3 au plus, parcours publiés de l'appelant), enregistrés en une transaction par « Enregistrer » de Modifier le profil ; 422 `validation_error` sinon |
+| PATCH | `/me` | Prénom ou pseudo, avatar, bio (150 caractères), quartier (facultatif), `isPublic`, `locale` (`fr`, `en`, ou `null` pour la langue du téléphone, D-062), `notificationPrefs` (`{ reminders, nextDay, myRoutes }`, booléens, D-062), `anecdotes` (liste ordonnée `[{ questionKey, answer }]`, 3 au plus, question unique, réponse de 150 caractères) et `featuredRouteIds` (3 au plus, parcours publiés de l'appelant), enregistrés en une transaction par « Enregistrer » de Modifier le profil ; 422 `validation_error` sinon |
 | POST | `/webhooks/revenuecat` | Webhook signé : met à jour `plan` et `plan_expires_at` |
 | DELETE | `/me` | Suppression de compte, sans paramètre (D-025) : parcours publiés anonymisés (auteur « Membre Widoo »), tout le reste supprimé |
-| POST | `/me/devices` | Enregistrement du jeton push |
+| POST | `/me/devices` | Enregistrement du jeton push, avec la langue du téléphone (`locale`) : langue des push quand `users.locale` est nul (D-062) |
+| POST | `/me/email` | `{ newEmail }` (D-062) : envoie à la nouvelle adresse un lien de confirmation, dans la langue du compte ; l'ancienne adresse reste active. Remplace une demande en attente. 409 `conflict` (`details.reason` `email_in_use`), 422 `validation_error`, 429 `rate_limited` moins de 30 s après l'envoi précédent |
+| POST | `/me/email/confirm` | `{ token }` (lien ouvert dans l'app) : l'adresse change dans Firebase Auth (Admin `updateUser`, `emailVerified`) et dans `users.email` ; la connexion par e-mail suit, Apple et Google ne changent pas. 410 `link_expired` |
+| DELETE | `/me/email` | Annule le changement en attente (« Annuler » de E-19) ; le lien déjà envoyé ne marche plus |
 
 ## Favoris et programmation (auth)
 

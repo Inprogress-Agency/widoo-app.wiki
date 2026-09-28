@@ -1,6 +1,6 @@
 # Périmètre du MVP
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
 
 Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiatement comment le réaliser, et permettre à la communauté de créer et de vérifier des parcours à Paris.
 
@@ -74,7 +74,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Transverse
 - Analytics produit, crash reporting, notifications push (rappel de parcours programmé).
-- Français uniquement ; structure i18n en place.
+- Français et anglais (décision d'Ilan du 2026-09-28, D-062) : interface, notifications et e-mails ; langue du téléphone par défaut, choix dans Réglages › Langue (E-19) ; les parcours restent dans la langue de leur créateur.
 - iOS et Android.
 
 ## Hors MVP
