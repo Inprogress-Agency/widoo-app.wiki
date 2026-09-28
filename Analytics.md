@@ -1,12 +1,14 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #165
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
 ## Propriétés communes
 
-`app_version`, `platform`, `city`, `is_authenticated`, `session_id`. Jamais la position exacte ; la zone est réduite à l'arrondissement ou au quartier.
+`app_version`, `platform` (`ios`, `android`), `city` (slug de la ville explorée : `paris`), `is_authenticated`, et la session de PostHog (`$session_id`, ajoutée par le SDK). Le catalogue de `packages/shared` refuse tout événement ou propriété que cette page ne nomme pas.
+
+Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` envoie le niveau de zoom, jamais la zone. Décision (#165, D-067) : pas d'arrondissement ni de quartier dans les événements. Une lecture par secteur (H1 par arrondissement, par exemple) se fait côté données, en rattachant `route_id` à l'arrondissement du départ du parcours, sans rien envoyer de l'appareil qui situe l'utilisateur. Écartée : une propriété de zone de recherche, qui l'aurait situé au quartier près ([Securite-et-RGPD](Securite-et-RGPD) : aucune position envoyée).
 
 ## Événements
 
@@ -16,14 +18,22 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | `app_opened` | `cold_start` | |
 | `analytics_consent_given` | | envoyé seulement après « Accepter » (premier événement autorisé) ; rien n'est envoyé après un refus (décision d'Ilan du 2026-09-28, D-060) |
 | `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode`) | H1 |
-| `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel`, `weather`) | H2 |
+| `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel` ; plus de `weather` : la météo n'applique aucun filtre, D-010, D-067) | H2 |
 | `filters_no_results` | filtres actifs | H2 |
-| `weather_banner_shown` / `weather_banner_tapped` | `condition` | |
+| `weather_section_shown` | `condition` (`rainy`, `sunny`) | une fois par résultats affichés, quand la section météo entre à l'écran (sheet à mi-hauteur ou pleine) ; `weather_banner_shown` et `weather_banner_tapped` sont retirés avec le bandeau (D-010, D-067) |
 | `search_text` | `kind` (`geo`, `route`), `has_result` | |
-| `result_card_viewed` | `route_id`, `position`, `sheet_level` | H1 |
-| `route_opened` | `route_id`, `source` (`marker`, `card`, `link`, `favorites`, `planned`) | H1 |
+| `result_card_viewed` | `route_id`, `position` (à partir de 0, dans le carrousel ou la liste), `section`, `sheet_level` (`rest`, `half`, `full` ; `list` dans la liste « Voir tout »), `sort` (dans la liste seulement : tri courant) | H1 ; une fois par card et par résultats affichés (D-067) |
+| `section_opened` | `section`, `sheet_level` (`rest`, `half`, `full` : cran d'où « Voir tout » est touché), `sort` (tri de la liste à l'ouverture, mémorisé pour la session), `results_count` (nombre annoncé par la section) | H1 ; « Voir tout » d'une section (E-04, #62, D-067) |
+| `list_sorted` | `section`, `sort` (`recommended`, `distance`, `duration`, `rating`), `previous_sort` | choix dans la sheet « Trier par » de la liste (E-04) ; rien si le tri ne change pas (D-067) |
+| `route_opened` | `route_id`, `source` (`marker` : « Voir plus » ou « Voir le parcours » d'un parcours sélectionné sur la carte ; `card` : carrousel ou liste ; `link`, `favorites`, `planned`), `step_index` (seulement quand la fiche s'ouvre à une étape touchée sur la carte, #153 ; à partir de 0) | H1 |
 | `route_scrolled` | `route_id`, `depth` (`info`, `timeline`, `steps`, `end`) | H1 |
 | `route_shared` | `route_id` | |
+
+Règles de la découverte (#165, D-067) :
+
+- `section` : clé technique de la section de la sheet (E-01) : `nearby` (À proximité), `weather` (section météo), `signature` (Les Signature Widoo). Une section ajoutée à E-01 ajoute sa clé ici avant d'être émise.
+- Section météo : `weather_section_shown` mesure l'exposition ; son « Voir tout » émet `section_opened` avec `section` = `weather`. `weather_section_opened`, prévu par #31, n'est pas créé : il doublerait `section_opened`.
+- Pas d'événement au tap sur une étape (#153) ni à la sélection d'un parcours sur la carte : ce sont des gestes d'exploration ; ce qui compte pour H1 est l'ouverture de la fiche, portée par `route_opened` (`source` = `marker`, `step_index` quand la fiche s'ouvre à l'étape).
 
 ### Action
 | Événement | Propriétés | Hypothèse |

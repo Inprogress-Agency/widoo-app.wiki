@@ -1,6 +1,6 @@
 # Filtres et recherche
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-23 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #164
 
 Les filtres sont une mécanique centrale : ils transforment « Je veux faire quelque chose » en « Voilà les parcours réellement adaptés à ma situation ». Ils sont accessibles immédiatement depuis l'accueil (chips) et en version complète (E-03).
 
@@ -11,7 +11,7 @@ Les libellés ci-dessous sont des valeurs d'affichage. Les clés techniques (en 
 | Groupe | Clé | Valeurs (clé → libellé) | Type |
 |---|---|---|---|
 | Public | `audiences` | `solo` Solo · `couple` Couple · `family` Famille · `friends` Entre amis · `dog_friendly` Dog friendly · `kids_friendly` Kids friendly | multi-valeurs par parcours |
-| Budget par personne | `budget` | `free` Gratuit · `low` Jusqu'à 25 € · `medium` 25 à 70 € · `high` Plus de 70 € | une valeur, dérivée du budget calculé |
+| Budget par personne | `budget` | `free` Gratuit · `low` Jusqu'à 25 € · `medium` 25 à 70 € · `high` Plus de 70 € | une valeur, dérivée de la somme exacte des coûts par personne (D-032) |
 | Durée | `duration` | `1_2h` Jusqu'à 2 h 30 · `half_day` 2 h 30 à 5 h · `full_day` 5 à 12 h · `weekend` Plus de 12 h | une valeur, dérivée de la durée calculée |
 | Déplacement | `transport` | `walk` À pied · `bike` Vélo · `metro` Métro · `car` Voiture | une valeur principale, valeurs secondaires possibles |
 | Ambiance | `moods` | `culture` Culture · `nature` Nature · `shopping` Shopping · `food` Gastronomie · `romantic` Romantique · `unusual` Insolite · `instagrammable` Instagrammable · `relax` Détente · `sport` Sportif | multi-valeurs |
@@ -53,7 +53,9 @@ La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre l
 - Les résultats correspondent toujours à la zone affichée (bounding box de la carte), pas à un rayon autour de l'utilisateur.
 - Au chargement : zone autour de la position, ou Paris centre. Zoom initial couvrant environ 3 km.
 - Déplacement ou zoom manuel : aucun rechargement automatique ; apparition du bouton « Rechercher dans cette zone ». La liste existante reste affichée jusqu'à la nouvelle recherche.
-- Zone trop large (dézoom au-delà d'un seuil) : la recherche retourne les parcours en agrégat par quartier (clusters) et la bottom sheet propose « Zoomez pour voir les parcours ».
+- Zone trop large : au-delà de `search.cluster_area_km2` (40 km² par défaut, environ 6 × 6 km ; clé de `settings`, relue chaque minute, réglable sans déploiement), la recherche ne liste plus les parcours et répond en clusters ; la bottom sheet propose « Zoomez pour voir les parcours ». La zone initiale (environ 3 km) reste sous le seuil ; une vue de tout Paris le dépasse.
+- Clusters (#25, D-066) : grille de 8 × 8 cellules posée sur la zone affichée ; chaque parcours compte dans la cellule de son point de départ ; le cluster est placé à la moyenne des départs qu'il regroupe et porte leur nombre (200 clusters au plus, les plus gros d'abord). Mêmes filtres que la liste, donc les nombres s'additionnent au compteur. Un parcours dont seule l'enveloppe entre dans la zone compte dans la cellule de son départ, hors de la zone. Pourquoi la grille : aucun référentiel de quartiers n'existe, et une grille calculée sur la zone est déterministe, donc la réponse reste cachable (ETag stable). Écarté au MVP : l'agrégat par quartier, qui demanderait d'importer et de tenir des polygones de quartiers.
+- Marqueurs de la carte (#26, D-066) : la carte affiche les parcours de la première page de la recherche, 50 au plus, les mieux classés dans l'ordre recommandé ; les pages suivantes ne se lisent que dans « Voir tout » et n'ajoutent pas de marqueurs ; le sous-titre de la section donne le total de la zone. Plafond voulu au MVP : sous le seuil des clusters, la zone d'environ 3 km dépasse rarement 50 parcours avec le catalogue du lancement ; chaque marqueur porte une photo, dont le coût en mémoire est mesuré (200 marqueurs : de 753 Mo à 1,09 Go en build de développement) ; au-delà de 50, la carte d'une zone listée devient illisible. Si la densité du catalogue fait souvent dépasser 50 parcours dans une zone listée, on baisse d'abord `search.cluster_area_km2`. Écartée : une réponse dédiée à la carte (épingles légères sans card), à reconsidérer seulement si baisser le seuil ne suffit pas.
 - Un parcours est rattaché à une zone par le point de départ de sa première étape et par son enveloppe (bounding box des étapes). Il apparaît si son enveloppe intersecte la zone affichée.
 
 ## Recherche textuelle
@@ -72,15 +74,23 @@ Le score s'applique aux parcours qui passent déjà les filtres (les filtres son
 
 | Composante | Poids | Calcul |
 |---|---|---|
-| Proximité | 0,30 | 1 à 0 entre 0 et 5 km du point de référence (position, sinon centre de la zone) ; distance au point de départ du parcours |
-| Qualité | 0,25 | note moyenne bayésienne (moyenne globale comme a priori, 5 avis pour la neutraliser), 0,5 si aucun avis |
-| Fiabilité | 0,20 | part des lieux `verified` ; pénalité forte si un lieu est `flagged` |
-| Fraîcheur | 0,10 | 1 pour un parcours publié ou recalculé il y a moins de 30 jours, décroissance sur 180 jours |
-| Contexte | 0,10 | bonus si les conditions du parcours correspondent à la météo du jour et à l'heure (un rooftop en soirée, un brunch le matin) |
+| Proximité | 0,30 | 1 à 0 entre 0 et 5 km du point de référence ; distance au point de départ du parcours. Point de référence : la position si la requête porte `near`, sinon le centre de la zone. L'app n'envoie jamais la position ([Securite-et-RGPD](Securite-et-RGPD)) : elle mesure donc au centre de la zone affichée, d'abord centrée sur l'utilisateur |
+| Qualité | 0,25 | note moyenne bayésienne (moyenne des parcours notés comme a priori, 3 sur 5 tant qu'aucun ne l'est ; 5 avis pour la neutraliser), ramenée de 1–5 à 0–1 ; 0,5 si aucun avis |
+| Fiabilité | 0,20 | 0,5 + 0,5 × part des lieux `verified` : 0,5 au lancement, quand aucun lieu n'est encore vérifié, 1 si tous le sont ; 0 dès qu'un lieu est `flagged` (la pénalité forte) |
+| Fraîcheur | 0,10 | 1 jusqu'à 30 jours après la publication ou le dernier recalcul (la plus récente des deux dates), puis décroissance linéaire jusqu'à 0 à 180 jours ; 0,5 sans aucune date |
+| Contexte | 0,10 | moyenne des signaux connus, 0,5 sans aucun : moment de la journée (1 si le parcours convient au moment, 0 sinon ; voir « Moments » ci-dessous) ; météo du jour contre les conditions du parcours, neutre jusqu'à la section météo (#31) |
 | Officiel | 0,05 | parcours « Par Widoo » |
 
 Après le tri, une passe de diversité : deux parcours consécutifs ne partagent pas la même ambiance principale et le même quartier ; le second est repoussé de trois positions maximum.
 
 Les poids vivent dans `settings`, modifiables sans déploiement. L'API renvoie pour chaque card la raison principale (« À 600 m », « Très bien noté », « Vérifié récemment ») pour l'afficher discrètement, ce qui rend le classement compréhensible.
+
+Interprétations retenues à l'implémentation (#63, D-066) :
+
+- **Moments :** déduits de la catégorie de la première étape, faute de moment saisi par le créateur (écarté : un champ de plus dans l'éditeur). Café, musée, galerie, monument, boutique, parc, balade, activité : le jour (matin, midi, après-midi) ; boulangerie : matin et midi ; restaurant : midi et soirée ; bar : soirée et nuit ; spectacle : soirée ; point de vue : le jour et la soirée ; `other` : aucun moment, donc neutre. Tranches à l'heure locale de la ville : matin 6–11 h, midi 11–14 h, après-midi 14–18 h, soirée 18–23 h, nuit sinon. Le curseur garde l'instant de la première page : le moment, donc l'ordre, ne change pas pendant le défilement.
+- **Calcul :** qualité, fiabilité, fraîcheur, officiel et moments sont recalculés chaque nuit dans `routes.recommendation` (`POST /internal/recommendation`, [API › Interne](API#interne-jeton-de-service-cloud-scheduler)) ; proximité et contexte se calculent à la requête. Tous les parcours qui passent les filtres sont classés, puis la page est lue par position.
+- **Diversité :** l'ambiance principale est la première ambiance du parcours, le quartier celui de sa première étape ; une valeur inconnue ne fait jamais doublon.
+- **Poids :** clé `recommendation.weights` de `settings`, objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, relu chaque minute ; un poids absent prend la valeur du tableau ; une clé inconnue, un poids hors bornes ou des poids tous nuls font revenir au tableau entier.
+- **Raison (`reason`) :** parmi les composantes qui méritent d'être dites, celle qui pèse le plus dans le score (poids × valeur) : `near_you` avec `distanceM` (« À 600 m », seulement si la requête porte `near`), `top_rated` (au moins un avis et une note bayésienne d'au moins 4 sur 5, « Très bien noté »), `verified` (tous les lieux vérifiés, « Vérifié récemment »), `fresh` (moins de 30 jours), `good_timing` (le parcours convient au moment de la journée), `official` (« Par Widoo »). `null` quand aucune ne se dégage : la card n'affiche alors pas de raison. Comme l'app n'envoie pas `near`, elle ne reçoit jamais `near_you` : la distance reste le tag de la card, calculée sur le téléphone.
 
 Autres tris proposés à l'utilisateur : distance, durée croissante, note. Le tri choisi est mémorisé pour la session.

@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #164
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -127,12 +127,12 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | tips_hidden | text[] | clés des suggestions « À prévoir » désactivées par le créateur (D-050) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
-| computed | jsonb | résultat d'orchestration : durée, budget, distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
+| computed | jsonb | résultat d'orchestration : durée, budget (`budget_per_person_eur`, somme exacte des coûts par personne, sans fourchette, D-032), distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
 | duration_bucket | enum | dérivé, indexé |
 | budget_bucket | enum | dérivé, indexé |
 | published_at | timestamptz | |
 | stats | jsonb | favoris, programmations, go terminés, `rating_avg`, `rating_count` (dénormalisé, recalculé) |
-| recommendation | jsonb | composantes du score hors proximité, recalculées la nuit ; la proximité et le contexte sont calculés à la requête |
+| recommendation | jsonb | composantes stables du score, recalculées la nuit par `POST /internal/recommendation` : `quality`, `rated` (au moins un avis), `reliability`, `freshness`, `official` (entre 0 et 1), `moments` (tranches de la journée où le parcours convient, déduites de la première étape), `computed_at` ; la proximité et le contexte sont calculés à la requête ([Filtres-et-Recherche › Recommandation](Filtres-et-Recherche#recommandation--autour-de-moi-), D-066) |
 | created_at, updated_at | timestamptz | |
 
 Index : `GIST(bounds)`, `(city_id, status)`, `GIN(moods)`, `GIN(audiences)`, `GIN(conditions)`, `(duration_bucket)`, `(budget_bucket)`.
@@ -270,7 +270,7 @@ Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux disti
 `user_id`, `route_id`, `store_transaction_id`, `created_at`. Déblocage définitif d'un parcours Premium acheté à l'unité ; unique par (`user_id`, `route_id`). Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
 
 ### settings
-Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
+Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1, recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
 
 ## Requête centrale : parcours dans une zone avec filtres
 
@@ -293,6 +293,8 @@ order by
   r.published_at desc
 limit 50;
 ```
+
+Esquisse d'origine : la recherche livrée sert 50 parcours au plus par page (`limit`, 20 par défaut) dans l'ordre du tri demandé ([Filtres-et-Recherche › Recommandation](Filtres-et-Recherche#recommandation--autour-de-moi-)), et répond en clusters au-delà de `search.cluster_area_km2` (D-066).
 
 Note : `conditions` utilise `@>` (toutes les conditions demandées) car « intérieur » et « sans réservation » sont des exigences, pas des envies. Public et ambiance utilisent `&&` (au moins une).
 
