@@ -101,7 +101,7 @@ Nous vous prévenons dans l'app de tout changement important de cette politique 
 
 - Mentions complétées le 2026-09-28.
 - Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat ; nommer le fournisseur de traduction automatique (table `route_translations`, décision d'Ilan du 2026-09-28) et le prestataire d'envoi d'e-mails.
-- Sort des avis laissés par une personne qui supprime son compte (supprimés ou anonymisés) : à trancher, puis à reporter dans Compte-et-Monetisation (D-025 ne le dit pas).
+- Avis laissés par une personne qui supprime son compte : gardés, signés « Membre Widoo » (décision d'Ilan du 2026-09-28, reporté dans Compte-et-Monetisation).
 - Durées à fixer : journal de modération, données d'abonnement après la fin de l'abonnement, messages au support (3 ans proposés).
 - Nouveaux traitements à reporter dans [Securite-et-RGPD](Securite-et-RGPD) avant tout code : messages au support, changement d'adresse en attente, langue et préférences de notification (D-062, D-063).
 - Registre des traitements à tenir à jour ; pas de délégué à la protection des données désigné à ce stade [à confirmer].

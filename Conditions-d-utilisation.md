@@ -38,7 +38,7 @@ En créant votre compte, vous vous engagez à :
 - choisir un prénom ou un pseudo qui ne trompe personne et n'usurpe l'identité de personne ;
 - garder l'accès à votre compte pour vous, et nous prévenir si vous pensez que quelqu'un d'autre l'utilise.
 
-Vous pouvez supprimer votre compte à tout moment dans Réglages › Supprimer mon compte. Votre profil, votre photo, vos anecdotes, vos favoris, vos sorties, vos brouillons et vos parcours privés sont alors effacés. Les parcours que vous avez publiés restent en ligne avec leurs notes, signés « Membre Widoo », sans lien vers vous : d'autres personnes les ont programmés ou s'y fient. Si vous êtes abonné, la suppression du compte ne résilie pas votre abonnement, qui se gère dans votre store (article 9).
+Vous pouvez supprimer votre compte à tout moment dans Réglages › Supprimer mon compte. Votre profil, votre photo, vos anecdotes, vos favoris, vos sorties, vos brouillons et vos parcours privés sont alors effacés. Les parcours que vous avez publiés restent en ligne avec leurs notes, signés « Membre Widoo », sans lien vers vous : d'autres personnes les ont programmés ou s'y fient. Les avis que vous avez laissés restent aussi, signés « Membre Widoo ». Si vous êtes abonné, la suppression du compte ne résilie pas votre abonnement, qui se gère dans votre store (article 9).
 
 ### 4. Les informations affichées
 
