@@ -18,7 +18,7 @@ Consultation intégrale sans compte. Le compte est le prix de l'engagement, jama
 | Programmer, notifications | — | oui, sans limite |
 | Go avec suivi, notation, historique | — | oui |
 | Parcours Premium (`access = premium`) | fiche sans le détail des étapes 2 et suivantes (D-014) | idem en gratuit ; fiche complète, Programmer et Go en Premium |
-| Créer un parcours | — | le premier en gratuit, sans limite en Premium |
+| Créer un parcours | — | oui, sans limite (D-023 révisé, décision d'Ilan du 2026-09-28) |
 | Confirmer ou signaler un lieu | — | oui |
 | Profil public de créateur | consultation | oui |
 
@@ -38,20 +38,24 @@ Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provi
 
 ### Freemium (MVP)
 
+> Révision du 2026-09-28 (décision d'Ilan du 2026-09-28) : la création de parcours devient gratuite et sans limite (les créateurs sont l'offre, la modération filtre) ; Premium ne porte plus que l'accès aux parcours Premium, en trois formules : abonnement (mensuel, annuel), pass 7 jours sans renouvellement, déblocage d'un parcours à l'unité. Les créateurs seront rémunérés après le MVP (affiliation et parcours Premium). Écrans à reprendre dans le ticket design de la révision.
+
+
 | | Gratuit | Premium |
 |---|---|---|
 | Catalogue, fiches, recherche, filtres | tout | tout |
 | Favoris, programmations, Go | sans limite | sans limite |
 | Parcours Premium (Widoo ou utilisateurs) | fiche sans le détail des étapes 2 et suivantes, non programmables | complets et programmables |
-| Création de parcours | le premier | sans limite |
+| Création de parcours | sans limite | sans limite |
 | Vérification, notation | oui | oui |
 
+- Formules Premium (révision du 2026-09-28) : abonnement mensuel et annuel ; pass 7 jours, achat non renouvelable (accès Premium complet pendant 7 jours) ; déblocage d'un parcours à l'unité, achat définitif pour ce parcours (`route_unlocks`). Prix du pass et du déblocage à fixer.
 - Abonnement mensuel et annuel par achat intégré (Apple et Google l'imposent pour du contenu numérique). Gestion via RevenueCat pour ne pas réimplémenter les reçus, les renouvellements et la restauration ; l'API reçoit les webhooks RevenueCat et met à jour `users.plan` et `plan_expires_at`.
 - Prix décidés (21 septembre 2026, prix mensuel révisé le 25 septembre, D-040) : 3,99 € par mois, 29,99 € par an. Le prix n'est jamais en dur dans l'app, il vient du store.
 - Essai gratuit de 7 jours sur les deux abonnements (décision d'Ilan, 25 septembre 2026, D-040) : offre d'introduction des stores (une fois par compte Apple ou Google), rappel et résiliation gérés par le store ; sans droit à l'essai, le bouton devient « S'abonner ». Les deux produits RevenueCat portent l'offre.
 - Issues de l'achat (D-044) : annulation dans la fenêtre du store sans message ; échec en toast « Achat impossible » avec « Réessayer » ; achat en attente d'une validation (contrôle parental, paiement différé) : Premium s'active à la validation, par le webhook RevenueCat ; « Restaurer les achats » passe par la restauration de RevenueCat, avec un toast si rien n'est trouvé ; hors connexion, achat et restauration désactivés.
 - L'écran Premium (E-17) s'ouvre depuis « Débloquer avec Premium » et l'encart d'un parcours Premium, depuis « Créer un parcours » quand un compte gratuit a déjà son parcours (bouton annoncé Premium dans Parcours › Créés : couronne et « Avec Premium », D-038), et depuis l'encart Widoo Premium (en tête des Réglages, en bas de mon profil et de Modifier le profil, pour un compte gratuit), avec la raison. Rien n'est bloqué avant. Aucune relance push au MVP.
-- Création : un compte gratuit a droit à un parcours ; au-delà, `POST /routes` répond 402 `premium_required` (`details.reason = create_limit`). Compte tout parcours non supprimé, brouillon compris ; supprimer son unique parcours libère la place. La limite est dans `settings` (`free.max_routes`, 1).
+- Création (révisée le 2026-09-28) : gratuite et sans limite ; seule limite, anti-spam : 3 parcours en attente de modération au plus par compte (`settings.max_pending_routes`), au-delà `POST /routes/:id/submit` répond 429 `rate_limited`. Ancienne règle, abandonnée : un compte gratuit avait droit à un parcours, au-delà `POST /routes` répondait 402 `premium_required` (`details.reason = create_limit`). Compte tout parcours non supprimé, brouillon compris ; supprimer son unique parcours libère la place. La limite est dans `settings` (`free.max_routes`, 1).
 - Un abonné qui repasse en gratuit garde tous ses parcours, publiés ou non, mais ne peut plus en créer ; les parcours Premium redeviennent verrouillés. Ses sorties Premium déjà programmées restent dans À venir, sans départ ni changement de date : « Votre sortie » propose « Débloquer avec Premium » (D-038).
 - Signature et Premium sont deux notions distinctes (D-014, précision d'Ilan) : Signature = tout parcours créé par l'équipe Widoo (auteur au rôle `editor`), badge bleu ; Premium = parcours réservé aux abonnés, `routes.access = premium`, badge encre à couronne dorée, qu'il soit de Widoo ou d'un utilisateur. Un Signature peut être gratuit ou Premium. Règle d'attribution de `access = premium` à définir (nombre d'étapes, choix manuel de l'équipe) ; objectif initial de 5 à 10 Signature au lancement conservé. Sans abonnement : l'étape 1 est complète, les suivantes se réduisent à l'heure, la catégorie, la durée et le trajet à pied ; ni nom, ni lieu, ni coordonnées, ni conseil, ni tracé, dans la fiche comme sur la carte (départ seul). Le filtrage se fait dans l'API, pas seulement dans l'app ; le paywall E-17 s'ouvre depuis « Débloquer avec Premium » et l'encart de la fiche.
 

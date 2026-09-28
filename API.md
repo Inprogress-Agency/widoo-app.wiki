@@ -59,7 +59,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/me/routes` | Mes parcours, tous statuts |
-| POST | `/routes` | Crée un brouillon ; 402 `premium_required` (`details.reason = create_limit`) si un compte gratuit a déjà un parcours non supprimé (D-023) |
+| POST | `/routes` | Crée un brouillon, sans limite (révision du 2026-09-28 ; l'ancienne limite `create_limit` est abandonnée) |
 | PATCH | `/routes/:id` | Informations, ambiances, publics, conditions, transport |
 | PUT | `/routes/:id/steps` | Remplace la liste ordonnée des étapes ; retourne le résultat d'orchestration (`computed`, `warnings`, `errors`) |
 | POST | `/routes/:id/submit` | Passe en `pending` ; 422 `coherence_blocked` si règles bloquantes |

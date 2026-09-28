@@ -266,8 +266,11 @@ Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux disti
 ### notifications
 `user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056).
 
+### route_unlocks (décision d'Ilan du 2026-09-28)
+`user_id`, `route_id`, `store_transaction_id`, `created_at`. Déblocage définitif d'un parcours Premium acheté à l'unité ; unique par (`user_id`, `route_id`). Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
+
 ### settings
-Clé/valeur jsonb pour les seuils (buckets de budget et durée, seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
+Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1), lus par l'API au démarrage et rechargeables.
 
 ## Requête centrale : parcours dans une zone avec filtres
 

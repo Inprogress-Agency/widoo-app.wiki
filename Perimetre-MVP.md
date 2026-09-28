@@ -53,8 +53,8 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 - Profil public de créateur : la même page sans « Modifier le profil », accessible depuis toute fiche et toute card ; badge Créateur certifié (critères automatiques recalculés chaque nuit, attribution ou retrait par l'équipe).
 
 ### Freemium
-- Gratuit : tout, sans limite (catalogue, favoris, programmations, Go, vérification, notation), hors parcours Premium, et un premier parcours créé.
-- Premium (abonnement mensuel ou annuel par achat intégré) : accès aux parcours Premium et création de parcours sans limite.
+- Gratuit : tout, sans limite (catalogue, favoris, programmations, Go, vérification, notation), hors parcours Premium ; création de parcours sans limite (révision du 2026-09-28).
+- Premium, par achat intégré : accès aux parcours Premium, en abonnement (mensuel, annuel), en pass 7 jours sans renouvellement ou par déblocage d'un parcours à l'unité (révision du 2026-09-28).
 - Écran de présentation Premium depuis un parcours Premium, depuis « Créer un parcours » quand le premier est déjà créé, ou depuis l'encart Widoo Premium ; rien n'est bloqué avant.
 
 ### Création et modération
@@ -103,4 +103,4 @@ Voir [Analytics](Analytics) pour les événements correspondants.
 
 ## Contenu de lancement
 
-30 à 50 parcours à Paris créés par l'équipe, couvrant les combinaisons principales (couple, famille, amis, solo ; gratuit à premium ; 2 h, demi-journée, journée ; intérieur, extérieur ; pluie, soleil ; culture, food, insolite, romantique). Chaque parcours de lancement est créé via l'éditeur mobile, ce qui en fait aussi le test du parcours de création.
+30 à 50 parcours à Paris créés par l'équipe (au moins 30, décision d'Ilan du 2026-09-28 ; une génération assistée par IA de parcours génériques, relus et vérifiés par l'équipe avant publication, est envisagée), couvrant les combinaisons principales (couple, famille, amis, solo ; gratuit à premium ; 2 h, demi-journée, journée ; intérieur, extérieur ; pluie, soleil ; culture, food, insolite, romantique). Chaque parcours de lancement est créé via l'éditeur mobile, ce qui en fait aussi le test du parcours de création.
