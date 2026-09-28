@@ -14,6 +14,7 @@ PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v
 | Événement | Propriétés | Hypothèse |
 |---|---|---|
 | `app_opened` | `cold_start` | |
+| `analytics_consent_given` | | envoyé seulement après « Accepter » (premier événement autorisé) ; rien n'est envoyé après un refus (décision d'Ilan du 2026-09-28, D-060) |
 | `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode`) | H1 |
 | `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel`, `weather`) | H2 |
 | `filters_no_results` | filtres actifs | H2 |
