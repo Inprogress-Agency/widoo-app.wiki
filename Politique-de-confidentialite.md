@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-> **Statut :** 🟡 Brouillon, à relire par un juriste avant publication · **Màj :** 2026-09-28 · **Tickets :** #59, #186
+> **Statut :** 🟡 Brouillon, relecture juridique après le lancement (décision d'Ilan du 2026-09-28) · **Màj :** 2026-09-28 · **Tickets :** #59, #186
 
 Projet de texte rédigé le 28 septembre 2026 (D-063) à partir de [Securite-et-RGPD](Securite-et-RGPD) (tableau des données personnelles), [Architecture-Technique](Architecture-Technique) (prestataires) et des écrans validés (E-10, E-18, E-19). Les passages entre crochets sont à compléter ou à vérifier ; la liste est en fin de page. Le texte est affiché dans l'app en écran natif (E-19, D-063), avec l'encart « L'essentiel » en tête, et publié sur widoo.app, dont l'adresse est demandée par l'App Store et Google Play ; la version anglaise reste à traduire. Tout ce qui suit la ligne de séparation est destiné aux utilisateurs, jusqu'à la section « Avant publication ».
 
@@ -18,7 +18,7 @@ Mise à jour le [date de publication].
 
 ### 1. Qui est responsable de vos données
 
-Inprogress Agency, société par actions simplifiée unipersonnelle, [adresse du siège], [SIREN], édite Widoo et décide de l'usage de vos données.
+Inprogress Agency, société par actions simplifiée, 14 avenue Georges Pompidou, 93360 Neuilly-Plaisance, RCS Bobigny 908 744 444, édite Widoo et décide de l'usage de vos données.
 
 Pour toute question sur vos données ou pour exercer vos droits : contact@widoo.app, ou « Nous écrire » dans l'app (sujet « Données »).
 
@@ -32,10 +32,10 @@ Pour toute question sur vos données ou pour exercer vos droits : contact@widoo.
 | Parcours, photos, avis (note et commentaire), vérifications et signalements | les publier, les relire, informer les autres utilisateurs, garder un contenu fiable | l'exécution des conditions d'utilisation ; notre intérêt légitime à assurer la qualité et la sécurité du contenu | parcours publiés : en ligne après la suppression du compte, sans lien vers vous ; avis : [supprimés ou anonymisés avec le compte, à trancher] ; vérifications : supprimées avec le compte, sinon anonymisées après 24 mois ; journal de modération : [durée] |
 | Position du téléphone | centrer la carte, trier les parcours par distance, vous guider pendant une sortie | votre autorisation, donnée au téléphone | jamais enregistrée sur nos serveurs : la recherche ne reçoit que la zone de carte affichée |
 | Jeton de notification | vous envoyer les notifications que vous avez choisies | votre autorisation, donnée au téléphone | jusqu'à ce que vous coupiez les notifications ou supprimiez le compte |
-| Abonnement : identifiant d'achat du store, formule, état, dates | vous donner accès à Widoo Premium | l'exécution des conditions d'utilisation | pendant l'abonnement, puis [durée] ; nous ne recevons aucune donnée bancaire |
+| Abonnement : identifiant d'achat du store, formule, état, dates | vous donner accès à Widoo Premium | l'exécution des conditions d'utilisation | pendant l'abonnement, puis 3 ans ; nous ne recevons aucune donnée bancaire |
 | Mesure d'audience : pages vues et actions dans l'app, identifiant aléatoire, modèle et système du téléphone, sans adresse IP conservée | comprendre l'usage de l'app pour l'améliorer | votre consentement, retirable à tout moment | 12 mois |
 | Rapports de plantage : données techniques de l'erreur, sans information sur vous et sans adresse IP conservée | corriger les erreurs | notre intérêt légitime à faire fonctionner l'app | 90 jours |
-| Messages envoyés au support : adresse de réponse, sujet, message, version de l'app, modèle du téléphone | vous répondre | notre intérêt légitime à vous aider ; l'exécution des conditions d'utilisation | [3 ans] après le dernier échange |
+| Messages envoyés au support : adresse de réponse, sujet, message, version de l'app, modèle du téléphone | vous répondre | notre intérêt légitime à vous aider ; l'exécution des conditions d'utilisation | 3 ans après le dernier échange |
 | Changement d'adresse e-mail en attente | confirmer la nouvelle adresse | l'exécution des conditions d'utilisation | jusqu'à la confirmation, l'annulation ou l'expiration du lien |
 
 Le fichier créé par « Télécharger mes données » est préparé à votre demande et n'est pas conservé sur nos serveurs.
@@ -99,7 +99,7 @@ Nous vous prévenons dans l'app de tout changement important de cette politique 
 
 ## Avant publication (équipe)
 
-- Mentions à compléter : adresse du siège, SIREN.
+- Mentions complétées le 2026-09-28.
 - Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat ; nommer le fournisseur de traduction automatique (table `route_translations`, décision d'Ilan du 2026-09-28) et le prestataire d'envoi d'e-mails.
 - Sort des avis laissés par une personne qui supprime son compte (supprimés ou anonymisés) : à trancher, puis à reporter dans Compte-et-Monetisation (D-025 ne le dit pas).
 - Durées à fixer : journal de modération, données d'abonnement après la fin de l'abonnement, messages au support (3 ans proposés).

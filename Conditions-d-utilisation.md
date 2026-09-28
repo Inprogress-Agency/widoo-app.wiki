@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-> **Statut :** 🟡 Brouillon, à relire par un juriste avant publication · **Màj :** 2026-09-28 · **Tickets :** #59, #186
+> **Statut :** 🟡 Brouillon, relecture juridique après le lancement (décision d'Ilan du 2026-09-28) · **Màj :** 2026-09-28 · **Tickets :** #59, #186
 
 Projet de texte rédigé le 28 septembre 2026 (D-063) à partir de ce wiki ([Perimetre-MVP](Perimetre-MVP), [Compte-et-Monetisation](Compte-et-Monetisation), [Creation-et-Moderation](Creation-et-Moderation), [Securite-et-RGPD](Securite-et-RGPD)). Les passages entre crochets sont à compléter ou à vérifier ; la liste est en fin de page. Le texte est affiché dans l'app en écran natif (E-19, D-063) et publié sur widoo.app ; la version anglaise reste à traduire. Tout ce qui suit la ligne de séparation est le texte destiné aux utilisateurs, jusqu'à la section « Avant publication ».
 
@@ -12,11 +12,11 @@ Mise à jour le [date de publication].
 
 ### 1. Qui nous sommes
 
-Widoo est une application éditée par Inprogress Agency, société par actions simplifiée unipersonnelle au capital de [montant] euros, immatriculée au registre du commerce et des sociétés de [ville] sous le numéro [SIREN], dont le siège est situé [adresse]. Directeur de la publication : Ilan Amzallag, président.
+Widoo est une application éditée par Inprogress Agency, société par actions simplifiée au capital de 5 000 euros, immatriculée au registre du commerce et des sociétés de Bobigny sous le numéro 908 744 444, dont le siège est situé 14 avenue Georges Pompidou, 93360 Neuilly-Plaisance (TVA intracommunautaire FR38908744444). Directeur de la publication : Ilan Amzallag, président.
 
 Pour nous écrire : contact@widoo.app, ou « Nous écrire » dans Réglages › Aide et contact.
 
-Widoo est hébergé par [Google Cloud : entité contractante et adresse à vérifier] ; nos serveurs et notre base de données sont situés à Paris.
+Widoo est hébergé par Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, D02 R296, Irlande ; nos serveurs et notre base de données sont situés à Paris.
 
 ### 2. À quoi servent ces conditions
 
@@ -95,7 +95,7 @@ Un essai gratuit de 7 jours est proposé à la première souscription, une fois 
 
 L'abonnement se renouvelle automatiquement à la fin de chaque période. Vous le résiliez à tout moment dans les réglages d'abonnement de votre store, en respectant le délai qu'il indique (en général au moins 24 heures avant la fin de la période) ; Premium reste actif jusqu'à la fin de la période payée.
 
-[Droit de rétractation : modalités à rédiger avec le juriste pour un abonnement vendu par achat intégré.]
+Les achats (abonnement, pass 7 jours, déblocage d'un parcours) sont conclus et payés dans l'App Store ou Google Play ; les demandes de remboursement suivent les règles du store. Le contenu Premium étant accessible dès l'achat, vous demandez son exécution immédiate et reconnaissez perdre votre droit de rétractation dès le début de l'accès (article L221-28 du Code de la consommation).
 
 Si nous changeons le prix, le nouveau prix ne s'applique qu'aux périodes suivantes, après information par le store, qui peut vous demander votre accord.
 
@@ -117,7 +117,7 @@ La façon dont nous traitons vos données est décrite dans la [politique de con
 
 ### 13. Changements de ces conditions
 
-Nous pouvons faire évoluer ces conditions, par exemple quand l'app change. Pour tout changement important, nous vous prévenons dans l'app [30] jours avant son entrée en vigueur. Si vous n'êtes pas d'accord, vous pouvez supprimer votre compte avant cette date.
+Nous pouvons faire évoluer ces conditions, par exemple quand l'app change. Pour tout changement important, nous vous prévenons dans l'app 30 jours avant son entrée en vigueur. Si vous n'êtes pas d'accord, vous pouvez supprimer votre compte avant cette date.
 
 ### 14. Droit applicable et litiges
 
@@ -129,8 +129,9 @@ En cas de difficulté, écrivez-nous d'abord à contact@widoo.app : nous chercho
 
 ## Avant publication (équipe)
 
-- Mentions à compléter : capital, ville d'immatriculation, SIREN, adresse du siège ; entité et adresse de l'hébergeur (Google Cloud).
-- Médiateur de la consommation à désigner (obligatoire pour une app grand public vendue à des consommateurs).
+- Mentions complétées le 2026-09-28 (source : societe.com ; hébergeur : entité irlandaise de Google Cloud, adresse du registre irlandais).
+- Médiateur de la consommation : non désigné, reporté par Ilan le 2026-09-28 (risque connu : obligation légale dès la vente à des consommateurs, amende administrative possible). La clause reste en attente de son nom.
+- Case de consentement à l'exécution immédiate à prévoir dans E-17 avant l'achat, si le store ne la couvre pas (à vérifier en #210).
 - Droit de rétractation de l'abonnement vendu par achat intégré : rédaction à valider.
 - Délai de prévenance des changements (30 jours proposés).
 - Relecture juridique complète, en particulier : acceptation par l'usage sans compte, licence sur les contenus publiés et leur maintien après suppression du compte (D-025), usage promotionnel, modération et voies de contestation (règles des hébergeurs de contenus), limitation de responsabilité.
