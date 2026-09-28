@@ -23,7 +23,9 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/routes/:id/timeline` | Query `startsAt=` : timeline recalculée et conflits |
 | GET | `/geocode` | Query `q=`, proxy Mapbox Geocoding restreint FR, avec cache |
 | GET | `/weather/today` | Query `city=paris` : `{ condition: 'rainy'|'sunny'|'neutral', label }` |
-| GET | `/config` | Taxonomies, libellés, seuils publics (dont ceux de la certification), questions d'anecdote actives (clé, libellé, ordre), version minimale de l'app |
+| GET | `/config` | Taxonomies, libellés, seuils publics (dont ceux de la certification), questions d'anecdote actives (clé, libellé, ordre), versions de l'app par plateforme : `minVersion` (sous elle, E-20 bloque) et `recommendedVersion` (sous elle, E-20 propose la mise à jour, D-063) ; versions en vigueur des textes légaux (`legal.terms`, `legal.privacy`) |
+| GET | `/legal/:doc` | `doc` = `terms` ou `privacy`, `?locale=fr|en` : `{ version, updatedAt, title, summary?, sections: [{ title, body }] }` (D-063) ; l'app garde la dernière version reçue et en livre une copie pour le premier lancement ; même texte publié sur widoo.app |
+| POST | `/support/messages` | Formulaire « Nous écrire » (E-19, D-063), avec ou sans jeton : `{ topic: 'question'|'problem'|'data'|'other', message (1000 caractères), replyEmail, appVersion, device, locale }` ; 422 `validation_error`, 429 `rate_limited` ; transmis au support par e-mail |
 
 ## Compte (auth)
 
@@ -36,6 +38,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | POST | `/me/devices` | Enregistrement du jeton push, avec la langue du téléphone (`locale`) : langue des push quand `users.locale` est nul (D-062) |
 | POST | `/me/email` | `{ newEmail }` (D-062) : envoie à la nouvelle adresse un lien de confirmation, dans la langue du compte ; l'ancienne adresse reste active. Remplace une demande en attente. 409 `conflict` (`details.reason` `email_in_use`), 422 `validation_error`, 429 `rate_limited` moins de 30 s après l'envoi précédent |
 | POST | `/me/email/confirm` | `{ token }` (lien ouvert dans l'app) : l'adresse change dans Firebase Auth (Admin `updateUser`, `emailVerified`) et dans `users.email` ; la connexion par e-mail suit, Apple et Google ne changent pas. 410 `link_expired` |
+| GET | `/me/export` | Export de vos données (E-19 › Confidentialité, D-063) : un JSON (profil, anecdotes, à la une, favoris, sorties programmées et passées, notes, parcours créés avec leurs étapes et les liens de leurs photos, préférences), `Content-Disposition: attachment; filename=widoo-donnees-AAAA-MM-JJ.json` ; préparé à la demande, non conservé ; 429 `rate_limited` au-delà de quelques demandes par heure |
 | DELETE | `/me/email` | Annule le changement en attente (« Annuler » de E-19) ; le lien déjà envoyé ne marche plus |
 
 ## Favoris et programmation (auth)

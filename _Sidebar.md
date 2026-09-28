@@ -16,6 +16,8 @@
 - [Architecture-Technique](Architecture-Technique)
 - [API](API)
 - [Securite-et-RGPD](Securite-et-RGPD)
+- [Conditions-d-utilisation](Conditions-d-utilisation)
+- [Politique-de-confidentialite](Politique-de-confidentialite)
 - [Analytics](Analytics)
 
 **Pilotage**

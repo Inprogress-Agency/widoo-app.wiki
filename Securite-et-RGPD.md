@@ -42,12 +42,15 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 | Signaux de vérification | qualité du contenu | intérêt légitime | 24 mois, puis anonymisés |
 | Événements analytics | amélioration produit | consentement (bannière au premier lancement, refus possible) | 12 mois, PostHog UE |
 | Crash reports | fiabilité | intérêt légitime | 90 jours |
+| Langue, préférences de notification (D-062) | service | contrat | vie du compte + 30 jours |
+| Changement d'e-mail en attente (D-062) | confirmer la nouvelle adresse | contrat | jusqu'à confirmation, annulation ou expiration du lien |
+| Messages au support (D-063) | répondre | intérêt légitime, contrat | à fixer (3 ans après le dernier échange proposés) |
 
 - Aucune position n'est envoyée au serveur : la recherche reçoit une zone de carte, pas la position exacte ; le tri par distance est calculé côté client.
 - Photos : l'utilisateur atteste des droits ; pas de reconnaissance faciale ; suppression immédiate à la demande.
-- Droits : accès, rectification (profil), effacement (suppression de compte dans l'app), portabilité (export JSON depuis le profil, v1).
+- Droits : accès, rectification (profil), effacement (suppression de compte dans l'app), portabilité (export JSON dans Réglages › Confidentialité, E-19, D-063).
 - Mineurs : service réservé aux 16 ans et plus (CGU) ; pas de vérification d'âge au MVP.
-- Sous-traitants : Google Cloud (UE), Firebase, Mapbox, PostHog (UE), Sentry (UE), Expo. Registre des traitements et politique de confidentialité à rédiger avant la soumission aux stores.
+- Sous-traitants : Google Cloud (UE), Firebase, Mapbox, PostHog (UE), Sentry (UE), Expo. Registre des traitements à tenir ; politique de confidentialité et conditions d'utilisation rédigées en brouillon le 2026-09-28 ([Politique-de-confidentialite](Politique-de-confidentialite), [Conditions-d-utilisation](Conditions-d-utilisation), D-063), à relire par un juriste avant la soumission aux stores. À ajouter à la liste : RevenueCat (abonnements), le fournisseur de traduction automatique des parcours et le prestataire d'envoi d'e-mails.
 - Réglages obligatoires des sous-traitants, à vérifier sur chaque nouvelle organisation ou nouveau projet :
   - PostHog : organisation et projets sur **PostHog Cloud UE** (`eu.posthog.com`), « Discard client IP data » activé ; l'assistant PostHog AI n'est pas utilisé.
   - Sentry : organisation en région **UE** (DSN en `.de.sentry.io`) ; « Require Data Scrubber », « Require Using Default Scrubbers » et « Prevent Storing of IP Addresses » activés au niveau de l'organisation ; au niveau de l'organisation également, règles avancées « Remove » sur `contexts.app.device_app_hash` (empreinte d'appareil ajoutée par le SDK natif iOS) et `$user.geo.**` (ville et pays que Sentry déduit de l'IP de l'émetteur avant de la jeter), qui s'appliquent d'office à tout nouveau projet. Vérifié le 2026-09-24 sur `widoo-mobile` ([#108](https://github.com/Inprogress-Agency/widoo-app/pull/108)) et `widoo-api` ([#109](https://github.com/Inprogress-Agency/widoo-app/pull/109)).

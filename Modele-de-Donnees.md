@@ -69,6 +69,9 @@ erDiagram
 ### email_changes (D-062)
 `user_id`, `new_email`, `token_hash`, `expires_at`, `created_at`, `confirmed_at`, `cancelled_at`. Une demande en attente par utilisateur au plus (une nouvelle demande remplace l'ancienne) ; l'adresse de `users` ne change qu'à la confirmation. Durée de validité du lien : même valeur que le lien de connexion de E-10.
 
+### support_messages (D-063)
+`user_id` (nullable, sans compte), `reply_email`, `topic` (`question`, `problem`, `data`, `other`), `message`, `app_version`, `device`, `locale`, `created_at`, `handled_at`. Durée de conservation à fixer (3 ans après le dernier échange proposés dans la politique de confidentialité).
+
 ### places
 | Colonne | Type | Notes |
 |---|---|---|
