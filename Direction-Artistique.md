@@ -394,6 +394,8 @@ Look agence de voyage, guide touristique institutionnel, application de randonn�
 
 Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18 avec étiquette de durée, 68 px et liseré `blue` une fois sélectionnés ; au tap, tooltip encre à la largeur de son titre, de 260 px à 80 % de l'écran (D-041), tracé `blue` et pastilles d'étape par famille (D-004).
 
+Position approximative (D-061) : zone `blue` à 12 % bordée de `blue` plein (1,5 px, 3,92:1 sur le fond de carte) à la place du point de position ; le bord à 45 % d'une première version tombait à 1,91:1.
+
 ## Thème sombre (proposition, non validé)
 
 Le MVP est livré en clair. Les valeurs `dark` de `tokens.json` sont dérivées des mêmes rôles pour préparer l'après-MVP ; aucune maquette ne les utilise et elles seront revues sur planche avant tout usage. Mêmes rôles, pas d'inversion ; familles d'activité et ambre inchangés ; contrastes texte ≥ 4,5:1 vérifiés sur `bg` et `surface` sombres.
