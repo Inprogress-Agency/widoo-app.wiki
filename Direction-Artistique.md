@@ -275,7 +275,10 @@ Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 p
 | `step-dot` | 28px | Pastille d'étape (carte et timeline). |
 | `step-dot-active` | 34px | Pastille d'étape tapée, départ d'un parcours Premium sans abonnement. |
 | `marker` | 56px | Marqueur photo de la carte (liseré blanc de 3 px). |
-| `marker-active` | 68px | Marqueur sélectionné (liseré blue). |
+| `marker-active` | 68px | Marqueur de la card en tête du carrousel (liseré blue). Le parcours sélectionné n'a plus de marqueur : tooltip, tracé et étapes (E-04, D-071). |
+| `marker-border` | 3px | Liseré blanc du marqueur photo (D-071). |
+| `route-stroke` | 5px | Trait `blue` du tracé d'un parcours, sur un liseré blanc (D-071). |
+| `route-casing` | 9px | Liseré blanc sous le tracé : 2 px de chaque côté (D-071). |
 | `thumb` | 48px | Vignette de la tooltip. |
 | `tooltip-min-w` | 260px | Largeur minimale de la tooltip de la carte ; elle prend la largeur de son titre sur une ligne, 80 % de l'écran au plus (`mappings.mapTooltip`, D-041). |
 | `card-w` | 270px | Card de carrousel (hauteur 348). |
@@ -283,6 +286,10 @@ Tailles de composants (chips à 36 px depuis D-004, zone tactile portée à 44 p
 | `card-list-w` | 358px | Card de liste « Voir tout » (hauteur 388, tag public en plus). |
 | `card-list-h` | 388px | Hauteur de la card de liste. |
 | `sheet-rest` | 120px | Partie visible de la sheet au repos, au-dessus de la barre d'onglets. |
+| `sheet-half-top` | 296px | Haut de la sheet à mi-hauteur, depuis le haut de l'écran (D-071). |
+| `sheet-empty-top` | 470px | Haut de la sheet « Aucun résultat » (E-01, D-071). |
+| `card-photo` | 150px | Hauteur de la photo de la card de carrousel (D-071). |
+| `card-list-photo` | 190px | Hauteur de la photo de la card de liste (D-071). |
 | `hero-h` | 380px | Photo de tête de la fiche. |
 | `icon-s` | 16px | Icône des lignes d'état et des pastilles (D-054). |
 | `icon-m` | 20px | Icône des chips (D-054). |
@@ -309,6 +316,7 @@ Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets bla
 - Vérification (D-056) : `seal-check` au trait en `green-ink` pour la dernière vérification et « Sur le terrain » (`last-check`, `field-work`), jamais plein ; `flag` pour « Signaler ce parcours » (`report-route`), `flag` plein une fois signalé (`route-reported`).
 - Chevrons et croix (D-053) : `caret-right` pour une ligne qui ouvre une page (`uiIcons.open-row`), `caret-down` et `caret-up` pour déplier et replier une étape (`expand-step`, `collapse-step`), `x` en gras pour retirer (`remove` : photo, ligne, filtre actif) comme pour fermer (`close`).
 - Textes longs (D-063, textes légaux en écrans natifs) : grand titre 26/32 800 dans la page (la barre du haut n'a pas de titre au repos), date de mise à jour 13/18 `muted`, intertitres 17/22 800, texte 15/22 400 en `ink`, 22 px entre les blocs ; encart `surface` rayon 16 pour « L'essentiel ».
+- Recette v0.2 (D-071) : `star` plein en `amber` pour la note (`rating`, au lieu de l'emprunt à `must-see`) ; la raison du classement de la card n'a pas d'icône (l'étincelle reste à Insolite, [#222](https://github.com/Inprogress-Agency/widoo-app/issues/222)) ; un champ `icon` de tokens.json nomme une icône Phosphor, suivie de ses notes entre parenthèses, jamais une clé de `uiIcons` (`reminderPermission.off` : `bell-slash (muted)`, [#231](https://github.com/Inprogress-Agency/widoo-app/issues/231)).
 - Mise à jour obligatoire (E-20, D-063) : fond `blue` et non `blue-on-strong`, pour que le texte blanc passe 4,5:1 (4,51:1) ; bouton blanc, texte `blue-ink`.
 
 ## Toast
@@ -398,7 +406,7 @@ Look agence de voyage, guide touristique institutionnel, application de randonn�
 
 ## Carte
 
-Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18 avec étiquette de durée, 68 px et liseré `blue` une fois sélectionnés ; au tap, tooltip encre à la largeur de son titre, de 260 px à 80 % de l'écran (D-041), tracé `blue` et pastilles d'étape par famille (D-004).
+Style Mapbox personnalisé aux couleurs `map-*` : fond clair désaturé, eau et parcs doux, voirie blanche, noms de quartiers en capitales `map-label`, aucun POI tiers. Marqueurs photo de 56 px à coins 18, liseré blanc de 3 px (`marker-border`), avec étiquette de durée ; la card en tête du carrousel est signalée par son marqueur agrandi à 68 px, liseré `blue` (`marker-active`). Au tap, le marqueur du parcours disparaît au profit de la tooltip encre, à la largeur de son titre, de 260 px à 80 % de l'écran (D-041), du tracé `blue` de 5 px sur un liseré blanc de 9 px (`route-stroke`, `route-casing`) et des pastilles d'étape par famille (D-004) ; les marqueurs des autres parcours sont masqués pendant la sélection (D-071, [#166](https://github.com/Inprogress-Agency/widoo-app/issues/166), [#230](https://github.com/Inprogress-Agency/widoo-app/issues/230)). Noms de quartiers en Plus Jakarta Sans 800, capitales, `map-label` : la police est téléversée dans le compte Mapbox (D-071, [#167](https://github.com/Inprogress-Agency/widoo-app/issues/167)).
 
 Position approximative (D-061) : zone `blue` à 12 % bordée de `blue` plein (1,5 px, 3,92:1 sur le fond de carte) à la place du point de position ; le bord à 45 % d'une première version tombait à 1,91:1.
 
@@ -484,7 +492,7 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 
 **Lecteur d'écran (VoiceOver, TalkBack)**
 - Chaque contrôle a un libellé (`accessibilityLabel`) et un rôle (`accessibilityRole`) ; une icône seule est libellée, une icône décorative est masquée (`accessibilityElementsHidden`, `importantForAccessibility="no"`). États annoncés par `accessibilityState` (`selected`, `checked`, `disabled`, `busy`).
-- Une card est un seul élément accessible qui lit titre, ambiance, quartier, créateur, note, badges, prix, durée et distance, avec les actions « Ajouter aux favoris » et « Voir le profil du créateur » (`accessibilityActions`).
+- Une card est un seul élément accessible qui lit titre, ambiance, quartier, créateur, note, badges, prix, durée, distance et, avec le tri Recommandé, la raison du classement (D-071), avec les actions « Ajouter aux favoris » et « Voir le profil du créateur » (`accessibilityActions`).
 - Messages d'état et chargements annoncés (`accessibilityLiveRegion="polite"` sur Android, `AccessibilityInfo.announceForAccessibility` sur iOS) ; la sheet est un élément `adjustable` dont les crans se changent au balayage vertical ; la tooltip est un dialogue qui reçoit le focus et se ferme par le geste d'échappement.
 - Zones tactiles ≥ 44 px : `hitSlop` sur les chips de 36 px et les petites pastilles.
 - Réordonner (anecdotes, à la une) : glisser après un appui long, et actions « Monter » et « Descendre » (`accessibilityActions`) avec annonce de la nouvelle position ; interrupteur : rôle `switch`, toute la ligne touchable ; sheet sans croix : geste d'échappement sur iOS (`onAccessibilityEscape`), retour sur Android ; toasts : succès et info annoncés sans déplacer le focus, erreur annoncée en priorité avec son action atteignable (D-028).
@@ -498,6 +506,8 @@ Validées par Ilan le 2026-09-23 avec la planche « Contrôle accessibilité » 
 Logo « W » validé ([logo.png](concept/logo.png)), déclinaison horizontale « widoo » avec pictogramme. Il n'apparaît pas dans l'interface (plus d'en-tête logo, D-003), sauf comme avatar des parcours de l'équipe (« Par Widoo ») et sur l'icône d'app, à produire en 1024 px sans transparence.
 
 Fichier source ([logo-widoo.svg](design/design-system/logo-widoo.svg), fourni par Ilan le 2026-09-28, D-060) : carré `#5A7FCF` (`blue-on-strong`) arrondi à 218 sur 1096 ; W en un seul tracé de 126 px à bouts ronds, dégradé `#FAF9F6` → `#BFD7EA` du haut à gauche vers le bas à droite, ombre portée légère (8,7 px en bas à droite, flou 13, noir à 12 %) ; les deux branches du W sortent largement du carré, qui les coupe. Toute reprise du logo part de ce fichier, jamais d'un tracé redessiné (retour d'Ilan : le ruban redessiné pour l'écran de lancement a été écarté). À l'export, retirer `shape-rendering="crispEdges"` du tracé. Icône d'app et écran de lancement : [Ecrans › E-18](Ecrans#e-18--premier-lancement) (`mappings.firstLaunch` de tokens.json).
+
+Avatar « Par Widoo » (D-071, [#168](https://github.com/Inprogress-Agency/widoo-app/issues/168)) : [avatar-widoo.svg](design/design-system/avatar-widoo.svg), le fichier source découpé en disque (fond `blue-on-strong` #5A7FCF, W en dégradé #FAF9F6 → #BFD7EA), sans ombre portée (invisible à ces tailles) ni `crispEdges` ; un seul fichier, mis à l'échelle à `avatar-s` (22 px : card, résumé, liste) et `avatar-l` (44 px : encart créateur). Le libellé d'accessibilité reste « Par Widoo » ([planche](design/composants/2026-09-28-logo-avatar.png)).
 
 ## Références de ton (non de copie)
 

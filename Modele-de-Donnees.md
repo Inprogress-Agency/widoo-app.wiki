@@ -175,7 +175,7 @@ Unique `(route_id, position)`.
 | owner_id | uuid | |
 | storage_path | text | |
 | width, height | int | |
-| position | smallint | |
+| position | smallint | ordre ; photo principale d'un lieu : le média `owner_type = place` de plus petite `position`, à égalité le plus ancien (`created_at`) ; c'est `steps[].photoUrl` de la card de recherche (D-071, [#219](https://github.com/Inprogress-Agency/widoo-app/issues/219)) |
 | uploaded_by | uuid | |
 | source | enum `upload, commons` | photo envoyée ou photo libre de Wikimedia Commons (D-050) |
 | author, license, source_url | text | crédit d'une photo libre, affiché partout où la photo apparaît (D-050) |

@@ -29,7 +29,7 @@ Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` 
 | `route_scrolled` | `route_id`, `depth` (`info`, `timeline`, `steps`, `end`) | H1 |
 | `route_shared` | `route_id` | |
 
-Règles de la découverte (#165, D-067) :
+Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-071, [#220](https://github.com/Inprogress-Agency/widoo-app/issues/220)) :
 
 - `section` : clé technique de la section de la sheet (E-01) : `nearby` (À proximité), `weather` (section météo), `signature` (Les Signature Widoo). Une section ajoutée à E-01 ajoute sa clé ici avant d'être émise.
 - Section météo : `weather_section_shown` mesure l'exposition ; son « Voir tout » émet `section_opened` avec `section` = `weather`. `weather_section_opened`, prévu par #31, n'est pas créé : il doublerait `section_opened`.
