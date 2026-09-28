@@ -142,7 +142,7 @@ Stores et premiers utilisateurs.
 - Conduire la revue de sécurité de lancement et le test de restauration
 - Publier CGU, politique de confidentialité et écrans légaux
 - Écrire les tests Maestro de bout en bout et lancer la bêta
-- Préparer les fiches stores, l'icône, la landing page et la liste d'attente
+- Préparer les fiches stores et l'icône ; site vitrine et pages de lien d'un parcours (E-21, D-068) ; plus de liste d'attente
 
 ## Après v1.0 (à cadrer sur les données)
 
