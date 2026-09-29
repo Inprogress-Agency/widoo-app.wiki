@@ -199,6 +199,15 @@ Sur la fiche (E-05) et le profil (E-09, E-16) ; valeurs dans `mappings.community
 - **Sur le terrain :** carte `surface` rayon 16, disque `bg` de 44 px avec `seal-check` au trait `green-ink` 22, titre 15/20 700, texte 13/18 500 `muted`.
 - **Texte agrandi (D-058) :** une ligne d'état à icône qui passe à la ligne garde son icône sur la première ligne (en haut, plus au milieu) ; aucun nouveau composant plafonné, aucun nouveau reflow ; valeurs dans `mappings.communityCheck.largeText`.
 
+## Traduction automatique (D-076)
+
+Sur la fiche (E-05 : parcours et avis) et le parcours en cours (E-07) ; valeurs dans `mappings.translation` ([planche](design/E-05/2026-09-29-parcours-traduit.png), ticket [#203](https://github.com/Inprogress-Agency/widoo-app/issues/203)).
+
+- **Ligne de traduction :** sans fond ; `translate` au trait (`icon-s`) et texte en `label` 13/18 500 `muted` ; action 13/18 700 `blue-ink`, alignée à droite, 32 px dessinés, `hitSlop` jusqu'à 44 px. Sur E-07 : `on-strong-muted` et `info-on-strong`. Rangée en `flexWrap` : l'action passe dessous, à droite, quand elle ne tient plus (D-039).
+- **Rédaction :** la ligne nomme la langue d'origine (« Traduit automatiquement de l'anglais ») ; aucun point médian entre la ligne et l'action. Sous le prénom d'un avis traduit : « 17 sept., traduit de l'anglais ».
+- **Ce qui ne se traduit pas :** noms des lieux, étiquettes, chiffres et audio, dont la langue est dite (« En anglais »). Un parcours lu dans sa langue d'origine ne montre rien.
+- **Accessibilité :** textes d'origine balisés dans leur langue ; icône décorative, masquée au lecteur d'écran ; couples déjà contrôlés (5,38:1, 7,33:1, 12,57:1, 7,69:1).
+
 ## Typographie
 
 Police unique **Plus Jakarta Sans** (Google Fonts, licence OFL), fichiers 400 à 800 dans le design system (les chemins `type.fonts` de `tokens.json` sont relatifs à celui-ci) : 800 pour les titres et les chiffres, 700 pour les noms et les boutons, 500 et 400 pour le texte. Baloo 2 et Poppins sont abandonnées (D-003). Plus petit texte : `caption` 12 px, libellé de tuile. Pas de capitales hors des noms de quartiers sur la carte.
@@ -317,6 +326,7 @@ Ombre : `shadow-tabbar` `0 8px 24px rgba(20, 23, 31, 0.10)`, barre d'onglets bla
 - Chevrons et croix (D-053) : `caret-right` pour une ligne qui ouvre une page (`uiIcons.open-row`), `caret-down` et `caret-up` pour déplier et replier une étape (`expand-step`, `collapse-step`), `x` en gras pour retirer (`remove` : photo, ligne, filtre actif) comme pour fermer (`close`).
 - Textes longs (D-063, textes légaux en écrans natifs) : grand titre 26/32 800 dans la page (la barre du haut n'a pas de titre au repos), date de mise à jour 13/18 `muted`, intertitres 17/22 800, texte 15/22 400 en `ink`, 22 px entre les blocs ; encart `surface` rayon 16 pour « L'essentiel ».
 - Recette v0.2 (D-071) : `star` plein en `amber` pour la note (`rating`, au lieu de l'emprunt à `must-see`) ; la raison du classement de la card n'a pas d'icône (l'étincelle reste à Insolite, [#222](https://github.com/Inprogress-Agency/widoo-app/issues/222)) ; un champ `icon` de tokens.json nomme une icône Phosphor, suivie de ses notes entre parenthèses, jamais une clé de `uiIcons` (`reminderPermission.off` : `bell-slash (muted)`, [#231](https://github.com/Inprogress-Agency/widoo-app/issues/231)).
+- Traduction (D-076) : `translate` au trait devant la ligne « Traduit automatiquement de l'anglais » (`translated`), en `muted`, `on-strong-muted` sur E-07.
 - Mise à jour obligatoire (E-20, D-063) : fond `blue` et non `blue-on-strong`, pour que le texte blanc passe 4,5:1 (4,51:1) ; bouton blanc, texte `blue-ink`.
 
 ## Toast

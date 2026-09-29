@@ -141,7 +141,7 @@ Index : `GIST(bounds)`, `(city_id, status)`, `GIN(moods)`, `GIN(audiences)`, `GI
 Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur ; la révision en attente est stockée ici jusqu'à validation, la version publiée reste dans `routes`.
 
 ### route_translations (décision d'Ilan du 2026-09-28)
-`route_id`, `revision_id`, `locale` (`en`, `fr`), `source_locale`, `fields` jsonb (titre, description, conditions, À prévoir, et par étape : description, le mot, à ne pas manquer, chemin écrit, note de réservation), `provider`, `created_at`. Une ligne par révision publiée et par langue cible ; générée par un modèle de langage à la publication et à chaque modification publiée, jamais à la lecture. Les noms de lieux ne sont pas traduits. Les avis sont traduits à la demande et mis en cache (même principe, `review_translations`).
+`route_id`, `revision_id`, `locale` (`en`, `fr`), `source_locale`, `fields` jsonb (titre, description, conditions, À prévoir, et par étape : description, le mot, à ne pas manquer, chemin écrit, note de réservation), `provider`, `created_at`. Une ligne par révision publiée et par langue cible ; générée par un modèle de langage à la publication et à chaque modification publiée, jamais à la lecture. Les noms de lieux ne sont pas traduits. Les avis sont traduits à la demande et mis en cache (même principe, `review_translations`, avec `source_locale`, que l'app affiche : « traduit de l'anglais »). Le choix « Voir l'original » (parcours, avis) est gardé sur le téléphone, jamais sur le serveur ; un parcours lancé garde sur le téléphone sa traduction et son original (D-076, [Ecrans › E-05](Ecrans#e-05--fiche-parcours)).
 
 ### steps
 | Colonne | Type | Notes |
