@@ -16,12 +16,12 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 | Données | API Widoo en lecture (#239), appelée côté serveur uniquement, jamais depuis le navigateur | pas de clé ni de CORS côté client, cache maîtrisé |
 | Hébergement | Cloud Run (europe-west9), image Docker `output: 'standalone'`, instance minimale 1 en prod ; Cloud CDN (load balancer) devant pour `/_next/static`, images et pages mises en cache | même plateforme que l'API, pas de démarrage à froid sur la landing, montée en charge horizontale |
 | Mesure | clics vers les stores et ouvertures `/r/` comptés sans cookie (événement serveur vers PostHog, sans identifiant persistant) ; pas de GTM, pas de bannière de consentement | décision d'Ilan du 2026-09-28 |
-| Erreurs | Sentry (projet web) ; `error.tsx` et `not-found.tsx` dessinés (#187) | |
+| Erreurs | Sentry (projet web) ; `error.tsx` dessiné (#187) ; `not-found.tsx` : page introuvable légère (E-21, D-074), statut 404, `noindex` | |
 
 ## Rendu et cache
 
 - **Landing** : générée statiquement par langue ; blocs de données (parcours d'exemple, notes, avis) revalidés toutes les heures (ISR) et à la demande par l'API quand l'équipe change la sélection.
-- **`/r/:id`** : rendu serveur, mis en cache 5 minutes ; revalidation à la demande quand le parcours est modifié, dépublié ou retiré ; `Cache-Control` public pour les parcours publics, `private, no-store` pour un lien privé (`share_token`). Un identifiant inconnu rend la page « introuvable » avec un statut 404.
+- **`/r/:id`** : rendu serveur, mis en cache 5 minutes ; revalidation à la demande quand le parcours est modifié, dépublié ou retiré ; `Cache-Control` public pour les parcours publics, `private, no-store` pour un lien privé (`share_token`). Un identifiant inconnu rend l'encart « Ce parcours n'est plus disponible » puis la landing, avec un statut 404 (E-21, D-068) ; toute autre adresse inconnue rend la page introuvable (`not-found.tsx`, D-074). Parcours Premium : pastille et ligne Premium, étapes 2 à 4 sans leur nom (l'API du site ne les envoie pas, #239).
 - **Pages légales** : statiques, revalidées quand `GET /legal/:doc` change de version.
 - **Images** : `next/image` (AVIF, WebP, tailles adaptées), photos des parcours servies depuis Cloud Storage via le CDN ; images décoratives en SVG en ligne.
 - **Polices** : Plus Jakarta Sans via `next/font` (auto-hébergée, sous-ensembles latins, `display: swap`), deux graisses (500, 800).
@@ -29,7 +29,7 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 ## Référencement
 
 - `lib/seo.ts` : un constructeur de métadonnées (titre 50 à 60 caractères, description 110 à 160, `canonical`, `alternates.languages`, Open Graph, Twitter), repris du modèle.
-- Données structurées JSON-LD : `Organization` (Inprogress Agency, éditeur), `WebSite`, `MobileApplication` (iOS et Android, liens des stores) ; sur `/r/:id` public, `TouristTrip` ou `ItemList` des étapes sans leur détail.
+- Données structurées JSON-LD : `Organization` (Inprogress Agency, éditeur), `WebSite`, `MobileApplication` (iOS et Android, liens des stores) ; sur `/r/:id` public, `TouristTrip` ou `ItemList` des étapes sans leur détail (parcours Premium : départ seul nommé, D-074).
 - `sitemap.ts` (landing, pages légales, `/r/` des parcours publics, par langue) et `robots.ts` ; `/r/` d'un parcours privé en `noindex`.
 - Image Open Graph de `/r/:id` générée à la volée (`ImageResponse`) : photo, titre, durée, budget, logo.
 - Middleware : domaine canonique (redirige `www` et l'ancien domaine en 308), redirection de langue sur `/`, en-têtes de sécurité (CSP stricte, HSTS, `X-Content-Type-Options`, `Referrer-Policy`).
