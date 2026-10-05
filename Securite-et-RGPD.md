@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-05 · **Tickets :** —
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -105,6 +105,21 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Accepté par :** Paul, par délégation d'Ilan
 - **Date :** 2026-09-24
 - **Date de révision :** avant la mise en place de la production
+
+### Audit des dépendances : deux alertes élevées sans correctif ignorées (node-forge, braces)
+- **Contexte :** exception nommée à la règle des alertes de [Propriétés obligatoires](#propriétés-obligatoires), qui reste en place. Depuis le 2026-10-05, `pnpm audit --audit-level=high` échoue sur toutes les PR du dépôt à cause de deux alertes élevées sans version corrigée en amont :
+  - `node-forge` 1.4.0, [GHSA-86w9-cpqp-85rv](https://github.com/advisories/GHSA-86w9-cpqp-85rv) (CVE-2026-85393, CVSS 7.5) : la vérification de signature RSA PKCS#1 v1.5 accepte des éléments DigestAlgorithm imbriqués en trop, ce qui permet de forger une signature sur une clé à exposant public faible (e=3). N'entre que par `apps/mobile > expo > @expo/cli`.
+  - `braces` 3.0.3, [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) (CVE-2026-93687, CVSS 7.5) : déni de service par épuisement de pile sur un motif très imbriqué. Entre par `tailwindcss > chokidar` et par `micromatch` (Metro, Tailwind, ESLint).
+
+  Aucun des deux n'atteint l'app livrée (absents des source maps des bundles iOS et Android exportés) ni l'image de l'API (absents de la sortie copiée dans l'image au rejeu de la construction). Exposition : postes de développement, CI, build EAS.
+- **Raison de l'acceptation :** au pire, le plantage d'un outil de développement. `@expo/cli` ne vérifie avec `node-forge` aucune signature venue de l'extérieur : il signe et vérifie ses propres manifestes, avec des clés en e=65537, et le projet n'utilise ni `expo-updates` ni signature de code. Les motifs donnés à `braces` viennent de la configuration du dépôt. Aucun contournement : `node-forge` 1.4.0 et `braces` 3.0.3 sont les dernières versions publiées, `@expo/cli` (57.0.27 comme 58.1.2) et Tailwind 3 en dépendent toujours, et les correctifs proposés en amont ne sont pas fusionnés ([digitalbazaar/forge#1152](https://github.com/digitalbazaar/forge/pull/1152), [micromatch/braces#75](https://github.com/micromatch/braces/pull/75)).
+  - **Portée :** ces deux identifiants seulement (`auditConfig.ignoreGhsas` dans `pnpm-workspace.yaml`) ; l'audit continue de bloquer toute autre alerte élevée ou critique.
+  - **Limites :** pnpm ne sait ni restreindre l'exception à un chemin de dépendance ni lui donner une date d'expiration. La révision se tient donc à la main, par le ticket [#280](https://github.com/Inprogress-Agency/widoo-app/issues/280). Un identifiant ignoré l'est aussi si le paquet arrive par un autre chemin, par exemple par le site web en cours de développement.
+  - **Écarté :** attendre les correctifs en bloquant toutes les fusions, sans date ; `--ignore-unfixable`, qui ignorerait toute alerte sans correctif, présente ou future ; baisser le seuil de l'audit.
+- **PR :** [#279](https://github.com/Inprogress-Agency/widoo-app/issues/279) (ticket de l'exception ; PR à venir, à compléter à la fusion)
+- **Accepté par :** Paul Thiberville, par délégation d'Ilan
+- **Date :** 2026-10-05
+- **Date de révision :** 2026-11-05 ([#280](https://github.com/Inprogress-Agency/widoo-app/issues/280)), ou plus tôt dès la publication d'une version de `node-forge` > 1.4.0 ou de `braces` > 3.0.3. Condition de retrait, alerte par alerte : la version corrigée est publiée et atteignable par les dépendances du dépôt (au besoin par une version d'`@expo/cli` ou de Tailwind qui l'accepte, ou par un `overrides` de pnpm) ; l'identifiant sort alors de `ignoreGhsas` et l'audit repasse sans lui.
 
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 
