@@ -1,6 +1,6 @@
 # Écrans
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-08 · **Tickets :** —
 
 Cette page est le miroir textuel des maquettes réalisées dans Claude Design. Chaque écran porte un identifiant stable (`E-xx` pour le mobile, `A-xx` pour l'admin web) utilisé dans les parcours utilisateurs, les tickets et les noms de routes. Quand une maquette change, cette page change, puis une entrée est ajoutée au [Design-Changelog](Design-Changelog).
 
@@ -63,7 +63,7 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 - **Aucun résultat :** message centré (icône carte et loupe dans un disque gris chaud), « Aucune zone ni parcours pour « {saisie} » », aide « Cherchez un quartier, un arrondissement, une station ou le nom d'un parcours. » Pas de bouton : on corrige la saisie.
 - **Zone choisie :** la sheet redescend au repos et la carte se recadre sur la zone (environ 3 km) ; seuls les parcours de la zone s'affichent, sans épingle. La zone s'affiche dans la pilule de l'accueil (détail dans E-01) et entre dans les recherches récentes.
 - **États (2026-09-23) :** les messages de la recherche sont des lignes discrètes sous le champ ou dans un groupe (icône 16 px et texte 13 px gris `#5F6B80`, lien bleu à droite, sans fond ; le bandeau gris de 40 px de l'accueil a été jugé trop gros ici).
-  - Hors connexion, champ vide : ligne « Hors connexion · recherche indisponible » (wifi barré) ; les recherches récentes et les parcours consultés restent affichés et utilisables (stockés sur le téléphone ; une zone récente ouvre l'accueil sur les résultats en cache ; retirer et « Tout effacer » marchent sans réseau). Au retour du réseau, la ligne disparaît.
+  - Hors connexion, champ vide : ligne « Hors connexion · recherche indisponible » (wifi barré) ; les recherches récentes et les parcours consultés restent affichés et utilisables (stockés sur le téléphone ; une zone récente ouvre l'accueil sur les parcours déjà chargés en cache, recadré sur l'emprise gardée, sans nouveau géocodage : le téléphone ne garde que le nom et l'emprise de la zone, jamais la réponse de Mapbox, D-081 ; retirer et « Tout effacer » marchent sans réseau). Au retour du réseau, la ligne disparaît.
   - Hors connexion, saisie : aucune requête ; la ligne reste, avec l'aide « Effacez la saisie pour retrouver vos recherches récentes et les parcours consultés, disponibles sans réseau. » Pas de recherche dans le cache. Si le réseau revient pendant la saisie, la recherche part avec le texte tapé.
   - Chargement : après le debounce, les résultats précédents restent affichés et un anneau bleu de 20 px remplace la croix d'effacement ; au premier caractère, les récentes restent jusqu'aux premiers résultats. Au-delà de 5 s sans réponse : état d'erreur.
   - Erreur partielle : zones (`/geocode`) et parcours sont deux requêtes lancées en parallèle et affichées indépendamment. Si les zones échouent, le groupe Zones garde son titre et affiche « Zones indisponibles pour le moment » (nuage barré) avec « Réessayer » (relance seulement les zones, zone tactile 44 px) ; les Parcours s'affichent normalement. Cas inverse : « Parcours indisponibles pour le moment » dans le groupe Parcours.

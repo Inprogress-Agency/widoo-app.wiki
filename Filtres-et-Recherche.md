@@ -1,6 +1,6 @@
 # Filtres et recherche
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #164
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-08 · **Tickets :** #164 #306
 
 Les filtres sont une mécanique centrale : ils transforment « Je veux faire quelque chose » en « Voilà les parcours réellement adaptés à ma situation ». Ils sont accessibles immédiatement depuis l'accueil (chips) et en version complète (E-03).
 
@@ -65,6 +65,8 @@ La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre l
 - Zones (`/geocode`) et parcours sont deux requêtes parallèles, affichées indépendamment : si l'une échoue, l'autre groupe s'affiche quand même (D-011). Délai de 5 s avant l'état d'erreur. Hors connexion, aucune requête : seules les recherches récentes et les parcours consultés, stockés sur le téléphone, restent disponibles.
 - Secondairement, les parcours dont le titre ou les tags correspondent (recherche `ILIKE` puis `pg_trgm` si besoin de tolérance).
 - La sélection d'une zone recentre la carte sur la zone (environ 3 km) et lance la recherche dans la zone ; la zone s'affiche dans la pilule de recherche et entre dans les recherches récentes (stockées sur le téléphone, 10 au plus).
+- **Recherches récentes, ce que garde le téléphone (D-081, [#306](https://github.com/Inprogress-Agency/widoo-app/issues/306)) :** pour chaque zone choisie, son nom et son emprise seulement, ce qu'il faut pour l'afficher et recadrer la carte ; jamais la réponse brute de Mapbox (ni liste de suggestions, ni contexte, ni identifiant Mapbox). Rouvrir une zone récente ne rappelle pas `/geocode` : la carte se recadre sur l'emprise gardée et l'accueil affiche les parcours de la zone, depuis l'API Widoo (`/routes/search`) ou, hors connexion, depuis le cache des parcours déjà chargés sur le téléphone. « Résultats en cache » désigne toujours ces parcours de Widoo, jamais un résultat de géocodage.
+- **Géocodage sans cache serveur (D-081, décision du 2026-10-08, prise par Paul Thiberville pour Ilan, [#306](https://github.com/Inprogress-Agency/widoo-app/issues/306)) :** au MVP, `/geocode` utilise les résultats temporaires de Mapbox, que ses conditions interdisent de conserver (« Temporary results are not allowed to be cached ») : l'API ne garde aucune réponse de géocodage, ni en mémoire ni en base, et répond `Cache-Control: no-store`. La charge reste bornée par le debounce de 300 ms de l'app et la limitation à 30 requêtes par minute et par IP sur `/geocode`. Raison : éviter une dépense prématurée, les résultats permanents exigeant une carte bancaire et une facturation à part chez Mapbox. Écarté pour l'instant : le géocodage permanent (`MAPBOX_GEOCODING_PERMANENT=true`), qui réactiverait le cache de 24 h déjà prêt dans le code. **Question ouverte**, à réévaluer avec le budget (volume de recherches mesuré, coût Mapbox du permanent) ; la recherche des stations (Search Box) ne fournit de toute façon que du temporaire.
 
 ## Recommandation « autour de moi »
 

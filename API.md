@@ -1,6 +1,6 @@
 # API
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-29 · **Tickets :** #164
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-08 · **Tickets :** #164 #306
 
 Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqué. Les schémas Zod dans `packages/shared` font foi ; cette page en est le résumé lisible.
 
@@ -23,7 +23,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/routes/search/count` | Même query, réponse `{ count }` pour le compteur des filtres. `breakdown=all_but_one` ajoute `without` : le nombre de parcours obtenu en retirant chaque filtre actif pris isolément, groupe par groupe et jamais valeur par valeur, pour les suggestions du zéro résultat de E-03 (D-010) |
 | GET | `/routes/:id` | Fiche complète (étapes, lieux, horaires du jour, `computed`, vérification, lieux signalés ; pour l'utilisateur connecté, `myReport` : date et statut de son signalement en cours, D-057). `?token=` pour un parcours privé. Parcours `access = premium` pour un appelant non abonné : étape 1 complète, étapes suivantes réduites à heure, catégorie, durée et trajet, sans lieu, coordonnées ni conseil, et pas de tracé (D-014). Parcours retiré : `410` avec la date du retrait |
 | GET | `/routes/:id/timeline` | Query `startsAt=` : timeline recalculée et conflits |
-| GET | `/geocode` | Query `q=`, proxy Mapbox Geocoding restreint FR, avec cache |
+| GET | `/geocode` | Query `q=`, proxy Mapbox (Geocoding et Search Box pour les stations), interrogé dans l'emprise de l'Île-de-France ; une zone n'est gardée que si chaque mot tapé commence un mot de son nom. **Sans cache** (résultats temporaires de Mapbox, qu'il est interdit de conserver) : `Cache-Control: no-store`. Limité à 30 requêtes par minute et par IP. Le géocodage permanent, qui permettrait un cache de 24 h, est écarté pour l'instant, question ouverte (D-081, voir [Recherche textuelle](Filtres-et-Recherche#recherche-textuelle)) |
 | GET | `/weather/today` | Query `city=paris` : `{ condition: 'rainy'|'sunny'|'neutral', label }` |
 | GET | `/config` | Taxonomies, libellés, seuils publics (dont ceux de la certification), questions d'anecdote actives (clé, libellé, ordre), versions de l'app par plateforme : `minVersion` (sous elle, E-20 bloque) et `recommendedVersion` (sous elle, E-20 propose la mise à jour, D-063) ; versions en vigueur des textes légaux (`legal.terms`, `legal.privacy`) |
 | GET | `/legal/:doc` | `doc` = `terms` ou `privacy`, `?locale=fr|en` : `{ version, updatedAt, title, summary?, sections: [{ title, body }] }` (D-063) ; l'app garde la dernière version reçue et en livre une copie pour le premier lancement ; même texte publié sur widoo.app |
