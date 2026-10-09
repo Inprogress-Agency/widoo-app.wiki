@@ -43,6 +43,8 @@ erDiagram
 | timezone | text | `Europe/Paris` |
 | is_active | boolean | seule Paris est active au MVP |
 
+Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/widoo-app/issues/340)) : `is_active` ne filtre plus rien ; une ville est créée automatiquement par géocodage inverse au premier lieu qui s'y trouve, et `places.city_id`, `routes.city_id` (ville de la première étape) sont remplis par l'API. La recherche se fait par zone, sans ville.
+
 ### users
 | Colonne | Type | Notes |
 |---|---|---|
@@ -271,6 +273,20 @@ Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux disti
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1, recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
+
+
+### Admin web (D-085)
+Ajouts du cadrage de l'[Admin-Web](Admin-Web) :
+- `admin_actions` : `actor_id`, `action`, `target_type`, `target_id`, `before` jsonb, `after` jsonb, `reason`, `created_at`. Journal immuable de toute écriture de l'admin (A-12) ; `moderation_actions` reste l'historique d'un parcours.
+- `users` : `suspended_at`, `suspension_reason` ; `plan_source` enum `store, gift` (Premium offert depuis A-06).
+- `routes.source` enum `user, team, ai` (brouillons de la pipeline IA, A-07).
+- `route_translations` : `status` enum `ok, failed, pending`, `edited_fields` jsonb, `edited_by`, `edited_at` (correction manuelle, perdue à la révision publiée suivante).
+- `affiliate_programs` : `name`, `network`, `commission_note`, `cookie_days`, `is_active`.
+- `places` : `partner_booking_url`, `partner_program_id` (lien partenaire de Widoo, affiché seulement sans lien du créateur, D-048).
+- `booking_clicks` : `step_id`, `user_id` (nullable), `link_origin` enum `creator, creator_affiliate, partner`, `created_at` ; écrit par `GET /go/:stepId`.
+- `b2b_clients` : `name`, `slug` unique, `type` enum `hotel, concierge, tourist_office, other`, `contact_name`, `contact_email`, `contact_phone`, `address`, `status` enum `prospect, active, suspended, ended`, `monthly_price_cents` (HT), `started_at`, `notes`.
+- `b2b_client_routes` : `client_id`, `route_id`, `position` (3 à 10 par partenaire).
+- `support_messages` : `reply_body`, `replied_by`, `replied_at` en plus de `handled_at`.
 
 ## Requête centrale : parcours dans une zone avec filtres
 

@@ -33,7 +33,7 @@ Google Maps répond « Qu'est-ce qu'il y a ici ? ». Widoo répond « Qu'est-ce 
 
 ## Ville de lancement
 
-Paris uniquement pour le MVP, afin d'atteindre une densité et une qualité de contenu suffisantes avant toute extension. Le modèle de données est multi-villes dès le départ ; seule l'offre de contenu est limitée à Paris.
+Révision du 2026-10-09 (D-085) : tout le monde peut créer des parcours dans sa ville, dès le lancement ; l'équipe concentre ses parcours et son marketing sur Paris pendant un test de 3 à 6 mois, puis ouvre d'autres villes (business model du 2026-09-30). Avant : Paris uniquement pour le MVP.
 
 ## Principe UX fondamental
 

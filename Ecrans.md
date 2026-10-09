@@ -507,17 +507,4 @@ Trois onglets : Accueil, Parcours, Profil. Bouton flottant Créer sur l'accueil.
 
 ## Admin web
 
-### A-01 — Connexion admin
-Connexion Google restreinte aux comptes ayant le rôle admin ou modérateur.
-
-### A-02 — File de modération
-Tableau des parcours en attente : titre, auteur, date, nombre d'étapes, score de cohérence, lieux non vérifiés, aperçu. Détail : fiche complète, carte, actions Publier, Demander des modifications, Refuser avec motif.
-
-### A-03 — Signalements
-Liste groupée par lieu : nombre de signalements, motifs, parcours concernés, historique des confirmations. Actions : marquer vérifié, corriger le lieu, fermer le lieu, rejeter.
-
-### A-04 — Lieux et parcours
-Recherche et édition de tout lieu ou parcours ; dépublication ; réassignation d'un parcours à l'équipe Widoo ; import CSV de lieux (équipe uniquement) ; sur la fiche d'un créateur, attribution ou retrait du badge Créateur certifié, qui l'emporte sur le calcul nocturne (D-023).
-
-### A-05 — Tableau de bord
-Compteurs : parcours publiés, en attente, signalements ouverts, utilisateurs inscrits, parcours programmés cette semaine. Les analyses détaillées restent dans l'outil d'analytics.
+> 🟡 Cadré le 2026-10-09 (D-085) : la spécification complète, les rôles et les treize écrans (A-01 à A-13) sont dans [Admin-Web](Admin-Web). Écrans de référence à dessiner : coque, A-01, A-02, A-05 ([#339](https://github.com/Inprogress-Agency/widoo-app/issues/339)) ; les autres suivent ces modèles, sans maquette (choix d'Ilan).

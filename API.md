@@ -95,7 +95,9 @@ Card de `/routes/search` (`RouteCard` dans `packages/shared`), telle que livrée
 | POST | `/places/:id/signals` | `{ kind: 'confirm'|'report', reason?, comment?, plannedRouteId }` ; `plannedRouteId` obligatoire depuis D-056 (plus de confirmation à distance) ; un second signal du même utilisateur sur le même lieu en moins de 7 jours répond 200 mais n'est pas compté (D-057) |
 | POST | `/routes/:id/reports` | `{ reason, stepId?, comment? }` (D-056) ; `stepId` pour `place_changed` ; un signalement par utilisateur et par parcours sur 7 jours glissants (409 sinon) ; 403 sur ses propres parcours ; envoyé en différé par l'app hors connexion |
 
-## Admin (rôle moderator ou admin)
+## Admin (rôles editor, moderator, admin)
+
+Rôle exigé par section : matrice de [Admin-Web › Rôles](Admin-Web#rôles). Toute écriture est journalisée dans `admin_actions` (D-085).
 
 | Méthode | Route | Description |
 |---|---|---|
@@ -114,6 +116,26 @@ Card de `/routes/search` (`RouteCard` dans `packages/shared`), telle que livrée
 | POST | `/admin/users/:id/certification` | `{ override: 'none'|'granted'|'revoked' }` : attribue ou retire le badge Créateur certifié, l'emporte sur le calcul (D-023) |
 | GET | `/admin/stats` | Compteurs du tableau de bord |
 | POST | `/admin/places/import` | CSV, rôle admin |
+| POST | `/admin/routes/:id/republish` | Republie un parcours dépublié |
+| POST | `/admin/routes/:id/reassign` | Réassigne à l'équipe Widoo |
+| GET | `/admin/ratings` | Avis avec commentaire, filtres note et parcours ; `POST /admin/ratings/:id/unhide` rétablit |
+| PATCH | `/admin/places/:id` | Édition d'un lieu, dont `partner_booking_url` et `partner_program_id` ; `POST /admin/places` crée un lieu |
+| GET | `/admin/users`, `/admin/users/:id` | Recherche et fiche (A-06) |
+| PATCH | `/admin/users/:id/role` | Rôle admin seulement ; jamais sur soi-même |
+| POST | `/admin/users/:id/suspend`, `/reactivate` | `{ reason }` ; un compte suspendu reçoit 403 `account_suspended` partout |
+| POST | `/admin/users/:id/gift` | `{ until? , routeId? }` : Premium offert jusqu'à une date ou un parcours offert, `plan_source = gift` |
+| GET | `/admin/users/:id/export` | Export RGPD, même contenu que celui de l'app |
+| DELETE | `/admin/users/:id` | Même règle que la suppression dans l'app |
+| POST, GET, PATCH, DELETE | `/admin/ai-drafts` | Génération, liste, éditeur assigné, suppression des brouillons IA (A-07, [#247](https://github.com/Inprogress-Agency/widoo-app/issues/247)) |
+| GET | `/admin/translations` | Traductions en échec ou corrigées ; `POST /:id/retry`, `PATCH /:id` (champ corrigé) |
+| GET, POST, PATCH | `/admin/affiliate-programs` | Programmes d'affiliation (A-09) |
+| GET | `/admin/bookable-steps` | Étapes réservables, origine du lien, clics sur 30 jours |
+| GET, POST, PATCH | `/admin/b2b-clients` | Partenaires B2B ; `PUT /:id/routes` : 3 à 10 parcours dans l'ordre (A-10) |
+| GET | `/admin/settings` | Réglages ; `PATCH /admin/settings/:key` (admin), validation par clé, effet sous une minute |
+| GET | `/admin/actions` | Journal (admin) |
+| GET | `/admin/support` | Messages « Nous écrire » ; `POST /:id/reply` (e-mail Brevo E-22), `POST /:id/handled` |
+
+Publics liés à l'admin : `GET /go/:stepId` enregistre un clic dans `booking_clicks` et redirige (302) vers le lien de réservation affiché (créateur d'abord, D-048) ; `GET /public/partners/:slug` sert la page partenaire B2B du site.
 
 ## Interne (jeton de service, Cloud Scheduler)
 

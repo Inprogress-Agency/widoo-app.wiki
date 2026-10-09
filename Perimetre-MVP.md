@@ -8,7 +8,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 | Sujet | Décision |
 |---|---|
-| Ville | Paris uniquement ; modèle de données multi-villes |
+| Ville | Création de parcours ouverte partout : la ville est déduite de la position (décision d'Ilan du 2026-10-09, D-085, [#340](https://github.com/Inprogress-Agency/widoo-app/issues/340)) ; marketing et parcours de l'équipe concentrés sur Paris pendant le test de 3 à 6 mois, puis d'autres villes |
 | Création de parcours | Dans le MVP, via l'app mobile, par les utilisateurs et par l'équipe Widoo. Création libre, publication publique soumise à modération |
 | Cohérence des parcours | Calculée par l'app (distances, temps, durée, budget), pas saisie par le créateur |
 | Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Pendant le parcours en cours, « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape ; aucun lien pour tout le parcours (D-032, voir [Orchestration](Orchestration)) |
@@ -61,7 +61,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 - Éditeur mobile : titre, description, photos, ambiance, public, étapes (recherche d'un lieu ou création d'un lieu), durée par étape, budget par étape.
 - Calcul automatique de la cohérence avec avertissements bloquants ou non.
 - Statuts : brouillon → privé (utilisable par son auteur) → en attente de modération → publié / refusé.
-- Dashboard admin web : file de modération, édition des parcours et des lieux, signalements, statistiques de base.
+- Admin web : modération, signalements et avis, lieux et parcours, utilisateurs, brouillons IA, traductions, affiliation, partenaires B2B, réglages, journal, support ([Admin-Web](Admin-Web), D-085).
 
 ### Vérification communautaire
 - Pendant le Go, à chaque étape, après « J'y suis » : « Tout allait bien ici ? » avec confirmation en un tap ou signalement (fermé, horaires faux, adresse fausse, autre) ; récapitulatif en fin de parcours.

@@ -123,14 +123,13 @@ N'importe quel utilisateur crée un parcours cohérent ; la communauté maintien
 
 Publier et maintenir sans toucher à la base.
 
-### Epic — Admin et modération
+### Epic — Admin et modération ([#5](https://github.com/Inprogress-Agency/widoo-app/issues/5), spécification [Admin-Web](Admin-Web), D-085)
 
-- Créer l'app admin : socle React/Vite et connexion (A-01)
-- Construire la file de modération et ses endpoints (A-02)
-- Construire la gestion des signalements (A-03)
-- Construire l'édition des lieux et parcours, l'import CSV et le tableau de bord (A-04, A-05)
-- Planifier le recalcul nocturne et le passage en needs_fix
-- Recalcul nocturne du badge Créateur certifié et attribution ou retrait manuel par l'équipe (A-04) — attend la maquette
+- Écrans de référence de l'admin (#339)
+- Socle Next.js, coque, connexion, rôles et journal (A-01, #52)
+- File de modération (A-02, #53), signalements et avis (A-03, #54), lieux, parcours, import et tableau de bord (A-04, A-05, #55)
+- Utilisateurs et rôles (A-06, #341), brouillons IA (A-07, #342), traductions (A-08, #343), affiliation et clics (A-09, #344, #345), partenaires B2B (A-10, #346, page du site #347), réglages et journal (A-11, A-12, #348), support (A-13, #349)
+- Recalcul nocturne et needs_fix (#56), badge Créateur certifié (#127)
 
 ## v1.0 — Lancement Paris (cible 12/12)
 

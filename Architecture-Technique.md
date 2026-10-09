@@ -25,7 +25,7 @@
 | Abonnements | RevenueCat (`react-native-purchases`) | Achats intégrés Apple et Google, reçus, renouvellements, restauration, webhooks vers l'API ; gratuit sous 2 500 $ de revenus mensuels |
 | Analytics | PostHog (cloud UE) | Événements produit, funnels, feature flags |
 | Crash | Sentry | Mobile et API |
-| Admin web | React + Vite, même monorepo, même API | Modération et gestion |
+| Admin web | Next.js (App Router), Tailwind, shadcn/ui thémé depuis `tokens.json`, même monorepo, même API, rendu des données côté client derrière connexion ; Cloud Run (choix d'Ilan du 2026-10-09, D-085, comme le site) | Modération et gestion, voir [Admin-Web](Admin-Web) |
 | Monorepo | pnpm workspaces + Turborepo | Types et schémas partagés |
 | CI | GitHub Actions | Lint, types, tests, build ; EAS pour les binaires |
 
@@ -38,7 +38,7 @@ widoo-app/
   apps/
     mobile/          Expo, expo-router
     api/             Fastify, Drizzle, orchestration
-    admin/           React + Vite
+    admin/           Next.js (App Router), Tailwind, shadcn/ui
   packages/
     shared/          schémas Zod, types, énumérations, libellés FR, constantes
     orchestration/   moteur de cohérence, pur, testé sans BDD
