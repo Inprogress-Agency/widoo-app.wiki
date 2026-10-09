@@ -1,6 +1,6 @@
 # Admin web
 
-> **Statut :** 🟡 Cadré, écrans de référence à dessiner · **Màj :** 2026-10-09 · **Décision :** D-085 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
+> **Statut :** 🟢 Cadré, écrans de référence validés · **Màj :** 2026-10-09 · **Décisions :** D-085, D-086 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
 
 L'admin web est l'outil interne de l'équipe Widoo : publier, modérer et maintenir le catalogue, gérer les utilisateurs, les partenaires et les réglages, sans jamais toucher à la base. Il remplace le résumé A-01 à A-05 de [Ecrans](Ecrans#admin-web).
 
@@ -11,7 +11,7 @@ L'admin web est l'outil interne de l'équipe Widoo : publier, modérer et mainte
 - **Sécurité :** l'API vérifie le rôle à chaque appel `/admin/*` ; l'admin ne fait que cacher ce que le rôle ne permet pas. Connexion Google (Firebase Auth) et e-mail par lien, refusée à un compte sans rôle d'équipe ou suspendu. Session expirée : retour à A-01 en gardant l'adresse demandée.
 - **Journal :** toute action qui écrit est enregistrée dans `admin_actions` (A-12), avec son auteur, sa cible, l'état avant et après, et le motif.
 - **Écran :** ordinateur d'abord (1280 px et plus), utilisable à 1024 px ; pas de version téléphone. Français seul. Accessibilité AA : contrastes, navigation au clavier, focus visible, libellés.
-- **Design (choix d'Ilan) :** specs détaillées ici ; quelques écrans de référence dessinés pour fixer la DA ([#339](https://github.com/Inprogress-Agency/widoo-app/issues/339)) : la coque (navigation, en-tête), une liste avec filtres (A-02), un détail avec actions (A-02), le tableau de bord (A-05). Les autres écrans suivent ces modèles.
+- **Design (choix d'Ilan) :** specs détaillées ici ; écrans de référence validés le 2026-10-09 ([#339](https://github.com/Inprogress-Agency/widoo-app/issues/339), D-086) : coque, A-01, A-02, A-05, modèles (tableau, panneau de détail, confirmation avec motif, toast) et thème shadcn, décrits dans Ecrans › [Admin web](Ecrans#admin-web), sur le canevas [Widoo — Admin](https://claude.ai/artifact/8HwcNyXD5QnewkbxUYsnrZ). Les autres écrans suivent ces modèles.
 
 ## Rôles
 
