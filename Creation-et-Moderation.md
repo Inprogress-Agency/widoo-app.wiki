@@ -59,13 +59,24 @@ Un parcours est publié s'il respecte les règles bloquantes de l'orchestration 
 5. Aucun contenu promotionnel déguisé, aucune coordonnée personnelle. Les liens affiliés du créateur sont autorisés s'il les déclare (case « C'est un lien affilié ») : ils s'affichent « Lien affilié » près de « Réserver » et sont contrôlés en modération (D-048).
 6. Aucun contenu illicite, dangereux, discriminatoire ; aucun lieu privé ou interdit d'accès.
 
-Les motifs de refus sont codifiés (`not_a_route`, `place_invalid`, `description_insufficient`, `photos_invalid`, `promotional`, `policy_violation`, `duplicate`) et accompagnés d'un message libre au créateur.
+Les motifs de refus sont codifiés et accompagnés d'un message libre au créateur. Libellés communs à l'app (E-08, pastille « Refusé ») et à l'admin (A-02), D-087 :
+
+| Code | Français | Anglais |
+| --- | --- | --- |
+| `not_a_route` | Pas un vrai parcours | Not a real route |
+| `place_invalid` | Lieu invalide | Invalid place |
+| `description_insufficient` | Description insuffisante | Description too thin |
+| `photos_invalid` | Photos non conformes | Photos not allowed |
+| `promotional` | Contenu promotionnel | Promotional content |
+| `policy_violation` | Contenu interdit | Prohibited content |
+| `duplicate` | Doublon | Duplicate |
 
 ## File de modération (A-02)
 
 - Tri par ancienneté de soumission ; objectif de traitement sous 72 h, affiché au créateur.
 - Aperçu complet, carte, avertissements d'orchestration, lieux non vérifiés, historique de l'auteur (parcours publiés, refus).
-- Actions : Publier ; Demander des modifications (message) ; Refuser (motif codifié + message) ; Éditer directement (réservé aux parcours de l'équipe, ou avec accord de l'auteur pour une correction mineure d'horaires ou d'adresse).
+- Actions : Publier ; Demander des modifications (message) ; Refuser (motif codifié + message). Pas d'édition d'un parcours dans l'admin (D-087) : l'auteur corrige après « Demander des modifications » ; les parcours de l'équipe se corrigent dans l'éditeur de l'app ; une erreur d'horaires ou d'adresse se corrige sur le lieu (A-04), qui est une donnée partagée.
+- Deux modérateurs sur le même parcours : la seconde décision reçoit 409 `already_decided`, l'écran affiche la décision prise et passe au suivant.
 - Chaque action est journalisée (qui, quand, quoi, motif).
 
 ## Vérification communautaire (à la Waze)
@@ -115,7 +126,7 @@ Nombre de lieux distincts qu'un utilisateur a confirmés sur place (E-07) ou apr
 - Seul un Go terminé ou clos avec au moins la moitié des étapes faites permet de noter : pas d'avis sans sortie. Une étape passée (« Passer cette étape ») ne compte pas comme faite mais n'empêche pas de noter ; un parcours arrêté ne se note pas (D-033).
 - Moyenne et nombre d'avis dénormalisés dans `routes.stats`, recalculés à chaque note. Affichage à partir de 1 avis, moyenne bayésienne pour la recommandation.
 - Les commentaires sont visibles sur la fiche (les 5 derniers, puis « voir tout »), signalables, et masquables par un modérateur. Le créateur ne répond pas au MVP.
-- Un parcours dont la moyenne passe sous 2,5 avec au moins 5 avis entre dans la file de modération pour relecture.
+- Un parcours dont la moyenne passe sous 2,5 avec au moins 5 avis entre dans A-03 › Parcours pour relecture (décision d'Ilan du 2026-10-09, D-086), pas dans la file A-02 : signalement automatique `low_rating`, sans signaleur ; actions Garder (le signalement est clos, il ne se rouvre qu'avec 5 nouveaux avis), Demander des modifications à l'auteur, Dépublier.
 
 ## Notifications au créateur
 

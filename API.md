@@ -97,22 +97,24 @@ Card de `/routes/search` (`RouteCard` dans `packages/shared`), telle que livrée
 
 ## Admin (rôles editor, moderator, admin)
 
-Rôle exigé par section : matrice de [Admin-Web › Rôles](Admin-Web#rôles). Toute écriture est journalisée dans `admin_actions` (D-085).
+Rôle exigé par section : matrice de [Admin-Web › Rôles](Admin-Web#rôles). Toute écriture est journalisée dans `admin_actions` (D-085). Jeton sans second facteur : 403 `mfa_required` (D-087). Une décision sur un parcours ou un signalement déjà tranché par un autre membre de l'équipe : 409 `already_decided` avec la décision prise.
 
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/admin/moderation` | File `pending` et `changes_requested` |
+| GET | `/admin/routes/:id` | Fiche de modération (A-02) : parcours tel qu'il sera publié, avertissements de cohérence, différence avec la version publiée pour une révision, chiffres et historique de l'auteur, historique du parcours, position dans la file (« 1 sur 14 ») |
+| GET | `/admin/counters` | Compteurs légers de la navigation (modération et ancienneté maximale, signalements, support, brouillons IA, traductions en échec), filtrés par rôle |
 | POST | `/admin/routes/:id/publish` | |
 | POST | `/admin/routes/:id/request-changes` | `{ message }` |
 | POST | `/admin/routes/:id/reject` | `{ reasonCode, message }` |
-| POST | `/admin/routes/:id/unpublish` | |
+| POST | `/admin/routes/:id/unpublish` | `{ reasonCode, message }` |
 | GET | `/admin/signals` | Groupés par lieu |
 | POST | `/admin/places/:id/verify` | Remet `verified`, purge les signaux ouverts |
-| POST | `/admin/places/:id/close` | Passe `closed`, parcours concernés en `needs_fix` |
-| POST | `/admin/signals/:id/reject` | |
+| POST | `/admin/places/:id/close` | `{ reason }` ; passe `closed`, parcours concernés en `needs_fix` |
+| POST | `/admin/signals/:id/reject` | `{ reason }` |
 | GET | `/admin/reports` | Signalements de parcours ouverts, avec l'étape pour `place_changed` (D-056) |
 | POST | `/admin/reports/:id/resolve` | `{ outcome: 'accepted'|'rejected', note? }` ; `accepted` envoie le retour au signaleur (`report_resolved`) |
-| POST | `/admin/ratings/:id/hide` | Masque un commentaire |
+| POST | `/admin/ratings/:id/hide` | `{ reason }` ; masque un commentaire |
 | POST | `/admin/users/:id/certification` | `{ override: 'none'|'granted'|'revoked' }` : attribue ou retire le badge Créateur certifié, l'emporte sur le calcul (D-023) |
 | GET | `/admin/stats` | Compteurs du tableau de bord |
 | POST | `/admin/places/import` | CSV, rôle admin |

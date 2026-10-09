@@ -262,6 +262,8 @@ Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 
 Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux distincts des `place_signals` `confirm` de l'utilisateur), pas de colonne.
 
+Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement (sans signaleur, `reporter_id` nul) quand un parcours publié passe sous 2,5 de moyenne avec au moins 5 avis ; un seul ouvert par parcours, rouvert seulement après 5 nouveaux avis.
+
 ### moderation_actions
 `route_id`, `actor_id`, `action` (`publish, request_changes, reject, unpublish, edit`), `reason_code`, `message`, `created_at`. Journal immuable.
 
