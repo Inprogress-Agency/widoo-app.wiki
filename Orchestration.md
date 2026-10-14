@@ -1,6 +1,6 @@
 # Orchestration
 
-> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-09-25 · **Tickets :** #34 #35 #36 #40 #42 #56
+> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-10-14 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378
 
 L'orchestration est le moteur qui rend un parcours cohérent sans effort du créateur ni de l'utilisateur. Elle vit côté API, dans un module isolé (`packages/orchestration`), testable sans base de données. Elle est appelée à la création, à chaque modification d'étape, à la programmation (recalcul avec une date) et périodiquement pour les parcours publiés (horaires et fermetures).
 
@@ -17,9 +17,15 @@ L'orchestration est le moteur qui rend un parcours cohérent sans effort du cré
 ### Transitions
 Pour chaque paire d'étapes consécutives : distance et durée de trajet selon le mode choisi pour ce trajet.
 
-- À pied et vélo : Mapbox Directions (profil `walking` / `cycling`). Réponse mise en cache par paire de coordonnées arrondies à 5 décimales et par profil, pour la durée de stockage que permettent les CGU de Mapbox, à vérifier ; à défaut, 30 jours. Le cache est invalidé si un lieu est déplacé.
-- Métro et voiture : au MVP, estimation par distance à vol d'oiseau avec un coefficient (métro : 1,4 × distance à 20 km/h plus 8 min ; voiture : Mapbox Directions `driving`). Le transport en commun précis est hors MVP.
-- Repli en cas d'indisponibilité de l'API : distance à vol d'oiseau × 1,3 à 4,5 km/h, marqué `estimated = true`.
+- **Enregistré : nos estimations, jamais une réponse de Mapbox Directions** (D-088), dont les conditions interdisent de conserver les résultats. Distance à vol d'oiseau multipliée par un coefficient, à une vitesse par mode :
+  - à pied : × 1,3 à 4,5 km/h ;
+  - métro : × 1,4 à 20 km/h, plus 8 min ; le transport en commun précis est hors MVP ;
+  - vélo : × 1,3 à 15 km/h (à confirmer) ;
+  - voiture : comme le métro, × 1,4 à 20 km/h plus 8 min (à confirmer).
+
+  Ces estimations alimentent tout ce qui est enregistré ou calculé sans qu'une personne regarde : `steps.transition`, agrégats, filtres et avertissements de `computed`, recherche, cards, règles de cohérence, recalcul de nuit.
+- **Exact, à l'ouverture d'un parcours** : à pied, à vélo et en voiture, l'API demande à Mapbox Directions (profils `walking`, `cycling`, `driving`) les distances, durées et tracés dans les rues de la fiche, pour cette réponse seulement : rien n'est enregistré ni mis en cache (`direction_cache` reste vide). Si Mapbox ne répond pas, la fiche montre l'estimation, marquée `estimated = true`, sans tracé.
+- Mapbox Directions n'est appelé qu'en réponse à l'action d'une personne (ouvrir un parcours, le créer ou le modifier), jamais par une tâche planifiée.
 
 ### Agrégats
 - Distance totale, temps de trajet total, temps de marche total (transitions à pied uniquement).
@@ -67,14 +73,15 @@ Le score de cohérence affiché en modération est le nombre d'avertissements re
 
 ## Ce que voit l'utilisateur final
 
-- Fiche : durée, budget, distance, marche, effort, nombre d'étapes, transport, et pour chaque transition « 8 min à pied · 600 m ».
+- Fiche : durée, budget, distance, marche, effort, nombre d'étapes, transport, et pour chaque transition « 8 min à pied · 600 m », exacte à l'ouverture du parcours, estimée si Mapbox ne répond pas (D-088).
+- Cards et recherche : durées estimées (D-088), qui peuvent différer de quelques minutes de celles de la fiche. À confirmer : arrondi de la durée affichée sur les cards.
 - Timeline suggérée avec les horaires d'ouverture du jour, avertissement si un lieu est fermé à l'heure prévue.
 - Programmation : la même timeline recalculée pour la date choisie, plus la checklist des réservations.
 - Go : plus de lien Google Maps unique pour tout le parcours. Depuis le parcours en cours (E-07), « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape (D-029).
 
 ## Recalcul périodique
 
-Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé ou dont un lieu ou une étape éphémère a passé sa date de fin (règles `ended_place` et `ended_step` : le lieu éphémère sort de Widoo, le parcours passe « à corriger », l'auteur est prévenu ; programmer après la date le signale dans E-06, D-050) ; (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification.
+Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé ou dont un lieu ou une étape éphémère a passé sa date de fin (règles `ended_place` et `ended_step` : le lieu éphémère sort de Widoo, le parcours passe « à corriger », l'auteur est prévenu ; programmer après la date le signale dans E-06, D-050) ; (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification. Ce recalcul n'appelle jamais Mapbox Directions : il n'utilise que nos estimations (D-088).
 
 ## Hors MVP
 

@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #164
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -129,7 +129,7 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | tips_hidden | text[] | clés des suggestions « À prévoir » désactivées par le créateur (D-050) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
-| computed | jsonb | résultat d'orchestration : durée, budget (`budget_per_person_eur`, somme exacte des coûts par personne, sans fourchette, D-032), distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
+| computed | jsonb | résultat d'orchestration, sur nos estimations de trajet (D-088) : durée, budget (`budget_per_person_eur`, somme exacte des coûts par personne, sans fourchette, D-032), distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
 | duration_bucket | enum | dérivé, indexé |
 | budget_bucket | enum | dérivé, indexé |
 | published_at | timestamptz | |
@@ -162,12 +162,15 @@ Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur
 | booking_url | text | |
 | booking_provider | enum `restaurant, ticketing, activity, other` | |
 | transition_note | text | « Passer par la rue des Rosiers » ; « Le chemin de {prénom} » dans E-07, facultatif |
-| transition | jsonb | distance_m, duration_min, mode, estimated ; `mode` choisi par le créateur pour chaque trajet, proposé selon la distance (à pied jusqu'à 1,5 km, métro au-delà), modifiable (D-048) |
+| transition | jsonb | estimation, jamais une réponse de Mapbox (D-088) : distance_m, duration_min, mode, estimated ; `mode` choisi par le créateur pour chaque trajet, proposé selon la distance (à pied jusqu'à 1,5 km, métro au-delà), modifiable (D-048) |
 | booking_note | text | précision de réservation, 80 caractères (D-048) |
 | booking_is_affiliate | boolean | case « C'est un lien affilié » ; affiche « Lien affilié » près de « Réserver » (D-048) |
 | ends_on | date | étape éphémère, facultative (D-050) |
 
 Unique `(route_id, position)`.
+
+### direction_cache (désactivée, D-088)
+`profile`, `from_lat_e5`, `from_lng_e5`, `to_lat_e5`, `to_lng_e5`, `distance_m`, `duration_s`, `geometry`, `created_at`, `expires_at`. Cache des réponses de Mapbox Directions livré par #34, **vide** : `MAPBOX_DIRECTIONS_CACHE_DAYS` vaut 0, car les conditions de Mapbox interdisent de conserver ces résultats. Il ne s'active qu'avec un accord écrit de Mapbox (option écartée pour l'instant, D-088).
 
 ### media
 | Colonne | Type | Notes |
