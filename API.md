@@ -1,6 +1,6 @@
 # API
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #306 #378 #383 #393
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #306 #378 #383 #393 #397
 
 Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqué. Les schémas Zod dans `packages/shared` font foi ; cette page en est le résumé lisible.
 
@@ -164,6 +164,7 @@ Pour Ilan. Chaque question porte la recommandation, puis ce qu'elle écarte.
 
 | Méthode | Route | Description |
 |---|---|---|
+| POST | `/auth/email-link` | Sans jeton (D-090, [#397](https://github.com/Inprogress-Agency/widoo-app/issues/397), v0.4) : `{ email, language }`, `language` valant `fr` ou `en` ; l'API génère le lien de connexion par l'Admin SDK Firebase (`generateSignInWithEmailLink`, adresse de retour et réglages du lien fixés par l'API, jamais par l'app) et l'envoie par Brevo au modèle « Connexion » de E-22, dans la langue demandée. 202 sans corps, identique que l'adresse ait un compte ou non ; 422 `validation_error` ; 429 `rate_limited` moins de 30 s après l'envoi précédent à la même adresse, au-delà de 5 envois par heure pour l'adresse ou de 30 par heure pour l'IP. Ni l'adresse ni le lien dans les journaux. Jusqu'à la v0.4, l'app demande le lien à Firebase directement |
 | GET | `/me` | Profil complet (bio, quartier, anecdotes, à la une), rôle, plan, préférences, `canCreateRoute` (faux pour un compte gratuit qui a déjà son parcours), certification (critères avec valeur, seuil et état). Plus de compteurs du mois (D-023) |
 | PATCH | `/me` | Prénom ou pseudo, avatar, bio (150 caractères), quartier (facultatif), `isPublic`, `locale` (`fr`, `en`, ou `null` pour la langue du téléphone, D-062), `notificationPrefs` (`{ reminders, nextDay, myRoutes }`, booléens, D-062), `anecdotes` (liste ordonnée `[{ questionKey, answer }]`, 3 au plus, question unique, réponse de 150 caractères) et `featuredRouteIds` (3 au plus, parcours publiés de l'appelant), enregistrés en une transaction par « Enregistrer » de Modifier le profil ; 422 `validation_error` sinon |
 | POST | `/webhooks/revenuecat` | Webhook signé : met à jour `plan` et `plan_expires_at` |

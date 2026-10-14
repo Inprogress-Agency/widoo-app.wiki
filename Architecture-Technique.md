@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #125 #135 #162
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #125 #135 #162 #397
 
 ## Choix et justifications
 
@@ -19,7 +19,7 @@
 | Hébergement API | Cloud Run (europe-west9, Paris) | Sans état, scale à zéro puis horizontal, VPC vers Cloud SQL |
 | Tâches planifiées | Cloud Scheduler → endpoints internes protégés | Recalcul nocturne, rappels de parcours, statuts `stale` |
 | Traduction | Modèle de langage via Vertex AI (projet GCP, région UE) | Traduction des parcours et des avis à la publication (`route_translations`) ; modèle choisi sur un test de 3 parcours (Gemini ou Claude selon disponibilité en UE) ; même contrat et même facture que GCP (décision d'Ilan du 2026-09-28) |
-| E-mails | Brevo (UE) | E-mails transactionnels en français et en anglais : lien de connexion envoyé par l'API (lien Firebase généré par l'Admin SDK, modèle Widoo), confirmation de changement d'adresse, réponses du support ; offre gratuite au lancement (décision d'Ilan du 2026-09-28) |
+| E-mails | Brevo (UE) | E-mails transactionnels en français et en anglais : lien de connexion envoyé par l'API (lien Firebase généré par l'Admin SDK, modèle Widoo), confirmation de changement d'adresse, réponses du support ; offre gratuite au lancement (décision d'Ilan du 2026-09-28). Lien de connexion par Brevo à partir de la v0.4 ; d'ici là, l'e-mail standard de Firebase, pour les tests de l'équipe (décision d'Ilan du 2026-10-14, D-090) |
 | Site web | Next.js (`apps/web` du monorepo) sur Cloud Run (europe-west9), détail dans [Site-Web](Site-Web) | Landing et pages de lien `/r/:id` (E-21) : rendu serveur pour l'aperçu des liens (Open Graph), React et types partagés avec l'API ; liens universels et App Links sur le même domaine ; mesure des clics vers les stores sans cookie, donc sans bannière de consentement (décision d'Ilan du 2026-09-28) |
 | Météo | Open-Meteo | Gratuit, sans clé, cache 30 min |
 | Abonnements | RevenueCat (`react-native-purchases`) | Achats intégrés Apple et Google, reçus, renouvellements, restauration, webhooks vers l'API ; gratuit sous 2 500 $ de revenus mensuels |
