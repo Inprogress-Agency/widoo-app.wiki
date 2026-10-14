@@ -1,6 +1,6 @@
 # API
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #306 #378 #393
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #306 #378 #383 #393
 
 Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqué. Les schémas Zod dans `packages/shared` font foi ; cette page en est le résumé lisible.
 
@@ -9,6 +9,9 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 - Pagination par curseur : `?cursor=&limit=` (max 50), réponse `{ items, nextCursor }`.
 - Listes dans la query : clé répétée, avec ou sans crochets (`moods[]=food&moods[]=culture` ou `moods=food&moods=culture`) ; les deux notations se mélangent et les doublons sont retirés. Toute autre notation (`moods[0]=`) est une clé inconnue. Les queries sont strictes : une clé inconnue (`mood=`, `moods[0]=`) ou une valeur hors taxonomie (`budgets[]=premium`) répond 400 `validation_error`, avec `details.issues` ; jamais un résultat non filtré (#25, D-066). Règle du code HTTP de `validation_error` (D-071, [#221](https://github.com/Inprogress-Agency/widoo-app/issues/221)) : 400 pour une query invalide (GET), 422 pour un corps invalide (POST, PATCH, PUT).
 - Erreurs : `{ code, message, details? }`, codes HTTP standards. Codes métier stables : `validation_error`, `unauthorized`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `coherence_blocked`, `link_expired` (en 410 : lien de confirmation expiré, déjà utilisé ou annulé, D-062), `premium_required` (en 402, avec `details.reason` pour alimenter E-17 : `premium_route` ou `create_limit`, et `details.limit` pour la création ; D-023) ; brouillon #393, à valider : `route_removed` (en 410 : parcours retiré, avec `details.removedAt` et `details.near`, voir [Fiche parcours](#fiche-parcours-brouillon-393)).
+
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `premium_required` ne garde que `premium_route` (`create_limit` et `details.limit` de la création retirés) ; `rate_limited` porte `details.reason` (`pending_routes`) et `details.limit` pour la limite de relecture (D-073).
+
 - Dates ISO 8601 UTC ; coordonnées `{ lat, lng }`.
 - Toutes les lectures publiques sont cachables (`Cache-Control` court, ETag), pour l'appelant anonyme.
 - Authentification facultative (D-075) : une route publique dont la réponse dépend du droit de l'appelant (aujourd'hui `/routes/search`) accepte un jeton Firebase sans l'exiger. Sans en-tête `Authorization`, réponse anonyme, `Cache-Control: public`. Avec un en-tête `Authorization`, réponse `Cache-Control: private` et `Vary: Authorization`, jamais servie à un autre appelant. Un jeton présent mais invalide ou expiré répond 401 `unauthorized`, comme sur une route authentifiée : l'API ne retombe pas en silence sur la réponse anonyme, pour que l'app rafraîchisse son jeton et réessaie.
@@ -171,6 +174,8 @@ Pour Ilan. Chaque question porte la recommandation, puis ce qu'elle écarte.
 | GET | `/me/export` | Export de vos données (E-19 › Confidentialité, D-063) : un JSON (profil, anecdotes, à la une, favoris, sorties programmées et passées, notes, parcours créés avec leurs étapes et les liens de leurs photos, préférences), `Content-Disposition: attachment; filename=widoo-donnees-AAAA-MM-JJ.json` ; préparé à la demande, non conservé ; 429 `rate_limited` au-delà de quelques demandes par heure |
 | DELETE | `/me/email` | Annule le changement en attente (« Annuler » de E-19) ; le lien déjà envoyé ne marche plus |
 
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `canCreateRoute` est retiré de `GET /me`, sans remplaçant (jamais codé) : la création n'a plus de limite, la seule limite se dit à la soumission.
+
 ## Favoris et programmation (auth)
 
 | Méthode | Route | Description |
@@ -196,6 +201,8 @@ Pour Ilan. Chaque question porte la recommandation, puis ce qu'elle écarte.
 | POST | `/routes/:id/status` | `private`, `draft`, `unpublished` par l'auteur |
 | POST | `/media/upload-url` | `{ ownerType, ownerId, contentType }` → URL signée et `mediaId` |
 | DELETE | `/media/:id` | |
+
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `POST /routes/:id/submit` documente aussi la 429 `rate_limited` (`details: { reason: 'pending_routes', limit }`) déjà codée (#66, #48) : au-delà de `settings.max_pending_routes` (3) parcours en relecture, une révision en attente comptant pour un, compte `editor` non limité (à confirmer, question 4).
 
 ## Lieux (auth)
 

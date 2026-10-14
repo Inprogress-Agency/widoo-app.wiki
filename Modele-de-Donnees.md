@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #383
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -278,6 +278,8 @@ Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement 
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3, création gratuite `free.max_routes` 1, recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
+
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `free.max_routes` sort de la liste (création gratuite et sans limite depuis D-073, clé lue par aucun code) ; la seule limite, `max_pending_routes`, porte sur la soumission.
 
 
 ### Admin web (D-085)

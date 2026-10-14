@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** #165
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #165 #383 #415
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -63,6 +63,8 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `purchase_failed` / `purchase_pending` / `purchase_restored` | `plan` (`monthly`, `annual`), `trial` ; `purchase_failed` : `reason` (erreur du store, hors annulation par l'utilisateur) ; `purchase_restored` : `found` (booléen) (D-045) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
 
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `paywall_shown.reason` ne garde que `premium_route` et `premium_card`, et la source `create` sort aussi (question 3) : depuis D-073, aucun paywall ne s'ouvre plus depuis la création. Retrait côté code : [#415](https://github.com/Inprogress-Agency/widoo-app/issues/415).
+
 ### Création et qualité
 | Événement | Propriétés | Hypothèse |
 |---|---|---|
@@ -85,6 +87,8 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 - Fraîcheur : part des lieux `verified` parmi ceux utilisés par des parcours publiés ; objectif 80 %.
 - Notation : part des Go terminés qui donnent une note ; objectif 60 %.
 - Freemium : part des utilisateurs actifs qui rencontrent un parcours Premium ou la limite de création dans le mois, conversion paywall → achat par raison, churn mensuel.
+
+> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, le KPI Freemium ne compte plus « la limite de création ».
 
 ## Tableaux PostHog à créer
 
