@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #164 #383 #393 #413
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** #164 #383 #393 #413 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -56,7 +56,9 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | role | enum `user, editor, moderator, admin` | |
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
 | plan_expires_at | timestamptz | |
-| revenuecat_app_user_id | text | |
+| revenuecat_app_user_id | text | identifiant RevenueCat du compte : son `firebase_uid`, compte anonyme compris (D-099) |
+| is_anonymous | boolean | défaut `false` ; `true` pour un compte anonyme Firebase, créé par l'app avant la première opération du store faite sans compte (D-099), lu dans le jeton (fournisseur `anonymous`) ; repasse à `false` quand une identité Apple, Google ou e-mail est liée au compte |
+| merged_into_id | uuid | nullable (D-099) : compte connecté dans lequel un compte anonyme a été fusionné (`POST /me/merge-anonymous`) ; un événement RevenueCat qui nomme encore le compte anonyme s'applique à ce compte |
 | is_public | boolean | profil public de créateur visible, défaut `true` ; interrupteur « Profil public » des Réglages (D-025) |
 | bio | text | 150 caractères au plus, facultative, affichée sur le profil (D-023) |
 | neighborhood | text | quartier affiché sur le profil (« Paris 11e »), facultatif |
@@ -275,23 +277,9 @@ Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement 
 `user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056).
 
 ### route_unlocks
-Déblocage définitif d'un parcours Premium, acheté à l'unité (décision d'Ilan du 2026-09-28) ou offert par l'équipe depuis A-06. Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
+Déblocage définitif d'un parcours Premium, acheté à l'unité (décision d'Ilan du 2026-09-28) ou offert par l'équipe depuis A-06 : `user_id`, `route_id`, `store_transaction_id` (unique : une ligne par achat, un webhook reçu deux fois n'écrit rien de plus ; nul pour un parcours offert), `source` (`store`, `gift` : offert depuis A-06, sans le store, PR [#499](https://github.com/Inprogress-Agency/widoo-app/pull/499)), `created_at`. Clé (`user_id`, `route_id`). Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
 
-| Colonne | Type | Notes |
-|---|---|---|
-| id | uuid | clé primaire (D-096) : `user_id` pouvant être nul, il ne fait plus partie de la clé |
-| user_id | uuid | nullable (D-096) : nul pour un achat fait sans compte, jusqu'au rattachement ; toujours rempli pour un parcours offert |
-| revenuecat_app_user_id | text | nullable (D-096) : identifiant RevenueCat de l'acheteur au moment de l'achat, écrit par le webhook (pour un achat sans compte, l'identifiant anonyme de l'appareil, `$RCAnonymousID:…`) ; gardé après le rattachement ; nul pour un parcours offert |
-| route_id | uuid | |
-| store_transaction_id | text unique | une ligne par achat : un webhook reçu deux fois n'écrit rien de plus ; nul pour un parcours offert |
-| source | enum `store, gift` | `gift` : parcours offert depuis A-06, sans le store (PR [#499](https://github.com/Inprogress-Agency/widoo-app/pull/499)) |
-| created_at | timestamptz | |
-
-Contraintes : `user_id` ou `revenuecat_app_user_id` rempli ; unique par (`user_id`, `route_id`) quand `user_id` est rempli, par (`revenuecat_app_user_id`, `route_id`) tant qu'il est nul ; `store_transaction_id` obligatoire hors `gift`.
-
-**Achat sans compte et rattachement (décision d'Ilan du 2026-10-16, D-096, [#413](https://github.com/Inprogress-Agency/widoo-app/issues/413)), conforme à sa décision du 2026-09-29.** Acheter ne demande pas de compte (D-072). Sans compte, l'app est connue de RevenueCat par l'identifiant anonyme de l'appareil : le webhook de l'achat ([#67](https://github.com/Inprogress-Agency/widoo-app/issues/67)) écrit la ligne avec `user_id` nul et cet identifiant. À la connexion, l'app fait le `logIn` RevenueCat avec le compte Widoo : selon le comportement par défaut de RevenueCat, les achats de l'identifiant anonyme passent au compte connecté, y compris quand ce compte n'est pas celui de l'acheteur (téléphone partagé), et au même moment l'API pose `users.id` sur les lignes de cet identifiant. L'API ne rattache que sur la foi de RevenueCat (événement reçu par le webhook ou lecture de son API), jamais sur un identifiant que l'app lui envoie seule. Sans compte, une réinstallation ou un nouveau téléphone perd les déblocages à l'unité ; c'est assumé, la sheet « pour le garder » qui suit un déblocage couvre ce cas (D-073). Écarté : le compte obligatoire avant l'achat (D-072 : acheter ne demande pas de compte) ; un compte invité créé à l'achat (une ligne `users` sans personne derrière, pour le même résultat).
-
-Reste ouvert, hors de cette décision : comment la fiche reconnaît un déblocage fait sans compte, alors qu'un appelant sans jeton la reçoit verrouillée (D-075) ; à trancher avec [#36](https://github.com/Inprogress-Agency/widoo-app/issues/36) et [#67](https://github.com/Inprogress-Agency/widoo-app/issues/67).
+**Achat sans compte (décision d'Ilan du 2026-10-19, D-099, [#531](https://github.com/Inprogress-Agency/widoo-app/issues/531), qui amende D-096).** Un achat fait sans compte appartient à un compte anonyme Firebase, que l'app crée juste avant la première opération du store faite sans compte (achat ou restauration) : `user_id` est toujours rempli. Le webhook RevenueCat écrit sous le compte dont l'uid Firebase est l'identifiant RevenueCat de l'événement (`users.revenuecat_app_user_id`), anonyme ou non, et crée sa ligne `users` si elle n'existe pas encore (uid vérifié par l'Admin SDK Firebase) ; un compte anonyme fusionné renvoie à `merged_into_id`. La fiche et la recherche reconnaissent l'achat par la règle commune (`canAccessRoute`), sur le jeton du compte anonyme ([API › Conventions](API#conventions)). Créer un compte sur ce téléphone garde l'uid : rien à déplacer. Se connecter à un compte qui existe déjà : `POST /me/merge-anonymous` déplace les lignes du compte anonyme vers le compte connecté, sans doublon, comme l'a décidé Ilan le 2026-09-29 (les achats passent au compte connecté, téléphone partagé compris). Sans compte, une réinstallation ou un nouveau téléphone perd le compte anonyme et ses déblocages à l'unité (le pass et l'abonnement se restaurent par le store) ; c'est assumé, la sheet « pour le garder » qui suit un déblocage couvre ce cas (D-073). Abandonné avec D-099 : `user_id` nullable, `id` en clé, `revenuecat_app_user_id` sur la ligne et rattachement au `logIn` (D-096), qui ne disaient pas comment lire un parcours acheté sans compte.
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3 (sorties sur ses parcours, D-091), recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
@@ -337,4 +325,4 @@ Esquisse d'origine : la recherche livrée sert 50 parcours au plus par page (`li
 Note : `conditions` utilise `@>` (toutes les conditions demandées) car « intérieur » et « sans réservation » sont des exigences, pas des envies. Public et ambiance utilisent `&&` (au moins une).
 
 ## Rétention et RGPD
-Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `user_anecdotes`, `user_featured_routes`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_reports`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`.
+Voir [Securite-et-RGPD](Securite-et-RGPD). Les tables portant des données personnelles : `users`, `user_anecdotes`, `user_featured_routes`, `favorites`, `planned_routes`, `planned_steps`, `place_signals`, `route_reports`, `route_ratings`, `notifications`, `media.uploaded_by`, `routes.author_id`. Comptes anonymes (D-099) : sans achat, supprimés dans Firebase et en base 7 jours après leur création ; fusionnés, supprimés quand plus aucun droit Premium ne leur reste ; avec un achat, gardés (durée à fixer, [Securite-et-RGPD](Securite-et-RGPD)). Le nettoyage automatique des comptes anonymes de Firebase (Identity Platform, au-delà de 30 jours) reste désactivé : il supprimerait des comptes qui portent un achat.

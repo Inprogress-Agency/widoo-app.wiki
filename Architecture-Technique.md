@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #125 #135 #162 #397
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** #125 #135 #162 #397 #531
 
 ## Choix et justifications
 
@@ -13,7 +13,7 @@
 | Données client | TanStack Query, Zustand pour l'état local, MMKV pour la persistance | Cache, retry, invalidation ; état de filtres et brouillons hors ligne |
 | API | Node 22, Fastify 5, TypeScript, Zod | Validation par schéma, performances, typage partagé ; Express reste possible mais n'apporte rien de plus ici |
 | Base | PostgreSQL 16 + PostGIS sur Cloud SQL, Drizzle ORM | Requêtes géographiques et filtres combinés natifs, relations, migrations versionnées ; Firestore écarté (une seule clause `array-contains-any` par requête, géo par geohash, pas de jointures) |
-| Auth | Firebase Authentication | Apple, Google, e-mail gérés ; jeton vérifié par l'API |
+| Auth | Firebase Authentication | Apple, Google, e-mail gérés ; jeton vérifié par l'API ; comptes anonymes, créés par l'app avant une opération du store faite sans compte (D-099), nettoyage automatique d'Identity Platform désactivé |
 | Push | Firebase Cloud Messaging via Expo Notifications | |
 | Stockage média | Google Cloud Storage, URL signées, redimensionnement à l'upload | |
 | Hébergement API | Cloud Run (europe-west9, Paris) | Sans état, scale à zéro puis horizontal, VPC vers Cloud SQL |

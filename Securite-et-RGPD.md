@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #306 #393 #397
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** #306 #393 #397 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -36,6 +36,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 |---|---|---|---|
 | E-mail, prénom, avatar | compte, notifications | contrat | vie du compte + 30 jours |
 | Identifiant Firebase | authentification | contrat | idem |
+| Compte anonyme : identifiant Firebase et achats faits sans compte (D-099) | reconnaître un achat fait sans compte | contrat | sans achat : 7 jours ; fusionné dans un compte : jusqu'à la fin de son droit Premium ; avec un achat : à fixer |
 | Favoris, programmations, historique de parcours | service | contrat | idem ; historique purgeable par l'utilisateur |
 | Position de l'appareil | centrage de la carte, tri par distance | consentement (permission OS) | jamais stockée côté serveur |
 | Jeton push | rappels | consentement | jusqu'à révocation |
