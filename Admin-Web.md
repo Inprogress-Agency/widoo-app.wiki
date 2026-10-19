@@ -1,6 +1,6 @@
 # Admin web
 
-> **Statut :** 🟢 Cadré, écrans de référence validés · **Màj :** 2026-10-09 · **Décisions :** D-085, D-086 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
+> **Statut :** 🟢 Cadré, écrans de référence validés · **Màj :** 2026-10-16 · **Décisions :** D-085, D-086, D-097 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
 
 L'admin web est l'outil interne de l'équipe Widoo : publier, modérer et maintenir le catalogue, gérer les utilisateurs, les partenaires et les réglages, sans jamais toucher à la base. Il remplace le résumé A-01 à A-05 de [Ecrans](Ecrans#admin-web).
 
@@ -23,7 +23,7 @@ Rôles existants (`users.role`) : `user`, `editor` (équipe contenu, Sarah), `mo
 | A-02 File de modération | non | oui | oui |
 | A-03 Signalements et avis | non | oui | oui |
 | A-04 Lieux et parcours | lieux et parcours de l'équipe | lecture, dépublication | tout, import CSV |
-| A-06 Utilisateurs | non | lecture, suspension | tout |
+| A-06 Utilisateurs | non | lecture, suspension et réactivation des comptes `user` | tout |
 | A-07 Brouillons IA | oui | non | oui |
 | A-08 Traductions | oui | oui | oui |
 | A-09 Affiliation | oui | non | oui |
@@ -70,7 +70,7 @@ Trois onglets.
 ### A-06 — Utilisateurs
 - **Liste :** recherche par e-mail, prénom ou identifiant ; colonnes prénom, e-mail, rôle, formule (gratuit, abonnement, pass et sa fin), parcours créés, inscription, statut (actif, suspendu).
 - **Fiche :** profil, rôle, formule et son origine (store ou offerte), parcours débloqués, parcours créés et leurs statuts, signalements faits et reçus, avis, messages de support, Créateur certifié (calculé et choix de l'équipe, D-023).
-- **Actions :** Changer le rôle (admin) ; Suspendre ou Réactiver (motif ; un compte suspendu ne se connecte plus, ses parcours restent publiés, son profil public est masqué) ; Offrir Premium jusqu'à une date ou Offrir un parcours (support, origine `gift`, sans passer par le store) ; Attribuer ou retirer Créateur certifié ; Exporter les données (RGPD, même contenu que l'export de l'app) ; Supprimer le compte (même règle que dans l'app : parcours et avis gardés, signés « Membre Widoo »). Un admin ne peut ni se suspendre, ni se supprimer, ni retirer son propre rôle.
+- **Actions :** Changer le rôle (admin) ; Suspendre ou Réactiver (motif ; un compte suspendu ne se connecte plus, ses parcours restent publiés, son profil public est masqué) ; Offrir Premium jusqu'à une date ou Offrir un parcours (support, origine `gift`, sans passer par le store) ; Attribuer ou retirer Créateur certifié ; Exporter les données (RGPD, même contenu que l'export de l'app) ; Supprimer le compte (même règle que dans l'app : parcours et avis gardés, signés « Membre Widoo »). Un admin ne peut ni se suspendre, ni se supprimer, ni retirer son propre rôle. Un moderator ne suspend et ne réactive que les comptes `user` : un compte de l'équipe (editor, moderator, admin) se suspend par un admin (décision d'Ilan du 2026-10-16, D-097, choix de la PR [#499](https://github.com/Inprogress-Agency/widoo-app/pull/499)).
 
 ### A-07 — Brouillons IA
 - **Générer :** thème, quartier ou zone (recherche géographique), durée, ambiance, nombre de brouillons (5 au plus) ; la génération tourne en tâche de fond ([#247](https://github.com/Inprogress-Agency/widoo-app/issues/247)).

@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #306 #397
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #306 #393 #397
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -20,7 +20,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 - Contrôle d'accès par ressource : un utilisateur n'écrit que ses parcours, lieux et programmations ; les statuts de modération ne sont modifiables que par `moderator` et `admin`.
 - Validation Zod de toute entrée et de toute sortie de l'API, refus par défaut en cas d'échec ; textes libres nettoyés (longueur, pas de HTML), URL de réservation limitées à `https` et à une liste de domaines connus ou marquées « lien externe non vérifié ».
 - Requêtes paramétrées via Drizzle ; aucune concaténation SQL.
-- Limitation de débit : recherche 60/min par IP, création de lieu 20/jour par compte, signaux 30/jour par compte, upload 50/jour, lien de connexion un envoi par adresse toutes les 30 s et 5/heure, 30/heure par IP (D-090).
+- Limitation de débit : recherche 60/min par IP, fiche d'un parcours (`GET /routes/:id`, des requêtes Mapbox à chaque ouverture) 60/min par IP (D-093), création de lieu 20/jour par compte, signaux 30/jour par compte, upload 50/jour, lien de connexion un envoi par adresse toutes les 30 s et 5/heure, 30/heure par IP (D-090).
 - Clés tierces : les clés publiques embarquées (Mapbox, Firebase) sont restreintes aux bundle ids et aux URL ; Directions et Geocoding passent par l'API avec limitation de débit, jamais depuis l'app pour les usages facturables ; Geocoding sans cache serveur au MVP (résultats temporaires de Mapbox, qu'il est interdit de conserver, D-081).
 - Upload : URL signées, type et taille vérifiés (10 Mo max), redimensionnement serveur qui réencode l'image (supprime les métadonnées EXIF, dont la position GPS).
 - Secrets dans Secret Manager. Aucun secret, jeton, cookie ni donnée personnelle réelle (e-mail, nom, photo…) dans Git, le code de l'app, les tests, les logs, les prompts, rapports et transcriptions d'agents ou les sorties de commande ; les recettes utilisent des données fictives.

@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #165 #383 #415
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #165 #383 #415
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -58,12 +58,10 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
-| `paywall_shown` | `reason` (`premium_route`, `create_limit`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `create`, `planned`) | H6 |
+| `paywall_shown` | `reason` (`premium_route`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `planned`) ; aucun paywall ne s'ouvre depuis la création (D-094) | H6 |
 | `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`), `trial` (essai de 7 jours, D-040) | H6 |
 | `purchase_failed` / `purchase_pending` / `purchase_restored` | `plan` (`monthly`, `annual`), `trial` ; `purchase_failed` : `reason` (erreur du store, hors annulation par l'utilisateur) ; `purchase_restored` : `found` (booléen) (D-045) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
-
-> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `paywall_shown.reason` ne garde que `premium_route` et `premium_card`, et la source `create` sort aussi (question 3) : depuis D-073, aucun paywall ne s'ouvre plus depuis la création. Retrait côté code : [#415](https://github.com/Inprogress-Agency/widoo-app/issues/415).
 
 ### Création et qualité
 | Événement | Propriétés | Hypothèse |
@@ -86,9 +84,7 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 - Contenu : parcours soumis par semaine hors équipe, taux d'acceptation, délai de modération.
 - Fraîcheur : part des lieux `verified` parmi ceux utilisés par des parcours publiés ; objectif 80 %.
 - Notation : part des Go terminés qui donnent une note ; objectif 60 %.
-- Freemium : part des utilisateurs actifs qui rencontrent un parcours Premium ou la limite de création dans le mois, conversion paywall → achat par raison, churn mensuel.
-
-> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, le KPI Freemium ne compte plus « la limite de création ».
+- Freemium : part des utilisateurs actifs qui rencontrent un parcours Premium dans le mois, conversion paywall → achat par raison, churn mensuel.
 
 ## Tableaux PostHog à créer
 

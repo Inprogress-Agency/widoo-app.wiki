@@ -1,6 +1,6 @@
 # Périmètre du MVP
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-28 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** —
 
 Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiatement comment le réaliser, et permettre à la communauté de créer et de vérifier des parcours à Paris.
 
@@ -11,7 +11,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 | Ville | Création de parcours ouverte partout : la ville est déduite de la position (décision d'Ilan du 2026-10-09, D-085, [#340](https://github.com/Inprogress-Agency/widoo-app/issues/340)) ; marketing et parcours de l'équipe concentrés sur Paris pendant le test de 3 à 6 mois, puis d'autres villes |
 | Création de parcours | Dans le MVP, via l'app mobile, par les utilisateurs et par l'équipe Widoo. Création libre, publication publique soumise à modération |
 | Cohérence des parcours | Calculée par l'app (distances, temps, durée, budget), pas saisie par le créateur |
-| Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Pendant le parcours en cours, « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape ; aucun lien pour tout le parcours (D-032, voir [Orchestration](Orchestration)) |
+| Suivi d'itinéraire | Pas de GPS maison : Widoo met en avant des lieux et compose des moments cohérents, il ne développe pas de guidage. Pendant le parcours en cours, « Itinéraire » ouvre Google Maps jusqu'à l'étape suivante, dans le mode du trajet, étape par étape ; aucun lien pour tout le parcours (D-032, D-052, voir [Orchestration](Orchestration)) |
 | Vérification communautaire | Dès le MVP, à la Waze : confirmation et signalement par les utilisateurs, date de dernière vérification par lieu |
 | Météo | Suggestions contextuelles pluie / beau temps sur l'accueil, via une API météo |
 | Consultation | Sans compte. Le compte est exigé au premier favori, à la première programmation, à la première création ou au premier signalement |
@@ -44,7 +44,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 
 ### Programmer et partir
 - Programmer : choisir date et heure de départ ; Widoo affiche la checklist des réservations et billets (liens externes).
-- Go : page du parcours en cours (E-07) ; Google Maps à pied vers l'étape suivante, étape par étape (D-032) ; arrivée par « J'y suis », vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
+- Go : page du parcours en cours (E-07) ; Google Maps vers l'étape suivante, dans le mode du trajet, étape par étape (D-032, D-052) ; arrivée par « J'y suis », vérification du lieu à chaque étape ; parcours « en cours » puis « réalisé ».
 - Fin de parcours : note sur 5, commentaire facultatif, récapitulatif des vérifications manquantes.
 
 ### Espace personnel
@@ -97,7 +97,7 @@ Objectif du MVP : trouver rapidement un parcours pertinent, comprendre immédiat
 3. Les utilisateurs passent à l'action : taux de programmation et de Go par fiche ouverte.
 4. La communauté produit du contenu de qualité : parcours soumis, taux d'acceptation, parcours publiés hors équipe Widoo.
 5. La vérification communautaire fonctionne : confirmations et signalements par lieu, délai de traitement.
-6. Le freemium convertit sans casser l'usage : part des utilisateurs qui rencontrent un parcours Premium ou la limite de création, taux de conversion Premium, abandon après affichage du paywall.
+6. Le freemium convertit sans casser l'usage : part des utilisateurs qui rencontrent un parcours Premium, taux de conversion Premium, abandon après affichage du paywall.
 
 Voir [Analytics](Analytics) pour les événements correspondants.
 

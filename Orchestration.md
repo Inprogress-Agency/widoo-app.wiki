@@ -1,6 +1,6 @@
 # Orchestration
 
-> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-10-14 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378
+> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-10-16 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378 #393 #510
 
 L'orchestration est le moteur qui rend un parcours cohérent sans effort du créateur ni de l'utilisateur. Elle vit côté API, dans un module isolé (`packages/orchestration`), testable sans base de données. Elle est appelée à la création, à chaque modification d'étape, à la programmation (recalcul avec une date) et périodiquement pour les parcours publiés (horaires et fermetures).
 
@@ -76,8 +76,8 @@ Le score de cohérence affiché en modération est le nombre d'avertissements re
 - Fiche : durée, budget, distance, marche, effort, nombre d'étapes, transport, et pour chaque transition « 8 min à pied · 600 m », exacte à l'ouverture du parcours, estimée si Mapbox ne répond pas (D-088).
 - Cards et recherche : durées estimées (D-088), qui peuvent différer de quelques minutes de celles de la fiche. À confirmer : arrondi de la durée affichée sur les cards.
 - Timeline suggérée avec les horaires d'ouverture du jour, avertissement si un lieu est fermé à l'heure prévue.
-- Programmation : la même timeline recalculée pour la date choisie, plus la checklist des réservations.
-- Go : plus de lien Google Maps unique pour tout le parcours. Depuis le parcours en cours (E-07), « Itinéraire » ouvre Google Maps à pied jusqu'à l'étape suivante, étape par étape (D-029).
+- Programmation : la même timeline recalculée pour la date choisie, plus la checklist des réservations ; sur nos estimations de trajet, celles que la programmation enregistre, sans appel à Mapbox (`GET /routes/:id/timeline`, D-093).
+- Go : plus de lien Google Maps unique pour tout le parcours. Depuis le parcours en cours (E-07), « Itinéraire » ouvre Google Maps jusqu'à l'étape suivante, étape par étape (D-029), dans le mode du trajet qui y mène, à pied vers la première étape (D-052, D-095).
 
 ## Recalcul périodique
 

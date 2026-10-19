@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-14 · **Tickets :** #164 #383
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #164 #383 #393 #413
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -133,6 +133,7 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | duration_bucket | enum | dérivé, indexé |
 | budget_bucket | enum | dérivé, indexé |
 | published_at | timestamptz | |
+| unpublished_at | timestamptz | date du dernier passage en `unpublished` (par l'auteur, par l'équipe, ou parce qu'un lieu a fermé définitivement), posée par l'écrivain unique du statut (`moveRoute`), remise à `null` à la republication ; `details.removedAt` de la 410 `route_removed` ([API › Parcours retiré](API#parcours-retiré--la-410), D-093) |
 | stats | jsonb | favoris, programmations, go terminés, `rating_avg`, `rating_count` (dénormalisé, recalculé) |
 | recommendation | jsonb | composantes stables du score, recalculées la nuit par `POST /internal/recommendation` : `quality`, `rated` (au moins un avis), `reliability`, `freshness`, `official` (entre 0 et 1), `moments` (tranches de la journée où le parcours convient, déduites de la première étape), `computed_at` ; la proximité et le contexte sont calculés à la requête ([Filtres-et-Recherche › Recommandation](Filtres-et-Recherche#recommandation--autour-de-moi-), D-066) |
 | created_at, updated_at | timestamptz | |
@@ -273,13 +274,27 @@ Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement 
 ### notifications
 `user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056).
 
-### route_unlocks (décision d'Ilan du 2026-09-28)
-`user_id`, `route_id`, `store_transaction_id`, `created_at`. Déblocage définitif d'un parcours Premium acheté à l'unité ; unique par (`user_id`, `route_id`). Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
+### route_unlocks
+Déblocage définitif d'un parcours Premium, acheté à l'unité (décision d'Ilan du 2026-09-28) ou offert par l'équipe depuis A-06. Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.
+
+| Colonne | Type | Notes |
+|---|---|---|
+| id | uuid | clé primaire (D-096) : `user_id` pouvant être nul, il ne fait plus partie de la clé |
+| user_id | uuid | nullable (D-096) : nul pour un achat fait sans compte, jusqu'au rattachement ; toujours rempli pour un parcours offert |
+| revenuecat_app_user_id | text | nullable (D-096) : identifiant RevenueCat de l'acheteur au moment de l'achat, écrit par le webhook (pour un achat sans compte, l'identifiant anonyme de l'appareil, `$RCAnonymousID:…`) ; gardé après le rattachement ; nul pour un parcours offert |
+| route_id | uuid | |
+| store_transaction_id | text unique | une ligne par achat : un webhook reçu deux fois n'écrit rien de plus ; nul pour un parcours offert |
+| source | enum `store, gift` | `gift` : parcours offert depuis A-06, sans le store (PR [#499](https://github.com/Inprogress-Agency/widoo-app/pull/499)) |
+| created_at | timestamptz | |
+
+Contraintes : `user_id` ou `revenuecat_app_user_id` rempli ; unique par (`user_id`, `route_id`) quand `user_id` est rempli, par (`revenuecat_app_user_id`, `route_id`) tant qu'il est nul ; `store_transaction_id` obligatoire hors `gift`.
+
+**Achat sans compte et rattachement (décision d'Ilan du 2026-10-16, D-096, [#413](https://github.com/Inprogress-Agency/widoo-app/issues/413)), conforme à sa décision du 2026-09-29.** Acheter ne demande pas de compte (D-072). Sans compte, l'app est connue de RevenueCat par l'identifiant anonyme de l'appareil : le webhook de l'achat ([#67](https://github.com/Inprogress-Agency/widoo-app/issues/67)) écrit la ligne avec `user_id` nul et cet identifiant. À la connexion, l'app fait le `logIn` RevenueCat avec le compte Widoo : selon le comportement par défaut de RevenueCat, les achats de l'identifiant anonyme passent au compte connecté, y compris quand ce compte n'est pas celui de l'acheteur (téléphone partagé), et au même moment l'API pose `users.id` sur les lignes de cet identifiant. L'API ne rattache que sur la foi de RevenueCat (événement reçu par le webhook ou lecture de son API), jamais sur un identifiant que l'app lui envoie seule. Sans compte, une réinstallation ou un nouveau téléphone perd les déblocages à l'unité ; c'est assumé, la sheet « pour le garder » qui suit un déblocage couvre ce cas (D-073). Écarté : le compte obligatoire avant l'achat (D-072 : acheter ne demande pas de compte) ; un compte invité créé à l'achat (une ligne `users` sans personne derrière, pour le même résultat).
+
+Reste ouvert, hors de cette décision : comment la fiche reconnaît un déblocage fait sans compte, alors qu'un appelant sans jeton la reçoit verrouillée (D-075) ; à trancher avec [#36](https://github.com/Inprogress-Agency/widoo-app/issues/36) et [#67](https://github.com/Inprogress-Agency/widoo-app/issues/67).
 
 ### settings
-Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3 (sorties sur ses parcours, D-091), création gratuite `free.max_routes` 1, recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
-
-> 🟡 Brouillon [#383](https://github.com/Inprogress-Agency/widoo-app/issues/383) du 2026-10-14, à valider par Ilan, voir [Compte-et-Monetisation › Fin de la limite de création](Compte-et-Monetisation#fin-de-la-limite-de-création-brouillon-383) : proposé, `free.max_routes` sort de la liste (création gratuite et sans limite depuis D-073, clé lue par aucun code) ; la seule limite, `max_pending_routes`, porte sur la soumission.
+Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3 (sorties sur ses parcours, D-091), recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
 
 
 ### Admin web (D-085)
