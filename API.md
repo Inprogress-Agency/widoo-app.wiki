@@ -253,7 +253,7 @@ Rôle exigé par section : matrice de [Admin-Web › Rôles](Admin-Web#rôles). 
 | POST | `/admin/users/:id/suspend`, `/reactivate` | `{ reason }` ; un compte suspendu reçoit 403 `account_suspended` partout ; un moderator ne suspend et ne réactive qu'un compte `user`, un compte de l'équipe se suspend par un admin, et personne ne se suspend soi-même (D-097) |
 | POST | `/admin/users/:id/gift` | `{ until? , routeId? }` : Premium offert jusqu'à une date ou un parcours offert, `plan_source = gift` |
 | GET | `/admin/users/:id/export` | Export RGPD, même contenu que celui de l'app |
-| DELETE | `/admin/users/:id` | Même règle que la suppression dans l'app |
+| DELETE | `/admin/users/:id` | Même règle que la suppression dans l'app. Admin seul, compte `user` seulement : un compte de l'équipe est d'abord rétrogradé (`PATCH` du rôle), sinon 403 (D-098) |
 | POST, GET, PATCH, DELETE | `/admin/ai-drafts` | Génération, liste, éditeur assigné, suppression des brouillons IA (A-07, [#247](https://github.com/Inprogress-Agency/widoo-app/issues/247)) |
 | GET | `/admin/translations` | Traductions en échec ou corrigées ; `POST /:id/retry`, `PATCH /:id` (champ corrigé) |
 | GET, POST, PATCH | `/admin/affiliate-programs` | Programmes d'affiliation (A-09) |

@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-25 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** —
 
 Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
 
@@ -89,7 +89,9 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 
 ### Epic — Freemium
 
-- Appliquer la limite de création et les parcours Premium dans l'API
+- Appliquer les parcours Premium et le déblocage à l'unité dans l'API — fait (la limite de création est retirée, D-094)
+- Décider comment la fiche reconnaît un parcours débloqué sans compte — attend la décision (D-096)
+- Enregistrer un déblocage acheté sans compte et le rattacher au compte à la connexion
 - Brancher RevenueCat et construire l'écran Premium (E-17) — attend la maquette
 
 ### Epic — Programmer, partir et noter
