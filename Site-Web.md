@@ -1,8 +1,8 @@
 # Site web
 
-> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28 · **Tickets :** epic #235 (#233 socle, #236 à #243, #234) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28, hébergement revu le 2026-10-20 (D-106 : Vercel) · **Tickets :** epic #235 (#233 socle, #236 à #243, #234) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
 
-Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur Cloud Run (voir « Écarts avec le modèle »).
+Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur l'hébergement prévu au départ (Cloud Run, remplacé par Vercel, D-106) (voir « Écarts avec le modèle »).
 
 ## Stack
 
@@ -14,7 +14,7 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 | Langues | français et anglais dans l'URL (`/fr/…`, `/en/…`, `/` redirige selon `Accept-Language`), traductions chargées côté serveur, `hreflang` et `canonical` sur chaque page | chaque langue est indexée ; rien ne dépend d'un cookie ni du JavaScript |
 | Animation | CSS et Web Animations (tracé en `stroke-dashoffset`, apparitions), `prefers-reduced-motion` respecté ; pas de GSAP ni de framer-motion | aucune bibliothèque d'animation dans le bundle de la landing |
 | Données | API Widoo en lecture (#239), appelée côté serveur uniquement, jamais depuis le navigateur | pas de clé ni de CORS côté client, cache maîtrisé |
-| Hébergement | Cloud Run (europe-west9), image Docker `output: 'standalone'`, instance minimale 1 en prod ; Cloud CDN (load balancer) devant pour `/_next/static`, images et pages mises en cache | même plateforme que l'API, pas de démarrage à froid sur la landing, montée en charge horizontale |
+| Hébergement | Vercel (compte d'Ilan, offre gratuite), projet relié au dépôt GitHub, dossier racine `apps/web` ; production sur `widooapp.com` depuis `main`, `www.widooapp.com` redirigé ; CDN de Vercel pour `/_next/static`, images et pages mises en cache (choix d'Ilan du 2026-10-20, D-106, à la place de Cloud Run) | mise en ligne à chaque fusion sans image ni script de déploiement, préversion par PR, CDN inclus |
 | Mesure | clics vers les stores et ouvertures `/r/` comptés sans cookie (événement serveur vers PostHog, sans identifiant persistant) ; pas de GTM, pas de bannière de consentement | décision d'Ilan du 2026-09-28 |
 | Erreurs | Sentry (projet web) ; `error.tsx` dessiné (#187) ; `not-found.tsx` : page introuvable légère (E-21, D-074), statut 404, `noindex` | |
 
@@ -50,13 +50,13 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 
 - Landing au téléphone (4G simulée) : LCP < 2,5 s, CLS < 0,1, INP < 200 ms ; JavaScript envoyé < 100 Ko compressés ; Lighthouse ≥ 90 en performance, accessibilité, bonnes pratiques et référencement.
 - CI : lint, typecheck, build, Lighthouse CI sur la landing et un `/r/` de démonstration, test des fichiers `.well-known`, vérification qu'aucun cookie n'est déposé.
-- Préversion par PR (déploiement Cloud Run étiqueté) pour relire sur téléphone.
+- Préversion par PR (déploiement Vercel, lien posté sur la PR) pour relire sur téléphone.
 
 ## Écarts avec le modèle (inprogress-landing-v2)
 
-- Retirés : Redux, RTK Query et redux-persist (inutiles pour un site sans état) ; styled-components (coût à l'exécution, incompatible avec les composants serveur) ; GTM et Axeptio (pas de cookie) ; `@vercel/speed-insights` et réglages propres à Vercel (hébergement Cloud Run) ; langue par cookie et i18next côté client (remplacés par la langue dans l'URL) ; JavaScript (TypeScript strict).
+- Retirés : Redux, RTK Query et redux-persist (inutiles pour un site sans état) ; styled-components (coût à l'exécution, incompatible avec les composants serveur) ; GTM et Axeptio (pas de cookie) ; `@vercel/speed-insights` (pas de mesure de plus sans décision, même sur Vercel, D-106) ; langue par cookie et i18next côté client (remplacés par la langue dans l'URL) ; JavaScript (TypeScript strict).
 - Gardés : App Router, découpage routes / containers / components / config / lib, constructeur de métadonnées et JSON-LD, `sitemap`, `robots`, middleware de domaine canonique, pages d'erreur, formats d'image AVIF et WebP, fichier `AGENTS.md` de règles et contrôles de qualité avant fusion.
 
 ## Montée en charge
 
-Cloud Run monte en instances selon le trafic, la landing et les `/r/` publics sont servis par le CDN, et l'API n'est appelée qu'à la revalidation : un pic de trafic (article, QR codes) touche le cache, pas la base. Pour une nouvelle ville, les pages `/r/` et la landing ne changent pas ; une page par ville (`/fr/lyon`) s'ajoute avec le même gabarit.
+Vercel monte en charge selon le trafic et sert la landing par son CDN. Les pages `/r/` interrogent l'API à chaque ouverture, sans cache, tant que l'API ne sait pas purger un parcours retiré (relecture du 2026-10-14) : un pic de trafic sur un lien partagé touche l'API (D-106, à reporter avant de brancher `WIDOO_API_URL`). Pour une nouvelle ville, les pages `/r/` et la landing ne changent pas ; une page par ville (`/fr/lyon`) s'ajoute avec le même gabarit.
