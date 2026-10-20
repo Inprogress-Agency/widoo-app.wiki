@@ -20,6 +20,7 @@
 - [Securite-et-RGPD](Securite-et-RGPD)
 - [Conditions-d-utilisation](Conditions-d-utilisation)
 - [Politique-de-confidentialite](Politique-de-confidentialite)
+- [Mentions-legales](Mentions-legales)
 - [Analytics](Analytics)
 
 **Pilotage**
