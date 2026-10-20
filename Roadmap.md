@@ -90,8 +90,8 @@ Passer de « ça me plaît » à « ma sortie est prête », la vivre, la noter 
 ### Epic — Freemium
 
 - Appliquer les parcours Premium et le déblocage à l'unité dans l'API — fait (la limite de création est retirée, D-094)
-- Décider comment la fiche reconnaît un parcours débloqué sans compte — attend la décision (D-096)
-- Enregistrer un déblocage acheté sans compte et le rattacher au compte à la connexion
+- Décider comment la fiche reconnaît un parcours débloqué sans compte — fait (compte anonyme au premier achat, D-099)
+- Reconnaître un achat fait sans compte : compte anonyme, fusion à la connexion et purge (API)
 - Brancher RevenueCat et construire l'écran Premium (E-17) — attend la maquette
 
 ### Epic — Programmer, partir et noter
