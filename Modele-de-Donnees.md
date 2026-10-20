@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** #164 #383 #393 #413 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-20 · **Tickets :** #164 #383 #393 #413 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -199,6 +199,7 @@ Unique `(route_id, position)`.
 | user_id, route_id | uuid | |
 | route_revision_snapshot | jsonb | ce que l'utilisateur a programmé, figé |
 | starts_at | timestamptz | |
+| started_at | timestamptz | nullable ; posé à chaque passage à `in_progress` (« C'est parti », « Relancer ») ; borne basse de l'heure `occurredAt` des actions du Go (D-102, API › Favoris et programmation) |
 | status | enum `planned, in_progress, completed, stopped, cancelled, missed` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) ; `missed` : date passée sans lancement, posé par le job de 4:00 du lendemain, « Pas fait » dans les parcours passés, « Reprogrammer » remet `planned` avec un nouveau `starts_at`, ne compte pas comme une sortie terminée ; `cancelled` : « Annuler la sortie », réversible par « Rétablir » tant que le toast est affiché (D-038) |
 | timeline | jsonb | heures calculées par étape |
 | checklist | jsonb | réservations cochées |

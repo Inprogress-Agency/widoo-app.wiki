@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** #125 #135 #162 #397 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-20 · **Tickets :** #125 #135 #162 #397 #450 #531
 
 ## Choix et justifications
 
@@ -19,7 +19,7 @@
 | Hébergement API | Cloud Run (europe-west9, Paris) | Sans état, scale à zéro puis horizontal, VPC vers Cloud SQL |
 | Tâches planifiées | Cloud Scheduler → endpoints internes protégés | Recalcul nocturne, rappels de parcours, statuts `stale` |
 | Traduction | Modèle de langage via Vertex AI (projet GCP, région UE) | Traduction des parcours et des avis à la publication (`route_translations`) ; modèle choisi sur un test de 3 parcours (Gemini ou Claude selon disponibilité en UE) ; même contrat et même facture que GCP (décision d'Ilan du 2026-09-28) |
-| E-mails | Brevo (UE) | E-mails transactionnels en français et en anglais : lien de connexion envoyé par l'API (lien Firebase généré par l'Admin SDK, modèle Widoo), confirmation de changement d'adresse, réponses du support ; offre gratuite au lancement (décision d'Ilan du 2026-09-28). Lien de connexion par Brevo à partir de la v0.4 ; d'ici là, l'e-mail standard de Firebase, pour les tests de l'équipe (décision d'Ilan du 2026-10-14, D-090) |
+| E-mails | Brevo (UE) | E-mails transactionnels en français et en anglais : lien de connexion envoyé par l'API (lien Firebase généré par l'Admin SDK, modèle Widoo), confirmation de changement d'adresse, réponses du support ; offre gratuite au lancement (décision d'Ilan du 2026-09-28). Lien de connexion par Brevo à partir de la v0.4 ; d'ici là, l'e-mail standard de Firebase, pour les tests de l'équipe (décision d'Ilan du 2026-10-14, D-090). Expéditeur par environnement : [E-mails par environnement](#e-mails-par-environnement) (D-105) |
 | Site web | Next.js (`apps/web` du monorepo) sur Cloud Run (europe-west9), détail dans [Site-Web](Site-Web) | Landing et pages de lien `/r/:id` (E-21) : rendu serveur pour l'aperçu des liens (Open Graph), React et types partagés avec l'API ; liens universels et App Links sur le même domaine ; mesure des clics vers les stores sans cookie, donc sans bannière de consentement (décision d'Ilan du 2026-09-28) |
 | Météo | Open-Meteo | Gratuit, sans clé, cache 30 min |
 | Abonnements | RevenueCat (`react-native-purchases`) | Achats intégrés Apple et Google, reçus, renouvellements, restauration, webhooks vers l'API ; gratuit sous 2 500 $ de revenus mensuels |
@@ -63,6 +63,22 @@ Langue : code, identifiants, commits et noms de fichiers en anglais ; wiki, issu
 Une fusion sur `main` n'autorise pas un déploiement en production. L'API staging se déploie automatiquement depuis `main` ; la production se déploie par une action manuelle d'Ilan ou de Paul, après un staging vert. Un rollback applicatif ne restaure pas une donnée supprimée.
 
 Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l'app (seules les clés publiques Mapbox et Firebase sont embarquées, restreintes par bundle id).
+
+### E-mails par environnement
+
+Règle (D-105, décision prise par l'opérateur le 2026-10-20, à confirmer par Ilan) : le domaine `widooapp.com` n'est pas acheté ([#366](https://github.com/Inprogress-Agency/widoo-app/issues/366)), et Ilan a choisi de ne pas l'acheter avant la fin du MVP. En attendant :
+
+| Env | Expéditeur Brevo | Envoi |
+|---|---|---|
+| local | aucune clé Brevo : rien ne part | journal console, sans adresse ni contenu |
+| preview (staging) | `contact@inprogress.agency`, expéditeur déjà vérifié dans le compte Brevo, nom d'affichage « Widoo » | e-mails de connexion (#397), de nouvelle adresse et « Nous écrire » (#450), vers les adresses de l'équipe et de test |
+| production | une adresse `@widooapp.com`, une fois le domaine acheté et authentifié dans Brevo (SPF, DKIM, DMARC, [#467](https://github.com/Inprogress-Agency/widoo-app/issues/467)) | aucun envoi en production avant le domaine |
+
+- **Une seule valeur de configuration** : l'adresse Widoo, variable d'environnement de l'API (la clé Brevo restant un secret de Secret Manager). Elle sert d'expéditeur, d'adresse de réponse des e-mails envoyés aux utilisateurs, de destinataire des messages « Nous écrire » et d'adresse du pied des e-mails (E-22). Passer à `@widooapp.com` est une rotation de configuration annoncée comme toute action distante (cible, effet, retour arrière), sans changement de code ni de gabarit.
+- **Nom d'affichage « Widoo »** dans les deux cas : l'utilisateur voit « Widoo » dans sa boîte de réception ; l'adresse `inprogress.agency` n'apparaît qu'en détail, et ne vise que l'équipe tant que la bêta n'a pas commencé.
+- **Point à surveiller** : un expéditeur vérifié sans domaine authentifié dans Brevo peut être classé en indésirables (la politique DMARC de `inprogress.agency` s'applique). Le premier envoi de staging le vérifie ; s'il arrive en indésirables, l'authentification de `inprogress.agency` dans Brevo est une décision d'Ilan (DNS de l'agence).
+
+Pourquoi : #397 et #450 attendaient un domaine qu'on n'achètera pas avant la fin du MVP ; le compte Brevo a déjà un expéditeur vérifié, et la clé de staging est en place. Écarté : attendre `widooapp.com` (bloque la connexion par l'API et « Nous écrire » jusqu'après le MVP) ; garder l'e-mail standard de Firebase pour la connexion (en anglais, sans la marque, arrivé en indésirables, D-090) ; acheter le domaine maintenant (décision d'Ilan contraire) ; une adresse écrite dans le code (le passage au domaine demanderait une PR et un déploiement).
 
 ### PostHog et Sentry par environnement
 

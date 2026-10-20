@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-16 · **Tickets :** #165 #383 #415
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-20 · **Tickets :** #165 #383 #415
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -52,7 +52,7 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `go_arrived` | `route_id`, `step_index`, `suggested` (pastille « Vous semblez être sur place » affichée) | D-029 |
 | `go_step_done` | `route_id`, `step_index` | |
 | `go_stopped` | `route_id`, `steps_done_ratio` | « Arrêter le parcours », D-029 |
-| `go_step_skipped` | `route_id`, `step_index`, `reason` (`signaled`, `late`, `user`) | « Passer cette étape », D-033 |
+| `go_step_skipped` | `route_id`, `step_index`, `reason` (`signaled`, `late`, `user`) | « Passer cette étape », D-033 ; `signaled` et `late` depuis l'alerte d'étape, `user` depuis le lien du bas du contenu de l'étape (D-103) |
 | `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 |
 | `route_rated` | `route_id`, `rating`, `has_comment`, `source` (`go_end`, `past`) | qualité ; note facultative depuis D-029 |
 | `creator_profile_opened` | `creator_id`, `source` | communauté |
