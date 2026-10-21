@@ -8,7 +8,7 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 
 - **`widooapp.com`** : domaine du site, acheté par Ilan le 2026-10-20 (D-106). Production sur `widooapp.com`, `www.widooapp.com` redirigé ; les liens de partage (`https://widooapp.com/r/<id>`), les adresses légales (`/conditions`, `/confidentialite`), `/app` et l'adresse de contact `contact@widooapp.com` (D-107) en dépendent. La zone DNS est gérée par Ilan chez PlanetHoster ; Paul n'y a pas accès, et ce n'est plus attendu : Ilan pose les enregistrements à la demande, en call (D-110, 2026-10-21). C'est ainsi que le domaine a été authentifié dans Brevo et que la boîte `contact@widooapp.com`, alias Google Workspace de l'agence, a été mise en place ([#467](https://github.com/Inprogress-Agency/widoo-app/issues/467)) ; `admin.widooapp.com` ([Admin-Web](Admin-Web)) se posera de la même façon le moment venu.
 - **`widoo.app`** : n'appartient pas à Inprogress (D-077) ; il n'est utilisé nulle part, ni comme lien, ni comme adresse e-mail (D-109).
-- **`widooapp.fr`** : pas acquis à ce jour, à la connaissance du wiki. [#366](https://github.com/Inprogress-Agency/widoo-app/issues/366) prévoyait de l'acheter avec `widooapp.com`, mais ni D-106 ni le message d'Ilan du 2026-10-20 ne le mentionnent : l'acheter ou y renoncer est une décision d'Ilan.
+- **`widooapp.fr`** : abandonné (décision d'Ilan, rapportée par Paul le 2026-10-21, D-111). Il n'est pas acheté et ne le sera pas ; aucune redirection n'est à prévoir. [#366](https://github.com/Inprogress-Agency/widoo-app/issues/366) prévoyait de l'acheter avec `widooapp.com`. Raison : `widooapp.com` suffit au site, aux liens de partage et à l'adresse de contact. Écarté : l'acheter pour le rediriger vers `widooapp.com`.
 
 ## Stack
 

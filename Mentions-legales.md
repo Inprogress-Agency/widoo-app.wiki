@@ -1,6 +1,6 @@
 # Mentions légales
 
-> **Statut :** 🟡 Brouillon, relecture juridique avec les autres textes légaux (décision d'Ilan du 2026-09-28) · **Màj :** 2026-10-20 · **Tickets :** #590
+> **Statut :** 🟡 Brouillon, relecture juridique avec les autres textes légaux (décision d'Ilan du 2026-09-28) · **Màj :** 2026-10-21 · **Tickets :** #590 #246
 
 Texte rédigé le 20 octobre 2026 (D-107) à partir de la section 1 des [conditions d'utilisation](Conditions-d-utilisation) et de D-106 (site hébergé par Vercel). Il se sert comme les autres textes légaux (`GET /v1/legal/:doc`) et s'affiche sur le site, en `/fr/mentions-legales` et `/en/legal-notice` ([#590](https://github.com/Inprogress-Agency/widoo-app/issues/590)). Les passages entre crochets sont à compléter avant publication.
 
@@ -56,5 +56,5 @@ The website sets no cookies. How the app uses your data is described in the priv
 
 ## Avant publication (équipe)
 
-- Téléphone de Vercel : la loi le demande (LCEN, art. 6-III), mais la politique de confidentialité de Vercel ne donne qu'une adresse et `privacy@vercel.com` (relevé le 2026-10-20). Un numéro circule sur les mentions légales d'autres sites, non vérifié auprès de Vercel : à confirmer avant publication.
+- Téléphone de Vercel : la loi le demande (LCEN, art. 6-III), mais la politique de confidentialité de Vercel ne donne qu'une adresse et `privacy@vercel.com` (relevé le 2026-10-20). Un numéro circule sur les mentions légales d'autres sites, non vérifié auprès de Vercel. Règle (décision de Paul du 2026-10-21, D-111) : le trou est accepté, la mention « [à confirmer] » (« [to be confirmed] » en anglais) reste affichée sur le site jusqu'à ce qu'Ilan fournisse le numéro, ou au plus tard à l'approche du déploiement en production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)), où il doit être renseigné. Écarté : publier le numéro non vérifié ; retarder la mise en ligne des mentions légales ([#590](https://github.com/Inprogress-Agency/widoo-app/issues/590)) pour ce seul point.
 - Relecture juridique avec les conditions d'utilisation et la politique de confidentialité, comme décidé le 2026-09-28.
