@@ -27,7 +27,7 @@ Contrat du MVP. Préfixe `/v1`. Authentification par jeton Firebase quand indiqu
 | GET | `/geocode` | Query `q=`, proxy Mapbox (Geocoding et Search Box pour les stations), interrogé dans l'emprise de l'Île-de-France ; une zone n'est gardée que si chaque mot tapé commence un mot de son nom. **Sans cache** (résultats temporaires de Mapbox, qu'il est interdit de conserver) : `Cache-Control: no-store`. Limité à 30 requêtes par minute et par IP. Le géocodage permanent, qui permettrait un cache de 24 h, est écarté pour l'instant, question ouverte (D-081, voir [Recherche textuelle](Filtres-et-Recherche#recherche-textuelle)) |
 | GET | `/weather/today` | Query `city=paris` : `{ condition: 'rainy'|'sunny'|'neutral', label }` |
 | GET | `/config` | Taxonomies, libellés, seuils publics (dont ceux de la certification), questions d'anecdote actives (clé, libellé, ordre), versions de l'app par plateforme : `minVersion` (sous elle, E-20 bloque) et `recommendedVersion` (sous elle, E-20 propose la mise à jour, D-063) ; versions en vigueur des textes légaux (`legal.terms`, `legal.privacy`) |
-| GET | `/legal/:doc` | `doc` = `terms` ou `privacy`, `?locale=fr|en` : `{ version, updatedAt, title, summary?, sections: [{ title, body }] }` (D-063) ; l'app garde la dernière version reçue et en livre une copie pour le premier lancement ; même texte publié sur widoo.app |
+| GET | `/legal/:doc` | `doc` = `terms` ou `privacy`, `?locale=fr|en` : `{ version, updatedAt, title, summary?, sections: [{ title, body }] }` (D-063) ; l'app garde la dernière version reçue et en livre une copie pour le premier lancement ; même texte publié sur widooapp.com |
 | POST | `/support/messages` | Formulaire « Nous écrire » (E-19, D-063), avec ou sans jeton : `{ topic: 'question'|'problem'|'data'|'other', message (1000 caractères), replyEmail, appVersion, device, locale }` ; 422 `validation_error`, 429 `rate_limited` ; transmis au support par e-mail Brevo (Ecrans › E-22, Message à l'équipe ; expéditeur et destinataire : [Architecture-Technique › E-mails par environnement](Architecture-Technique#e-mails-par-environnement), D-105) |
 
 ### Card de recherche
@@ -140,7 +140,7 @@ HTTP/1.1 410 Gone
 - Limite : 60 requêtes par minute et par IP sur `GET /routes/:id`, chaque ouverture coûtant une requête Mapbox par profil, voire par trajet (menace « abus des API tierces payantes », [Securite-et-RGPD](Securite-et-RGPD)) ; 429 `rate_limited` au-delà (Q8).
 - `GET /routes/:id/timeline`, sans données Mapbox : comme `/routes/search`, `Cache-Control: public` (60 s, ETag) sans `Authorization` ni `token` ; `private, no-cache` et `Vary: Authorization` avec un jeton Firebase ; `private, no-store` avec un `token` de lien privé (règle de `/r/:id`, [Site-Web](Site-Web)).
 - Erreurs (400, 401, 402, 404, 410, 429) : jamais mises en cache, comme aujourd'hui (`cacheHook`).
-- Site `widoo.app` : son cache de 5 minutes sur `/r/:id` ne peut pas garder de résultat Mapbox ; il lit la fiche avec `?trips=estimated`, sans appel à Mapbox, réponse alors cachable comme `/timeline` (Q9).
+- Site `widooapp.com` : son cache de 5 minutes sur `/r/:id` ne peut pas garder de résultat Mapbox ; il lit la fiche avec `?trips=estimated`, sans appel à Mapbox, réponse alors cachable comme `/timeline` (Q9).
 
 #### Choix tranchés (#393)
 

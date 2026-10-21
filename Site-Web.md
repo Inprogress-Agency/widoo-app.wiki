@@ -4,6 +4,12 @@
 
 Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur l'hébergement prévu au départ (Cloud Run, remplacé par Vercel, D-106) (voir « Écarts avec le modèle »).
 
+## Domaines
+
+- **`widooapp.com`** : domaine du site, acheté par Ilan le 2026-10-20 (D-106). Production sur `widooapp.com`, `www.widooapp.com` redirigé ; les liens de partage (`https://widooapp.com/r/<id>`), les adresses légales (`/conditions`, `/confidentialite`), `/app` et l'adresse de contact `contact@widooapp.com` (D-107) en dépendent. Reste l'accès de Paul à la zone DNS ([#366](https://github.com/Inprogress-Agency/widoo-app/issues/366)), qui conditionne l'authentification du domaine dans Brevo ([#467](https://github.com/Inprogress-Agency/widoo-app/issues/467)) et `admin.widooapp.com` ([Admin-Web](Admin-Web)).
+- **`widoo.app`** : n'appartient pas à Inprogress (D-077) ; il n'est utilisé nulle part, ni comme lien, ni comme adresse e-mail (D-109).
+- **`widooapp.fr`** : pas acquis à ce jour, à la connaissance du wiki. [#366](https://github.com/Inprogress-Agency/widoo-app/issues/366) prévoyait de l'acheter avec `widooapp.com`, mais ni D-106 ni le message d'Ilan du 2026-10-20 ne le mentionnent : l'acheter ou y renoncer est une décision d'Ilan.
+
 ## Stack
 
 | Couche | Choix | Pourquoi |
@@ -36,7 +42,7 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 
 ## Liens universels et redirections
 
-- `/.well-known/apple-app-site-association` et `/.well-known/assetlinks.json` servis par le site (#241), sans redirection et en `application/json`.
+- `/.well-known/apple-app-site-association` et `/.well-known/assetlinks.json` servis par le site (#241) à la racine de `widooapp.com`, sans redirection et en `application/json` (le routage du site laisse passer `/.well-known/` sans redirection de langue ni de domaine). Les liens partagés par l'app ne pointent que vers `widooapp.com`, jamais vers `www`.
 - `/app` : redirige vers l'App Store ou Google Play selon le téléphone, vers la landing sur ordinateur.
 - Paramètre `src` conservé de `/r/` jusqu'au store pour la mesure et le lien différé (#234).
 
