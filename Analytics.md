@@ -17,7 +17,7 @@ Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` 
 |---|---|---|
 | `app_opened` | `cold_start` | |
 | `analytics_consent_given` | | envoyé seulement après « Accepter » (premier événement autorisé) ; rien n'est envoyé après un refus (décision d'Ilan du 2026-09-28, D-060) |
-| `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode`) | H1 |
+| `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode` ; `cluster` : recherche relancée par l'appui sur un badge de regroupement, D-108) | H1 |
 | `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel` ; plus de `weather` : la météo n'applique aucun filtre, D-010, D-067) | H2 |
 | `filters_no_results` | filtres actifs | H2 |
 | `weather_section_shown` | `condition` (`rainy`, `sunny`) | une fois par résultats affichés, quand la section météo entre à l'écran (sheet à mi-hauteur ou pleine) ; `weather_banner_shown` et `weather_banner_tapped` sont retirés avec le bandeau (D-010, D-067) |
