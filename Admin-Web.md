@@ -1,13 +1,13 @@
 # Admin web
 
-> **Statut :** 🟢 Cadré, écrans de référence validés · **Màj :** 2026-10-16 · **Décisions :** D-085, D-086, D-097 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
+> **Statut :** 🟢 Cadré, écrans de référence validés · **Màj :** 2026-10-21 · **Décisions :** D-085, D-086, D-097 · **Epic :** [#5](https://github.com/Inprogress-Agency/widoo-app/issues/5)
 
 L'admin web est l'outil interne de l'équipe Widoo : publier, modérer et maintenir le catalogue, gérer les utilisateurs, les partenaires et les réglages, sans jamais toucher à la base. Il remplace le résumé A-01 à A-05 de [Ecrans](Ecrans#admin-web).
 
 ## Principes
 
 - **Stack (choix d'Ilan du 2026-10-09) :** Next.js (App Router) dans `apps/admin`, comme le site ([Site-Web](Site-Web)), Tailwind, composants [shadcn/ui](https://ui.shadcn.com) thémés avec `tokens.json` (Plus Jakarta Sans, `blue`, `blue-ink`, `surface`, `ink`, `muted`, rayons Widoo). Tout le rendu des données se fait côté client, derrière la connexion : aucune donnée en rendu serveur, aucune page publique. Client typé `packages/api-client`, comme le mobile.
-- **Hébergement :** Cloud Run `europe-west9`, sur `admin.widooapp.com` (domaine acheté par Ilan le 2026-10-20, D-106 ; enregistrement DNS à poser quand Paul aura l'accès à la zone, [#366](https://github.com/Inprogress-Agency/widoo-app/issues/366)), en-têtes `X-Robots-Tag: noindex` et `Cache-Control: no-store`.
+- **Hébergement :** Cloud Run `europe-west9`, sur `admin.widooapp.com` (domaine acheté par Ilan le 2026-10-20, D-106 ; enregistrement DNS posé par Ilan à la demande, le moment venu, comme les autres enregistrements de la zone ; Paul n'a pas l'accès, D-110), en-têtes `X-Robots-Tag: noindex` et `Cache-Control: no-store`.
 - **Sécurité :** l'API vérifie le rôle à chaque appel `/admin/*` ; l'admin ne fait que cacher ce que le rôle ne permet pas. Connexion Google (Firebase Auth) et e-mail par lien, refusée à un compte sans rôle d'équipe ou suspendu. Double authentification obligatoire pour l'admin (D-087) : code d'une app d'authentification (TOTP, Firebase Authentication avec Identity Platform), activée à la première connexion ; l'API refuse `/admin/*` à un jeton sans second facteur (403 `mfa_required`). Session de 12 h au plus, puis A-01 ; nouvelle vérification du code si la dernière date de plus de 10 min avant une action sensible (rôle, suppression ou suspension d'un compte, réglages). Session expirée : retour à A-01 en gardant l'adresse demandée.
 - **Journal :** toute action qui écrit est enregistrée dans `admin_actions` (A-12), avec son auteur, sa cible, l'état avant et après, et le motif.
 - **Écran :** ordinateur d'abord (1280 px et plus), utilisable à 1024 px ; pas de version téléphone. Français seul. Accessibilité AA : contrastes, navigation au clavier, focus visible, libellés.
