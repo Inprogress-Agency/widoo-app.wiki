@@ -1,6 +1,6 @@
 # Orchestration
 
-> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-10-16 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378 #393 #510
+> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-11-03 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378 #393 #436 #457 #510
 
 L'orchestration est le moteur qui rend un parcours cohérent sans effort du créateur ni de l'utilisateur. Elle vit côté API, dans un module isolé (`packages/orchestration`), testable sans base de données. Elle est appelée à la création, à chaque modification d'étape, à la programmation (recalcul avec une date) et périodiquement pour les parcours publiés (horaires et fermetures).
 
@@ -8,7 +8,7 @@ L'orchestration est le moteur qui rend un parcours cohérent sans effort du cré
 
 - Liste ordonnée d'étapes, chacune avec un lieu (coordonnées, horaires facultatifs, catégorie, intérieur/extérieur), une durée conseillée, un coût estimé par personne, un indicateur de réservation.
 - Mode de déplacement de chaque trajet, choisi par le créateur (proposé selon la distance : à pied jusqu'à 1,5 km, métro au-delà). Le transport du parcours en est dérivé : le mode qui couvre le plus de distance (D-048).
-- Départ choisi par le créateur (`routes.suggested_start`) ; vide, il est calculé : l'heure la plus proche de 10:00 (14:00 pour une demi-journée) où chaque lieu est ouvert à l'arrivée (D-050).
+- Départ choisi par le créateur (`routes.suggested_start`) ; vide, il est calculé : l'heure la plus proche de 10:00 (14:00 pour les paliers `1_2h` et `half_day`) où chaque lieu est ouvert à l'arrivée (D-050), cherchée au quart d'heure entre 07:00 et 21:00, le jour même dans la ville ; un lieu fermé ce jour-là ne lève `closed_at_arrival` dans l'éditeur que ce jour-là.
 - Dates de fin des lieux et étapes éphémères (`ends_on`).
 - Facultatif : date et heure de départ, nombre de personnes.
 
@@ -32,14 +32,14 @@ Pour chaque paire d'étapes consécutives : distance et durée de trajet selon l
 - Durée totale = somme des durées d'étapes + somme des transitions.
 - Budget par personne = somme des coûts estimés. Affiché « ≈ 25 € par pers. », jamais « env. » : somme arrondie aux 5 € les plus proches, « ≈ 5 € » pour une somme non nulle qui s'arrondirait à zéro, « Gratuit » si elle est nulle ; plus de fourchette. Lecteur d'écran : « environ 25 euros par personne ». À confirmer : le palier de budget se calcule sur la somme exacte, l'arrondi ne servant qu'à l'affichage.
 - Effort : `easy` si marche < 3 km et dénivelé négligeable ; `moderate` < 7 km ; `intense` au-delà. Le dénivelé n'est pas calculé au MVP.
-- Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)).
+- Filtres dérivés : `budget`, `duration`, `no_booking`, `indoor` / `outdoor` (voir [Filtres-et-Recherche](Filtres-et-Recherche)) ; `indoor` si plus de la moitié des étapes sont à l'intérieur, `outdoor` si plus de la moitié sont dehors, aucun des deux à égalité.
 
 ### Accès et À prévoir (D-050)
 - Accès : station de transport la plus proche de la première étape, depuis les données ouvertes d'Île-de-France Mobilités, rangée dans `computed`.
 - Suggestions « À prévoir » calculées (réservation, fermeture proche, météo, etc.), rangées dans `computed` ; celles que le créateur désactive sont dans `routes.tips_hidden`.
 
 ### Timeline
-À partir d'une heure de départ (par défaut : le départ conseillé du parcours s'il est renseigné, sinon 10 h pour une journée, 14 h pour une demi-journée, maintenant pour Go), chaque étape reçoit une heure d'arrivée et de départ. Pour chaque étape avec horaires connus :
+À partir d'une heure de départ (par défaut : le départ conseillé du parcours s'il est renseigné, sinon 10 h pour les paliers `full_day` et `weekend`, 14 h pour `1_2h` et `half_day`, maintenant pour Go), chaque étape reçoit une heure d'arrivée et de départ. Pour chaque étape avec horaires connus :
 
 - Arrivée après la fermeture ou avant l'ouverture : conflit `closed_at_arrival`.
 - Jour de fermeture : conflit `closed_that_day`.
@@ -52,6 +52,7 @@ Les règles s'appliquent à l'éditeur (E-12) et à la modération. Une règle b
 
 | Code | Règle | Niveau |
 |---|---|---|
+| `missing_title` | Le parcours a un titre | bloquant |
 | `min_steps` | Au moins 2 étapes | bloquant |
 | `max_steps` | Au plus 10 étapes | bloquant |
 | `step_has_place` | Chaque étape a un lieu géolocalisé | bloquant |
@@ -61,11 +62,11 @@ Les règles s'appliquent à l'éditeur (E-12) et à la modération. Une règle b
 | `too_many_transitions` | Temps de trajet > 40 % de la durée totale | avertissement |
 | `duplicate_place` | Même lieu deux fois | avertissement |
 | `closed_at_arrival` | Horaires incompatibles avec la timeline par défaut | avertissement, avec proposition d'une heure de départ qui rend le parcours compatible (D-049) |
-| `unverified_place` | Lieu jamais vérifié ou signalé ouvert | avertissement, visible en modération |
+| `unverified_place` | Lieu jamais vérifié (`verified_at` vide), signalé (`flagged`) ou fermé (`closed`) | avertissement, visible en modération |
 | `missing_photo` | Aucune photo sur le parcours | bloquant pour la publication |
 | `missing_step_photo` | Une étape sans photo, ni de l'étape ni du lieu | bloquant pour la publication, pas pour un parcours privé (D-049) |
 | `missing_description` | Description < 80 caractères | bloquant pour la publication |
-| `back_and_forth` | L'ordre des étapes allonge le trajet de plus de 50 % par rapport à un ordre optimisé | avertissement, avec proposition « Réordonner » : ordre par plus proche voisin, annulable (D-049) |
+| `back_and_forth` | L'ordre des étapes allonge le trajet de plus de 50 % par rapport à l'ordre par plus proche voisin, première étape fixe, longueurs mesurées à vol d'oiseau | avertissement, avec proposition « Réordonner » : ordre par plus proche voisin, annulable (D-049) |
 
 Les seuils de ces règles (2 et 10 étapes, 10 min et 6 h, 30 et 45 min, 14 h, 40 %, 80 caractères, 50 %) sont conservés ; ils vivent dans `settings`, réglables sans déploiement.
 

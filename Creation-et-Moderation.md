@@ -1,6 +1,6 @@
 # Création et modération
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-09-24 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #433 #436
 
 Les parcours sont créés dans l'app mobile par les utilisateurs et par l'équipe Widoo, avec le même éditeur, dès le MVP (décision d'Ilan, 21 septembre 2026). Pour contenir le risque de qualité : la création et l'usage privé se font sans validation (premier parcours offert à tout compte, les suivants avec Premium, D-023) ; la publication publique passe par la modération ; la cohérence est calculée par [Orchestration](Orchestration) plutôt que saisie par le créateur, la qualité éditoriale est jugée par un humain.
 
@@ -17,8 +17,9 @@ stateDiagram-v2
   pending --> rejected : refuser
   changes_requested --> pending : resoumettre
   published --> needs_fix : lieu fermé / règle bloquante
-  needs_fix --> pending : corrigé par l'auteur
+  needs_fix --> published : révision validée
   published --> unpublished : dépublication admin ou auteur
+  unpublished --> pending : corrigé et resoumis par l'auteur
   rejected --> draft : reprendre
 ```
 
@@ -29,13 +30,15 @@ stateDiagram-v2
 | `pending` | auteur, modérateurs | oui (auteur) | oui |
 | `changes_requested` | auteur, modérateurs | oui (auteur) | oui |
 | `published` | tous | oui | oui |
-| `needs_fix` | tous, avec bandeau | oui, avec avertissement | oui |
+| `needs_fix` | tous par lien, favori ou sortie programmée, avec bandeau ; ni recherche ni profil | oui, avec avertissement | oui |
 | `rejected` | auteur | non | non |
 | `unpublished` | auteur, modérateurs | non | non |
 
-Côté auteur (Parcours › Créés, D-038) : `rejected` en pastille rouge « Refusé » avec le motif et « Reprendre » (retour en `draft`) ; `unpublished` en pastille « Retiré » avec la raison, la ligne ouvre l'éditeur.
+Côté auteur (Parcours › Créés, D-038) : `rejected` en pastille rouge « Refusé » avec le motif et « Reprendre » (retour en `draft`) ; `unpublished` en pastille « Retiré » avec la raison, la ligne ouvre l'éditeur : l'auteur le corrige en place et le resoumet.
 
-Un parcours publié puis modifié par son auteur crée une révision `pending` ; la version publiée reste en ligne jusqu'à validation de la révision.
+Un parcours retiré s'édite en place, hors ligne (sa fiche répond 410), et se resoumet : `pending` pour son auteur, `published` directement pour un compte `editor`. Relu comme une première soumission, il compte dans les parcours en relecture ; pendant la relecture, sa fiche répond 404, comme tout parcours déjà publié repassé en relecture ([API › Fiche parcours](API#choix-tranchés-393), choix 3 ; D-093, D-115).
+
+Un parcours publié ou à corriger que son auteur modifie a une révision ; la version en ligne reste jusqu'à sa validation. Un parcours à corriger reste donc en ligne avec son bandeau jusqu'à la validation de sa révision, qui le repasse `published` (D-115) : l'éditer en place, comme le faisait la PR [#420](https://github.com/Inprogress-Agency/widoo-app/pull/420) (`needs_fix → pending`), publierait sans relecture un parcours encore en ligne.
 
 ## Éditeur (E-11 à E-14)
 

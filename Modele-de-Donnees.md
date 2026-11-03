@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-20 · **Tickets :** #164 #383 #393 #413 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #434 #436 #438 #452 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -131,7 +131,7 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | tips_hidden | text[] | clés des suggestions « À prévoir » désactivées par le créateur (D-050) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
-| computed | jsonb | résultat d'orchestration, sur nos estimations de trajet (D-088) : durée, budget (`budget_per_person_eur`, somme exacte des coûts par personne, sans fourchette, D-032), distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès (station la plus proche de la première étape, D-050), suggestions « À prévoir » (D-050), `computed_at` |
+| computed | jsonb | résultat d'orchestration, sur nos estimations de trajet (D-088) : durée, budget (`budget_per_person_eur`, somme exacte des coûts par personne, sans fourchette, D-032), distance, marche, effort, filtres dérivés, avertissements, départ calculé, accès, station la plus proche de la première étape (`access` : `{ station, lines: [{ mode, line }], distance_m }` ou `null`, D-050), suggestions « À prévoir » (D-050), `computed_at` |
 | duration_bucket | enum | dérivé, indexé |
 | budget_bucket | enum | dérivé, indexé |
 | published_at | timestamptz | |
@@ -143,7 +143,7 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 Index : `GIST(bounds)`, `(city_id, status)`, `GIN(moods)`, `GIN(audiences)`, `GIN(conditions)`, `(duration_bucket)`, `(budget_bucket)`.
 
 ### route_revisions
-Instantané JSON d'un parcours publié à chaque nouvelle soumission de l'auteur ; la révision en attente est stockée ici jusqu'à validation, la version publiée reste dans `routes`.
+Copie de travail d'un parcours en ligne (publié ou à corriger), créée à sa première modification : `route_id`, `author_id`, `status` (`draft, pending, changes_requested, rejected, published`), `snapshot`, `submitted_at`, `decided_at` ; une seule ouverte par parcours ; supprimée si l'auteur dépublie. Le `snapshot` porte aussi l'ordre des photos du parcours et de chaque étape. La version en ligne reste dans `routes` jusqu'à la validation.
 
 ### route_translations (décision d'Ilan du 2026-09-28)
 `route_id`, `revision_id`, `locale` (`en`, `fr`), `source_locale`, `fields` jsonb (titre, description, conditions, À prévoir, et par étape : description, le mot, à ne pas manquer, chemin écrit, note de réservation), `provider`, `created_at`. Une ligne par révision publiée et par langue cible ; générée par un modèle de langage à la publication et à chaque modification publiée, jamais à la lecture. Les noms de lieux ne sont pas traduits. Les avis sont traduits à la demande et mis en cache (même principe, `review_translations`, avec `source_locale`, que l'app affiche : « traduit de l'anglais »). Le choix « Voir l'original » (parcours, avis) est gardé sur le téléphone, jamais sur le serveur ; un parcours lancé garde sur le téléphone sa traduction et son original (D-076, [Ecrans › E-05](Ecrans#e-05--fiche-parcours)).
@@ -179,7 +179,7 @@ Unique `(route_id, position)`.
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| owner_type | enum `route, place, step` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) ; `route` : photos du parcours, 6 au plus, préremplies avec la première photo de chaque étape, `position` 0 = couverture (D-050) |
+| owner_type | enum `route, place, step, revision` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) ; `route` : photos du parcours, 6 au plus, préremplies avec la première photo de chaque étape, `position` 0 = couverture (D-050) ; `revision` : photo envoyée pendant une révision, rattachée au parcours ou à l'étape à la validation, supprimée au refus ou à l'abandon (D-115) |
 | owner_id | uuid | |
 | storage_path | text | |
 | width, height | int | |
@@ -188,6 +188,8 @@ Unique `(route_id, position)`.
 | source | enum `upload, commons` | photo envoyée ou photo libre de Wikimedia Commons (D-050) |
 | author, license, source_url | text | crédit d'une photo libre, affiché partout où la photo apparaît (D-050) |
 | created_at | timestamptz | |
+
+Une photo supprimée perd sa ligne dans la transaction, puis son objet du stockage s'il n'a plus de ligne ; une étape retirée en place perd ses photos tout de suite, une étape retirée dans une révision à la validation (D-115).
 
 ### favorites
 `(user_id, route_id)` unique, `created_at`.
@@ -259,9 +261,10 @@ Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| route_id, user_id | uuid | |
+| route_id | uuid | |
+| user_id | uuid | signaleur ; nul seulement pour `low_rating` |
 | step_id | uuid | nullable ; pour `place_changed` |
-| reason | enum `place_changed, inappropriate, dangerous_place, hidden_ad, copied_content, false_info, other` | |
+| reason | enum `place_changed, inappropriate, dangerous_place, hidden_ad, copied_content, false_info, other, low_rating` | |
 | comment | text | 80 caractères ; obligatoire pour `other`, facultatif pour `place_changed` |
 | status | enum `open, accepted, rejected` | |
 | reviewed_by, reviewed_at | | |
@@ -269,7 +272,9 @@ Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
 
 Jamais exposé au créateur. Lieux vérifiés du profil : calculés (lieux distincts des `place_signals` `confirm` de l'utilisateur), pas de colonne.
 
-Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement (sans signaleur, `reporter_id` nul) quand un parcours publié passe sous 2,5 de moyenne avec au moins 5 avis ; un seul ouvert par parcours, rouvert seulement après 5 nouveaux avis.
+Ajout du 2026-10-09 (D-086, D-087) : motif `low_rating`, créé automatiquement (sans signaleur, `user_id` nul) quand un parcours publié passe sous 2,5 de moyenne avec au moins 5 avis ; un seul ouvert par parcours, rouvert seulement après 5 nouveaux avis.
+
+La note de résolution va dans `admin_actions.reason` (A-12).
 
 ### moderation_actions
 `route_id`, `actor_id`, `action` (`publish, request_changes, reject, unpublish, edit`), `reason_code`, `message`, `created_at`. Journal immuable.
@@ -284,6 +289,8 @@ Déblocage définitif d'un parcours Premium, acheté à l'unité (décision d'Il
 
 ### settings
 Clé/valeur jsonb pour les seuils (buckets de budget et durée, `max_pending_routes` 3 (révision du 2026-09-28), seuils de vérification, limites de règles, seuils de certification `certification.min_verified_routes` 3, `certification.min_rating` 4,5 et `certification.min_completed_routes` 3 (sorties sur ses parcours, D-091), recherche `search.cluster_area_km2` 40 : surface de zone en km² au-delà de laquelle la recherche répond en clusters, poids de la recommandation `recommendation.weights` : objet partiel `{ proximity, quality, reliability, freshness, context, official }`, chaque poids entre 0 et 10, les poids du wiki par défaut), lus par l'API au démarrage et rechargeables ; les deux clés de la recherche sont relues chaque minute, une valeur absente ou invalide vaut la valeur par défaut (D-066).
+
+`app.versions` : `{ ios: { minVersion, recommendedVersion }, android: { … } }`, chaque clé facultative, changé à chaque sortie de l'app sans déploiement, relu chaque minute. `minVersion` absent ou invalide = `MIN_APP_VERSION` (`0.0.0` par défaut) ; `recommendedVersion` absent = `minVersion`, et jamais plus ancien que lui.
 
 
 ### Admin web (D-085)

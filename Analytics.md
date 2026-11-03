@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-20 · **Tickets :** #165 #383 #415
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #383 #415 #447
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -59,8 +59,9 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
 | `paywall_shown` | `reason` (`premium_route`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `planned`) ; aucun paywall ne s'ouvre depuis la création (D-094) | H6 |
-| `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`), `trial` (essai de 7 jours, D-040) | H6 |
-| `purchase_failed` / `purchase_pending` / `purchase_restored` | `plan` (`monthly`, `annual`), `trial` ; `purchase_failed` : `reason` (erreur du store, hors annulation par l'utilisateur) ; `purchase_restored` : `found` (booléen) (D-045) | H6 |
+| `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`, `pass_7d`, `route_unlock`), `route_id` (avec `route_unlock` seulement), `trial` (abonnement avec droit à l'essai de 7 jours, D-040 ; faux pour le pass et le déblocage, D-115) | H6 |
+| `purchase_failed` / `purchase_pending` | `plan`, `route_id` et `trial`, comme ci-dessus ; `purchase_failed` : `reason` (erreur du store, hors annulation par l'utilisateur, D-045) | H6 |
+| `purchase_restored` | `found` (booléen, D-045) ; `plan` seulement si `found` (`monthly`, `annual` ou `pass_7d`) : un déblocage à l'unité ne passe pas par la restauration du store (D-073, D-115) | H6 |
 | `reminder_received` / `reminder_tapped` | | |
 
 ### Création et qualité

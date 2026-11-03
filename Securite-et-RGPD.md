@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-21 · **Tickets :** #306 #393 #397 #450 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #306 #393 #397 #446 #450 #454 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -39,7 +39,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 | Compte anonyme : identifiant Firebase et achats faits sans compte (D-099) | reconnaître un achat fait sans compte | contrat | sans achat : 7 jours ; fusionné dans un compte : jusqu'à la fin de son droit Premium ; avec un achat : à fixer |
 | Favoris, programmations, historique de parcours | service | contrat | idem ; historique purgeable par l'utilisateur |
 | Position de l'appareil | centrage de la carte, tri par distance | consentement (permission OS) | jamais stockée côté serveur |
-| Jeton push | rappels | consentement | jusqu'à révocation |
+| Jeton push | rappels | consentement | jusqu'à révocation ou déconnexion |
 | Signaux de vérification | qualité du contenu | intérêt légitime | 24 mois, puis anonymisés |
 | Événements analytics | amélioration produit | consentement (bannière au premier lancement, refus possible) | 12 mois, PostHog UE |
 | Crash reports | fiabilité | intérêt légitime | 90 jours |
@@ -119,6 +119,14 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Accepté par :** proposé par le chef de projet le 2026-11-03 ; accepté par l'opérateur à la fusion de [#637](https://github.com/Inprogress-Agency/widoo-app/pull/637), sa demande de fusion valant accord (exception d'origine : Paul Thiberville, par délégation d'Ilan, le 2026-10-05)
 - **Date :** 2026-11-03
 - **Date de révision :** 2026-12-05 ([#280](https://github.com/Inprogress-Agency/widoo-app/issues/280)), ou plus tôt si une version corrigée devient atteignable : une zod 3 corrigée ou un `@expo/cli` sur zod 4, une version d'`expo-router` sans `query-string` 7. L'identifiant sort alors de `ignoreGhsas`.
+
+### Limites de débit comptées en mémoire de chaque instance
+- **Contexte :** `@fastify/rate-limit` compte en mémoire de chaque instance (limite globale, recherche, fiche, `/geocode`, « Nous écrire » 5/h, export 5/h, et les limites à venir du lien de connexion, D-090) ; avec 2 instances au plus (`--max-instances=2`), une limite vaut au pire le double, et un redémarrage la remet à zéro ; les limites par compte et par jour (création de lieu…) sont déjà comptées en base.
+- **Raison de l'acceptation :** effet borné au double ; partager les compteurs ajouterait une table et une requête à chaque appel.
+- **PR :** [#449](https://github.com/Inprogress-Agency/widoo-app/pull/449) ([#206](https://github.com/Inprogress-Agency/widoo-app/issues/206))
+- **Accepté par :** le chef de projet, par délégation d'Ilan
+- **Date :** 2026-11-03
+- **Date de révision :** préparation de la production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)), ou plus tôt si `--max-instances` dépasse 2 ou si un abus de « Nous écrire » est constaté ; on passera alors à une table Postgres partagée, pas à Redis.
 
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 
