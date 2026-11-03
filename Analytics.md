@@ -79,11 +79,12 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `place_flagged` (serveur) | `place_id`, `routes_affected` | H5 |
 
 ### Site (événements serveur, sans cookie)
-Envoyés par le serveur du site, sans cookie ni identifiant persistant ([Site-Web › Stack](Site-Web#stack), décision d'Ilan du 2026-09-28) ; D-120, [#576](https://github.com/Inprogress-Agency/widoo-app/issues/576).
+Envoyés par le serveur du site, sans cookie ni identifiant persistant ([Site-Web › Stack](Site-Web#stack), décision d'Ilan du 2026-09-28) ; D-120, D-122, [#576](https://github.com/Inprogress-Agency/widoo-app/issues/576).
 
 | Événement | Propriétés | Hypothèse |
 |---|---|---|
-| `partner_page_opened` | `partner` | ouverture de la page d'un partenaire (`/p/:slug`, [Site-Web](Site-Web#page-dun-partenaire-pslug)) |
+| `partner_page_opened` | `partner` (le slug du partenaire, sans préfixe ; la source `src` des autres événements garde `b2b-<slug>`, D-122) | ouverture de la page d'un partenaire (`/p/:slug`, [Site-Web](Site-Web#page-dun-partenaire-pslug)) |
+| `shared_route_opened` | `route_id`, `src` (facultatif : source de la visite quand le lien en porte une, `b2b-<slug>` pour un partenaire) | ouverture d'un parcours partagé (`/r/:id`), comptée sans cookie comme le veut [Site-Web › Stack](Site-Web#stack), ligne Mesure (D-122) |
 | `store_link_opened` | `src`, `platform` | passage vers l'App Store ou Google Play ; `src` = source de la visite (`b2b-<slug>` pour un partenaire) |
 
 ## KPI du MVP
@@ -99,4 +100,4 @@ Envoyés par le serveur du site, sans cookie ni identifiant persistant ([Site-We
 
 ## Tableaux PostHog à créer
 
-Funnel découverte (ouverture → zone → fiche → action), funnel création (démarré → étape → soumis → publié), usage des filtres par valeur, lieux signalés par semaine, Partenaires B2B, par source `b2b-*` (ouvertures de la page, passages vers les stores, installations attribuées ; lien depuis la fiche A-10, D-120).
+Funnel découverte (ouverture → zone → fiche → action), funnel création (démarré → étape → soumis → publié), usage des filtres par valeur, lieux signalés par semaine, Partenaires B2B, par source `b2b-*` (ouvertures de la page, lues par `partner`, le slug sans préfixe, D-122 ; passages vers les stores, installations attribuées ; lien depuis la fiche A-10, D-120).

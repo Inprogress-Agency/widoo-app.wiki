@@ -102,7 +102,7 @@ Objet vérifié : le lieu, pas le parcours. Un lieu vérifié bénéficie à tou
 
 ### Effets
 - `stale` : « Dernière vérification il y a N mois » en petit sous l'étape de la fiche (E-05), sans badge ni question (D-056) ; « Pas encore vérifié » pour un lieu sans `verified_at`. Rien sur les cards. La ligne disparaît quand le lieu redevient `verified`.
-- `flagged` : bandeau d'alerte sur tous les parcours concernés (« Un lieu de ce parcours a été signalé fermé »), entrée dans A-03, notification aux auteurs des parcours concernés.
+- `flagged` : bandeau d'alerte sur tous les parcours concernés (« Un lieu de ce parcours a été signalé fermé »), entrée dans A-03. Aucune notification aux auteurs au MVP (D-122, qui retire celle que prévoyait cette ligne) : un lieu `flagged` est un signal de la communauté, pas une décision de l'équipe, et n'a pas de type de notification ; l'auteur est prévenu quand son parcours passe à corriger (`route_needs_fix`, D-120, [Notifications au créateur](#notifications-au-créateur)), par exemple quand l'équipe ferme le lieu.
 - `closed` (décision admin) : les parcours concernés passent en `needs_fix`, l'auteur est notifié et doit remplacer l'étape.
 
 ### Anti-abus
@@ -137,7 +137,7 @@ Nombre de lieux distincts qu'un utilisateur a confirmés sur place (E-07) ou apr
 
 Décision du chef de projet, par délégation d'Ilan (D-120, [#613](https://github.com/Inprogress-Agency/widoo-app/issues/613)).
 
-- Un type par décision de l'équipe sur un parcours de l'auteur, jamais pour un geste de l'auteur, et un type pour chaque tranche de 10 programmations ; types et `payload` dans [Modele-de-Donnees › notifications](Modele-de-Donnees#notifications), tous sous la préférence `my_routes`.
+- Un type par décision de l'équipe sur un parcours de l'auteur, jamais pour un geste de l'auteur ni pour un lieu signalé (`flagged`, voir [Effets](#effets), D-122), et un type pour chaque tranche de 10 programmations ; types et `payload` dans [Modele-de-Donnees › notifications](Modele-de-Donnees#notifications), tous sous la préférence `my_routes`.
 - Le type suit la décision : Publier et Republier → `route_published` ; Demander des modifications, dans A-02 ou A-03 → `route_changes_requested` ; Refuser → `route_rejected` ; lieu fermé dans A-03 ou règle bloquante au recalcul de nuit → `route_needs_fix` ; Dépublier ou dépublication de nuit pour un lieu fermé définitivement → `route_unpublished`.
 - Textes dans la langue effective du destinataire (`users.locale`, sinon la langue du téléphone, D-062) ; la notification ouvre Parcours › Créés (E-08).
 - Décisions en push et en e-mail (gabarit commun de [E-22](Ecrans#e-22--e-mails-connexion-nouvelle-adresse-réponse-du-support) : objet = titre du push, son texte, le message de l'équipe s'il y en a, « Ouvrez Widoo, onglet Parcours, pour voir le détail. », sans bouton) ; programmations en push seulement.
@@ -148,7 +148,8 @@ Décision du chef de projet, par délégation d'Ilan (D-120, [#613](https://gith
 | `route_changes_requested` | Modifications demandées / L'équipe vous demande de retoucher « {titre} ». | Changes requested / The team asks you to edit “{title}”. |
 | `route_rejected` | Parcours refusé / « {titre} » n'est pas publié : {motif}. | Route rejected / “{title}” was not published: {reason}. |
 | `route_needs_fix` | Parcours à corriger / Une étape de « {titre} » n'est plus possible : remplacez-la. | Route to fix / A step of “{title}” is no longer possible: please replace it. |
-| `route_unpublished` | Parcours retiré / L'équipe a retiré « {titre} » : {motif}. | Route withdrawn / The team withdrew “{title}”: {reason}. |
+| `route_unpublished`, dépublication par l'équipe (Dépublier) | Parcours retiré / L'équipe a retiré « {titre} » : {motif}. | Route withdrawn / The team withdrew “{title}”: {reason}. |
+| `route_unpublished`, dépublication de nuit pour un lieu fermé définitivement (D-122) | Parcours retiré / « {titre} » est retiré : un de ses lieux a fermé définitivement. | Route withdrawn / “{title}” was withdrawn: one of its places has closed for good. |
 | `route_planned_milestone` | {n} personnes ont programmé votre parcours « {titre} » | {n} people have planned your route “{title}” |
 
 Révision (`isRevision`) : le texte devient « Vos modifications de « {titre} » sont en ligne. » (« Your changes to “{title}” are live. ») pour `route_published`, « Vos modifications de « {titre} » ne sont pas retenues : {motif}. » (« Your changes to “{title}” were not accepted: {reason}. ») pour `route_rejected`. Quand une version publiée reste en ligne, le texte ajoute « La version publiée reste en ligne. » (« The published version stays online. »).

@@ -34,12 +34,12 @@ Le site sert quatre choses : faire installer l'app (landing), ouvrir un parcours
 
 ## Page d'un partenaire (`/p/:slug`)
 
-> **Statut :** 🟡 Brouillon · décision du chef de projet, par délégation d'Ilan, le 2026-11-03 (D-116, D-121, [#347](https://github.com/Inprogress-Agency/widoo-app/issues/347)) · pas de planche : gabarit de [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+> **Statut :** 🟡 Brouillon · décision du chef de projet, par délégation d'Ilan, le 2026-11-03 (D-116, D-121, D-122, [#347](https://github.com/Inprogress-Agency/widoo-app/issues/347)) · pas de planche : gabarit de [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
 
 Page d'un partenaire B2B ([Admin-Web › A-10](Admin-Web#a-10--partenaires-b2b)), rendue côté serveur comme `/r/`, en français et en anglais (`/p/<slug>` redirige vers la langue du navigateur), qui lit `GET /public/partners/:slug`.
 
 - **Contenu, dans l'ordre :** en-tête du site ; « Les sorties choisies par {nom} », puis « Des parcours tout prêts, à suivre avec l'app Widoo. » ; les parcours choisis dans A-10, dans leur ordre, avec la carte de `/r/` (Premium compris), chacune vers `/r/<id>?src=b2b-<slug>` ; le bandeau final de la landing vers `/app?src=b2b-<slug>` ; pied de page.
-- **Règles :** page servie à un partenaire actif seulement ; toute autre réponse de l'API (inconnu, prospect, suspendu, résilié) donne la page introuvable (D-074) ; en `noindex`, car elle s'adresse aux clients du partenaire, pas aux moteurs, et jamais dans le sitemap (D-121) ; ouvertures comptées sans cookie, avec la source `b2b-<slug>`.
+- **Règles :** page servie à un partenaire actif seulement ; toute autre réponse de l'API (inconnu, prospect, suspendu, résilié) donne la page introuvable (D-074) ; en `noindex`, car elle s'adresse aux clients du partenaire, pas aux moteurs, et jamais dans le sitemap (D-121) ; ouvertures comptées sans cookie par `partner_page_opened`, avec `partner` = le slug, sans préfixe, les liens de la page portant la source `b2b-<slug>` ([Analytics › Site](Analytics#site-événements-serveur-sans-cookie), D-122).
 
 ## Référencement
 
