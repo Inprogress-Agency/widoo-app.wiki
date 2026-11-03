@@ -41,7 +41,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 | Favoris, programmations, historique de parcours | service | contrat | idem ; historique purgeable par l'utilisateur |
 | Position de l'appareil | centrage de la carte, tri par distance | consentement (permission OS) | jamais stockée côté serveur |
 | Jeton push | rappels | consentement | jusqu'à révocation ou déconnexion |
-| Signaux de vérification | qualité du contenu | intérêt légitime | 24 mois, puis anonymisés |
+| Signaux de vérification | qualité du contenu | intérêt légitime | 24 mois, puis anonymisés : compte, sortie, commentaire et relecteur retirés par la tâche de conservation de nuit (D-124, [#657](https://github.com/Inprogress-Agency/widoo-app/issues/657)) |
 | Événements analytics | amélioration produit | consentement (bannière au premier lancement, refus possible) | 12 mois, PostHog UE |
 | Crash reports | fiabilité | intérêt légitime | 90 jours |
 | Langue, préférences de notification (D-062) | service | contrat | vie du compte + 30 jours |
@@ -144,6 +144,7 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 
 - la purge des comptes supprimés à 30 jours et la suppression du compte Firebase ne sont pas implémentées (durées du tableau Données personnelles) ;
+- aucune tâche n'applique encore les autres durées du tableau : messages au support à 3 ans ([#663](https://github.com/Inprogress-Agency/widoo-app/issues/663)), journal de modération à 5 ans ([#666](https://github.com/Inprogress-Agency/widoo-app/issues/666)), anonymisation des signaux à 24 mois ([#657](https://github.com/Inprogress-Agency/widoo-app/issues/657)), suppression du client RevenueCat avec le compte ([#664](https://github.com/Inprogress-Agency/widoo-app/issues/664)) (D-123, D-124) ;
 - le consentement à la mesure d'audience ne peut pas encore être retiré dans l'app : le retrait est dessiné (interrupteur « Mesure d'audience » des Réglages, E-09, avec ou sans compte, D-060) mais pas implémenté ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107), [#188](https://github.com/Inprogress-Agency/widoo-app/issues/188)) ;
 - la politique de confidentialité reste à rédiger et à publier : la sheet de consentement du premier lancement (E-18, D-060) et les Réglages y renvoient ([#107](https://github.com/Inprogress-Agency/widoo-app/pull/107)).
 

@@ -247,17 +247,20 @@ Une photo supprimée perd sa ligne dans la transaction, puis son objet du stocka
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| place_id, user_id | uuid | |
+| place_id | uuid | |
+| user_id | uuid | nul une fois le signal anonymisé, à 24 mois (D-124) |
 | kind | enum `confirm, report` | |
 | reason | enum `closed_today, closed_temporarily, closed_permanently, wrong_hours, wrong_address, works, crowded, not_as_described, other` | pour `report` ; valeurs `closed_today`, `works`, `crowded`, `not_as_described` ajoutées par D-036 |
 | comment | text | seulement pour `other`, 80 caractères (D-036) |
 | weight | numeric | calculé à l'insertion |
-| context_planned_route_id | uuid | obligatoire depuis D-056 : un lieu ne se confirme ou ne se signale que pendant ou après une sortie (E-07, E-15) |
+| context_planned_route_id | uuid | obligatoire à l'écriture depuis D-056 : un lieu ne se confirme ou ne se signale que pendant ou après une sortie (E-07, E-15) ; nul une fois le signal anonymisé, en même temps que `user_id` (D-124) |
 | status | enum `open, accepted, rejected` | |
 | reviewed_by, reviewed_at | | |
 | created_at | timestamptz | |
 
 Unique partiel `(place_id, user_id)` sur 7 jours glissants appliqué côté API.
+
+Anonymisation à 24 mois (D-124, [#657](https://github.com/Inprogress-Agency/widoo-app/issues/657)) : la tâche de conservation de nuit ([#663](https://github.com/Inprogress-Agency/widoo-app/issues/663)) vide `user_id`, `context_planned_route_id`, `comment` et `reviewed_by` des signaux créés il y a plus de 24 mois ; `place_id`, `kind`, `reason`, `weight`, `status`, `reviewed_at` et `created_at` restent, pour l'état et l'historique du lieu. `user_id` et `context_planned_route_id` sont nuls ensemble ou renseignés ensemble (contrainte `check`). Un signal anonymisé ne compte plus dans les règles propres à un compte (7 jours, 3 rejets), qui portent toutes sur des durées plus courtes, sauf le compte des rejets, borné de fait à 24 mois.
 
 ### route_reports (D-056)
 | Colonne | Type | Notes |
