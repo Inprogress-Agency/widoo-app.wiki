@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #434 #436 #438 #452 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #434 #436 #438 #452 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -56,6 +56,8 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | role | enum `user, editor, moderator, admin` | |
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
 | plan_expires_at | timestamptz | |
+| plan_product | enum `monthly, annual, pass_7d` | nullable ; formule du store en cours, écrite par le webhook RevenueCat ; `null` en gratuit et pour un Premium offert (`plan_source = gift`) (D-116) |
+| plan_will_renew | boolean | défaut `false` ; `true` tant que l'abonnement se renouvelle ; résilié dans le store : `false`, Premium jusqu'à `plan_expires_at` ; toujours `false` pour le pass (D-116) |
 | revenuecat_app_user_id | text | identifiant RevenueCat du compte : son `firebase_uid`, compte anonyme compris (D-099) |
 | is_anonymous | boolean | défaut `false` ; `true` pour un compte anonyme Firebase, créé par l'app avant la première opération du store faite sans compte (D-099), lu dans le jeton (fournisseur `anonymous`) ; repasse à `false` quand une identité Apple, Google ou e-mail est liée au compte |
 | merged_into_id | uuid | nullable (D-099) : compte connecté dans lequel un compte anonyme a été fusionné (`POST /me/merge-anonymous`) ; un événement RevenueCat qui nomme encore le compte anonyme s'applique à ce compte |
@@ -157,7 +159,7 @@ Copie de travail d'un parcours en ligne (publié ou à corriger), créée à sa 
 | place_id | uuid | |
 | title | text | nullable, sinon nom du lieu |
 | description | text | 600 caractères au plus ; le mot du créateur : « Le mot de {prénom} » dans E-07, conseil dans E-05 ; facultatif |
-| highlights | text[] | « À ne pas manquer » dans E-07, 1 à 3 points, facultatif (D-029) |
+| highlights | text[] | « À ne pas manquer » dans E-07, 1 à 3 points de 80 caractères au plus, facultatif (D-029, D-116) |
 | audio_path, audio_duration_s | text, smallint | piste audio du créateur, colonne gardée mais hors MVP : aucun écran ni lecteur (D-029) |
 | duration_min | smallint | |
 | cost_per_person | numeric | estimé, nullable |

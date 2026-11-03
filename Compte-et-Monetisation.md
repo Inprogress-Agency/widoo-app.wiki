@@ -1,6 +1,6 @@
 # Compte et monétisation
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #383 #413 #435 #436 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #383 #413 #424 #435 #436 #531
 
 ## Principe
 
@@ -52,7 +52,7 @@ Les champs de monétisation (`users.plan`, `routes.access`, `steps.booking_provi
 | Vérification, notation | oui | oui |
 
 - Formules Premium (révision du 2026-09-28) : abonnement mensuel et annuel ; pass 7 jours, achat non renouvelable (accès Premium complet pendant 7 jours) ; déblocage d'un parcours à l'unité, achat définitif pour ce parcours (`route_unlocks`). Prix (fixés le 2026-09-28 sur délégation d'Ilan, à partir de l'abonnement à 3,99 € par mois) : pass 7 jours 2,99 €, déblocage d'un parcours 1,99 € ; deux déblocages coûtent autant qu'un mois d'abonnement, ce qui oriente les réguliers vers l'abonnement et laisse le pass aux séjours courts.
-- Abonnement mensuel et annuel par achat intégré (Apple et Google l'imposent pour du contenu numérique). Gestion via RevenueCat pour ne pas réimplémenter les reçus, les renouvellements et la restauration ; l'API reçoit les webhooks RevenueCat et met à jour `users.plan` et `plan_expires_at`.
+- Abonnement mensuel et annuel par achat intégré (Apple et Google l'imposent pour du contenu numérique). Gestion via RevenueCat pour ne pas réimplémenter les reçus, les renouvellements et la restauration ; l'API reçoit les webhooks RevenueCat et met à jour `users.plan`, `plan_expires_at`, `plan_product` (formule) et `plan_will_renew` (renouvellement), que les Réglages affichent (D-116).
 - Prix décidés (21 septembre 2026, prix mensuel révisé le 25 septembre, D-040) : 3,99 € par mois, 29,99 € par an. Le prix n'est jamais en dur dans l'app, il vient du store.
 - Essai gratuit de 7 jours sur les deux abonnements (décision d'Ilan, 25 septembre 2026, D-040) : offre d'introduction des stores (une fois par compte Apple ou Google), rappel et résiliation gérés par le store ; sans droit à l'essai, le bouton devient « S'abonner ». Les deux produits RevenueCat portent l'offre.
 - Issues de l'achat (D-044) : annulation dans la fenêtre du store sans message ; échec en toast « Achat impossible » avec « Réessayer » ; achat en attente d'une validation (contrôle parental, paiement différé) : Premium s'active à la validation, par le webhook RevenueCat ; « Restaurer les achats » passe par la restauration de RevenueCat et rend l'abonnement et le pass ; les parcours achetés seuls sont rattachés au compte Widoo (`route_unlocks`) et ne dépendent pas de la restauration du store (D-073) ; toast si rien n'est trouvé ; hors connexion, achat et restauration désactivés.

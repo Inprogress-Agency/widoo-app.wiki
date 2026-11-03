@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #306 #393 #397 #446 #450 #454 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -21,7 +21,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 - Validation Zod de toute entrée et de toute sortie de l'API, refus par défaut en cas d'échec ; textes libres nettoyés (longueur, pas de HTML), URL de réservation limitées à `https` et à une liste de domaines connus ou marquées « lien externe non vérifié ».
 - Requêtes paramétrées via Drizzle ; aucune concaténation SQL.
 - Limitation de débit : recherche 60/min par IP, fiche d'un parcours (`GET /routes/:id`, des requêtes Mapbox à chaque ouverture) 60/min par IP (D-093), création de lieu 20/jour par compte, signaux 30/jour par compte, upload 50/jour, lien de connexion un envoi par adresse toutes les 30 s et 5/heure, 30/heure par IP (D-090).
-- Clés tierces : les clés publiques embarquées (Mapbox, Firebase) sont restreintes aux bundle ids et aux URL ; Directions et Geocoding passent par l'API avec limitation de débit, jamais depuis l'app pour les usages facturables ; Geocoding sans cache serveur au MVP (résultats temporaires de Mapbox, qu'il est interdit de conserver, D-081).
+- Clés tierces : les clés publiques embarquées sont restreintes : Firebase par application (bundle id iOS, package et empreinte SHA-1 Android, adresses de l'admin pour sa clé web) et aux API Firebase utilisées ; Mapbox, qui ne restreint pas un SDK natif, par un jeton public dédié à chaque client (`widoo-mobile` pour l'app, un jeton restreint aux adresses de l'admin pour sa carte), limité aux scopes `STYLES:TILES`, `STYLES:READ`, `FONTS:READ`, sans scope secret, tourné en cas de fuite ou d'abus et surveillé par une alerte de consommation (D-116, [#265](https://github.com/Inprogress-Agency/widoo-app/issues/265)) ; Directions et Geocoding passent par l'API avec limitation de débit, jamais depuis l'app pour les usages facturables ; Geocoding sans cache serveur au MVP (résultats temporaires de Mapbox, qu'il est interdit de conserver, D-081).
 - Upload : URL signées, type et taille vérifiés (10 Mo max), redimensionnement serveur qui réencode l'image (supprime les métadonnées EXIF, dont la position GPS).
 - Secrets dans Secret Manager. Aucun secret, jeton, cookie ni donnée personnelle réelle (e-mail, nom, photo…) dans Git, le code de l'app, les tests, les logs, les prompts, rapports et transcriptions d'agents ou les sorties de commande ; les recettes utilisent des données fictives.
 - Staging et production séparés (projets ou instances distincts), données fictives en staging ; voir [Architecture-Technique › Environnements](Architecture-Technique#environnements).
@@ -127,6 +127,14 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **Accepté par :** le chef de projet, par délégation d'Ilan
 - **Date :** 2026-11-03
 - **Date de révision :** préparation de la production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)), ou plus tôt si `--max-instances` dépasse 2 ou si un abus de « Nous écrire » est constaté ; on passera alors à une table Postgres partagée, pas à Redis.
+
+### Staging : jeton des tâches planifiées lisible dans Cloud Scheduler
+- **Contexte :** en staging, Cloud Scheduler appelle les routes internes avec `Authorization: Bearer <INTERNAL_TOKEN>` ([API › Interne](API#interne-jeton-de-service-cloud-scheduler)) ; l'en-tête `Authorization` de chaque job s'affiche dans la console et dans `gcloud scheduler jobs describe` pour tout compte qui lit Cloud Scheduler.
+- **Raison de l'acceptation :** staging seulement, données fictives ; le jeton ne lance que des recalculs. Il disparaît avec le jeton OIDC de Cloud Scheduler, vérifié par l'API, sans secret partagé, retenu pour staging comme pour la production (D-116).
+- **PR :** [#400](https://github.com/Inprogress-Agency/widoo-app/pull/400) ([#408](https://github.com/Inprogress-Agency/widoo-app/issues/408))
+- **Accepté par :** le chef de projet, par délégation d'Ilan
+- **Date :** 2026-11-03
+- **Date de révision :** à la livraison de l'OIDC, au plus tard à la préparation de la production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)).
 
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 

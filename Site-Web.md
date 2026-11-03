@@ -1,8 +1,8 @@
 # Site web
 
-> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28, hébergement revu le 2026-10-20 (D-106 : Vercel) · **Tickets :** epic #235 (#233 socle, #236 à #243, #234) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28, hébergement revu le 2026-10-20 (D-106 : Vercel) ; page d'un partenaire ajoutée le 2026-11-03 (D-116, section en 🟡) · **Tickets :** epic #235 (#233 socle, #236 à #243, #234, #347) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
 
-Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur l'hébergement prévu au départ (Cloud Run, remplacé par Vercel, D-106) (voir « Écarts avec le modèle »).
+Le site sert quatre choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels), présenter les parcours choisis par un partenaire B2B (`/p/:slug`, D-116) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur l'hébergement prévu au départ (Cloud Run, remplacé par Vercel, D-106) (voir « Écarts avec le modèle »).
 
 ## Domaines
 
@@ -31,6 +31,15 @@ Le site sert trois choses : faire installer l'app (landing), ouvrir un parcours 
 - **Pages légales** : statiques, revalidées quand `GET /legal/:doc` change de version.
 - **Images** : `next/image` (AVIF, WebP, tailles adaptées), photos des parcours servies depuis Cloud Storage via le CDN ; images décoratives en SVG en ligne.
 - **Polices** : Plus Jakarta Sans via `next/font` (auto-hébergée, sous-ensembles latins, `display: swap`), deux graisses (500, 800).
+
+## Page d'un partenaire (`/p/:slug`)
+
+> **Statut :** 🟡 Brouillon · décision du chef de projet, par délégation d'Ilan, le 2026-11-03 (D-116, [#347](https://github.com/Inprogress-Agency/widoo-app/issues/347)) · pas de planche : gabarit de [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+
+Page d'un partenaire B2B ([Admin-Web › A-10](Admin-Web#a-10--partenaires-b2b)), rendue côté serveur comme `/r/`, en français et en anglais (`/p/<slug>` redirige vers la langue du navigateur), qui lit `GET /public/partners/:slug`.
+
+- **Contenu, dans l'ordre :** en-tête du site ; « Les sorties choisies par {nom} », puis « Des parcours tout prêts, à suivre avec l'app Widoo. » ; les parcours choisis dans A-10, dans leur ordre, avec la carte de `/r/` (Premium compris), chacune vers `/r/<id>?src=b2b-<slug>` ; le bandeau final de la landing vers `/app?src=b2b-<slug>` ; pied de page.
+- **Règles :** page servie à un partenaire actif seulement ; toute autre réponse de l'API (inconnu, prospect, suspendu, résilié) donne la page introuvable (D-074) ; jamais dans le sitemap ; ouvertures comptées sans cookie, avec la source `b2b-<slug>`.
 
 ## Référencement
 

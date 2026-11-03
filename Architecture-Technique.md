@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-21 · **Tickets :** #125 #135 #162 #397 #450 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #125 #135 #162 #265 #397 #408 #450 #531
 
 ## Choix et justifications
 
@@ -62,7 +62,9 @@ Langue : code, identifiants, commits et noms de fichiers en anglais ; wiki, issu
 
 Une fusion sur `main` n'autorise pas un déploiement en production. L'API staging se déploie automatiquement depuis `main` ; la production se déploie par une action manuelle d'Ilan ou de Paul, après un staging vert. Un rollback applicatif ne restaure pas une donnée supprimée.
 
-Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l'app (seules les clés publiques Mapbox et Firebase sont embarquées, restreintes par bundle id).
+Secrets dans Secret Manager, injectés par Cloud Run ; jamais dans Git ni dans l'app (seules les clés publiques Mapbox et Firebase sont embarquées, restreintes selon [Securite-et-RGPD › Propriétés obligatoires](Securite-et-RGPD#propriétés-obligatoires), D-116).
+
+Tâches planifiées : jeton OIDC de Cloud Scheduler, sans secret partagé, en staging comme en production (D-116, [API › Interne](API#interne-jeton-de-service-cloud-scheduler)) ; d'ici sa livraison, staging garde le jeton partagé `INTERNAL_TOKEN` (risque accepté, [Securite-et-RGPD › Risques acceptés](Securite-et-RGPD#risques-acceptés)).
 
 ### E-mails par environnement
 
