@@ -1,6 +1,6 @@
 # Création et modération
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #433 #436
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #433 #436 #523 #534 #613 #618
 
 Les parcours sont créés dans l'app mobile par les utilisateurs et par l'équipe Widoo, avec le même éditeur, dès le MVP (décision d'Ilan, 21 septembre 2026). Pour contenir le risque de qualité : la création et l'usage privé se font sans validation (premier parcours offert à tout compte, les suivants avec Premium, D-023) ; la publication publique passe par la modération ; la cohérence est calculée par [Orchestration](Orchestration) plutôt que saisie par le créateur, la qualité éditoriale est jugée par un humain.
 
@@ -16,10 +16,12 @@ stateDiagram-v2
   pending --> changes_requested : demander des modifications
   pending --> rejected : refuser
   changes_requested --> pending : resoumettre
-  published --> needs_fix : lieu fermé / règle bloquante
+  published --> needs_fix : lieu fermé / règle bloquante / modifications demandées (A-03)
   needs_fix --> published : révision validée
+  needs_fix --> unpublished : dépublication par l'équipe
   published --> unpublished : dépublication admin ou auteur
   unpublished --> pending : corrigé et resoumis par l'auteur
+  unpublished --> published : republier (A-04)
   rejected --> draft : reprendre
 ```
 
@@ -127,10 +129,26 @@ Nombre de lieux distincts qu'un utilisateur a confirmés sur place (E-07) ou apr
 - À la fin d'un parcours réalisé (E-15), note de 1 à 5 demandée mais facultative (D-029) : « Terminer » clôt la sortie sans note, et un parcours non noté se note plus tard depuis Passés. Commentaire facultatif de 280 caractères, proposé une fois la note donnée. Modifiable depuis Passés.
 - Une note par utilisateur et par parcours ; une nouvelle réalisation met à jour la note existante.
 - Seul un Go terminé ou clos avec au moins la moitié des étapes faites permet de noter : pas d'avis sans sortie. Une étape passée (« Passer cette étape ») ne compte pas comme faite mais n'empêche pas de noter ; un parcours arrêté ne se note pas (D-033).
-- Moyenne et nombre d'avis dénormalisés dans `routes.stats`, recalculés à chaque note. Affichage à partir de 1 avis, moyenne bayésienne pour la recommandation.
-- Les commentaires sont visibles sur la fiche (les 5 derniers, puis « voir tout »), signalables, et masquables par un modérateur. Le créateur ne répond pas au MVP.
+- Moyenne et nombre d'avis dénormalisés dans `routes.stats`, recalculés à chaque note. Un avis masqué par un modérateur sort de la moyenne et du nombre d'avis. Un avis dont l'auteur n'a pas de prénom compte dans la moyenne mais n'est pas listé. Les avis d'un compte supprimé restent listés, signés « Membre Widoo » (D-025). Affichage à partir de 1 avis, moyenne bayésienne pour la recommandation (D-120).
+- Les commentaires sont visibles sur la fiche (les 5 derniers, puis « voir tout ») et signalables ; un modérateur masque l'avis entier, note et commentaire (A-03). Le créateur ne répond pas au MVP.
 - Un parcours dont la moyenne passe sous 2,5 avec au moins 5 avis entre dans A-03 › Parcours pour relecture (décision d'Ilan du 2026-10-09, D-086), pas dans la file A-02 : signalement automatique `low_rating`, sans signaleur ; actions Garder (le signalement est clos, il ne se rouvre qu'avec 5 nouveaux avis), Demander des modifications à l'auteur, Dépublier.
 
 ## Notifications au créateur
 
-Publication, demande de modifications, refus, parcours à corriger, et chaque tranche de 10 programmations de son parcours (« 10 personnes ont programmé votre balade »). Push et e-mail selon préférences.
+Décision du chef de projet, par délégation d'Ilan (D-120, [#613](https://github.com/Inprogress-Agency/widoo-app/issues/613)).
+
+- Un type par décision de l'équipe sur un parcours de l'auteur, jamais pour un geste de l'auteur, et un type pour chaque tranche de 10 programmations ; types et `payload` dans [Modele-de-Donnees › notifications](Modele-de-Donnees#notifications), tous sous la préférence `my_routes`.
+- Le type suit la décision : Publier et Republier → `route_published` ; Demander des modifications, dans A-02 ou A-03 → `route_changes_requested` ; Refuser → `route_rejected` ; lieu fermé dans A-03 ou règle bloquante au recalcul de nuit → `route_needs_fix` ; Dépublier ou dépublication de nuit pour un lieu fermé définitivement → `route_unpublished`.
+- Textes dans la langue effective du destinataire (`users.locale`, sinon la langue du téléphone, D-062) ; la notification ouvre Parcours › Créés (E-08).
+- Décisions en push et en e-mail (gabarit commun de [E-22](Ecrans#e-22--e-mails-connexion-nouvelle-adresse-réponse-du-support) : objet = titre du push, son texte, le message de l'équipe s'il y en a, « Ouvrez Widoo, onglet Parcours, pour voir le détail. », sans bouton) ; programmations en push seulement.
+
+| Type | Français (titre / texte) | Anglais (titre / texte) |
+| --- | --- | --- |
+| `route_published` | Votre parcours est en ligne / « {titre} » est publié. | Your route is live / “{title}” is published. |
+| `route_changes_requested` | Modifications demandées / L'équipe vous demande de retoucher « {titre} ». | Changes requested / The team asks you to edit “{title}”. |
+| `route_rejected` | Parcours refusé / « {titre} » n'est pas publié : {motif}. | Route rejected / “{title}” was not published: {reason}. |
+| `route_needs_fix` | Parcours à corriger / Une étape de « {titre} » n'est plus possible : remplacez-la. | Route to fix / A step of “{title}” is no longer possible: please replace it. |
+| `route_unpublished` | Parcours retiré / L'équipe a retiré « {titre} » : {motif}. | Route withdrawn / The team withdrew “{title}”: {reason}. |
+| `route_planned_milestone` | {n} personnes ont programmé votre parcours « {titre} » | {n} people have planned your route “{title}” |
+
+Révision (`isRevision`) : le texte devient « Vos modifications de « {titre} » sont en ligne. » (« Your changes to “{title}” are live. ») pour `route_published`, « Vos modifications de « {titre} » ne sont pas retenues : {motif}. » (« Your changes to “{title}” were not accepted: {reason}. ») pour `route_rejected`. Quand une version publiée reste en ligne, le texte ajoute « La version publiée reste en ligne. » (« The published version stays online. »).

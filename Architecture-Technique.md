@@ -1,6 +1,6 @@
 # Architecture technique
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #125 #135 #162 #265 #397 #408 #427 #450 #456 #464 #470 #472 #485 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #125 #135 #162 #265 #397 #408 #427 #450 #456 #464 #470 #472 #485 #486 #492 #531
 
 ## Choix et justifications
 
@@ -22,7 +22,7 @@
 | E-mails | Brevo (UE) | E-mails transactionnels en français et en anglais : lien de connexion envoyé par l'API (lien Firebase généré par l'Admin SDK, modèle Widoo), confirmation de changement d'adresse, réponses du support ; offre gratuite au lancement (décision d'Ilan du 2026-09-28). Lien de connexion par Brevo à partir de la v0.4 ; d'ici là, l'e-mail standard de Firebase, pour les tests de l'équipe (décision d'Ilan du 2026-10-14, D-090). Expéditeur par environnement : [E-mails par environnement](#e-mails-par-environnement) (D-105, D-110) |
 | Site web | Next.js (`apps/web` du monorepo) sur Vercel (choix d'Ilan du 2026-10-20, D-106, à la place de Cloud Run), détail dans [Site-Web](Site-Web) | Landing et pages de lien `/r/:id` (E-21) : rendu serveur pour l'aperçu des liens (Open Graph), React et types partagés avec l'API ; liens universels et App Links sur le même domaine ; mesure des clics vers les stores sans cookie, donc sans bannière de consentement (décision d'Ilan du 2026-09-28) |
 | Météo | Open-Meteo | Gratuit, sans clé, cache 30 min |
-| Données de transport | Île-de-France Mobilités, « Gares et stations du réseau ferré d'Île-de-France (par ligne) », Licence Ouverte v2.0 (Etalab), dans `apps/api/src/transit/generated/stations.json` | Accès calculé (D-050) ; source et date affichées sous l'accès de E-05 (D-117) |
+| Données de transport | Île-de-France Mobilités, « Gares et stations du réseau ferré d'Île-de-France (par ligne) », Licence Ouverte v2.0 (Etalab), dans `apps/api/src/transit/generated/stations.json` | Accès calculé (D-050) ; source et date affichées sous l'accès de E-05 (D-117) ; jeu rafraîchi chaque trimestre par une action planifiée qui ouvre une PR du diff ([Orchestration › Recalcul périodique](Orchestration#recalcul-périodique), D-120) |
 | Abonnements | RevenueCat (`react-native-purchases`) | Achats intégrés Apple et Google, reçus, renouvellements, restauration, webhooks vers l'API ; gratuit sous 2 500 $ de revenus mensuels |
 | Analytics | PostHog (cloud UE) | Événements produit, funnels, feature flags |
 | Crash | Sentry | Mobile et API |
@@ -114,7 +114,7 @@ Pourquoi : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le
 - Validation Zod à l'entrée et à la sortie (`fastify-type-provider-zod`), OpenAPI généré.
 - Auth : en-tête `Authorization: Bearer <firebase id token>`, vérifié par le SDK Admin, utilisateur chargé ou créé à la volée. Endpoints publics sans jeton.
 - Erreurs : format unique `{ code, message, details }` avec codes stables.
-- Limitation de débit par IP et par utilisateur (`@fastify/rate-limit`), plus stricte sur la création de lieux et les signaux.
+- Limitation de débit par IP (`@fastify/rate-limit`, comptée en mémoire de chaque instance) et refus 401 répétés limités par jeton ([API › Conventions](API#conventions)) ; les limites par compte et par jour (création de lieux, signaux, upload) sont comptées en base (risque accepté de D-115, [Securite-et-RGPD › Risques acceptés](Securite-et-RGPD#risques-acceptés) ; D-120).
 - Journalisation structurée (pino), sans donnée personnelle ; identifiant de requête propagé.
 
 ## Mobile

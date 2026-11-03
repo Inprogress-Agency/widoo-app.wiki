@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #426 #434 #436 #438 #445 #452 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #426 #434 #436 #438 #445 #452 #460 #466 #477 #523 #531 #534 #613
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -49,7 +49,7 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| firebase_uid | text unique | |
+| firebase_uid | text | unique parmi les comptes actifs (`deleted_at` nul) ; la ligne supprimée le garde jusqu'à la purge, pour refuser les sessions ouvertes avant la suppression (D-120) |
 | email | text | nullable (Apple relay) |
 | first_name | text | prénom ou pseudo, affiché sur le profil et les cards |
 | avatar_url | text | URL de la variante 400 px du média `user`, posée par le traitement ; nul = initiale (D-119, [#426](https://github.com/Inprogress-Agency/widoo-app/issues/426)) |
@@ -68,7 +68,7 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | certified_override | enum `none, granted, revoked` | choix de l'équipe dans l'admin, l'emporte sur le calcul ; défaut `none` |
 | certified_at | timestamptz | date d'obtention du badge, nullable |
 | trust_score | numeric | pondération des signaux, défaut 1.0 |
-| notification_prefs | jsonb | `{ reminders, next_day, my_routes }`, booléens, `true` par défaut (D-062, E-19) : `reminders` rappels de la veille et de H-1 ; `next_day` notification `go_closed` de 10:00 ; `my_routes` publication, corrections demandées, `report_resolved` |
+| notification_prefs | jsonb | `{ reminders, next_day, my_routes }`, booléens, `true` par défaut (D-062, E-19) : `reminders` rappels de la veille et de H-1 ; `next_day` notification `go_closed` de 10:00 ; `my_routes` décisions de l'équipe sur ses parcours et tranches de programmations (`route_*`, D-120), `report_resolved` |
 | locale | text | nullable : `fr` ou `en` ; nul = langue du téléphone (D-062). Langue des notifications et des e-mails |
 | created_at, deleted_at | timestamptz | soft delete puis purge |
 
@@ -129,7 +129,7 @@ Absence de ligne pour un jour = fermé ce jour ; absence totale = horaires incon
 | conditions | text[] | saisies + dérivées |
 | transport | enum `walk, bike, metro, car` | dérivé des trajets : mode qui couvre le plus de distance ; les autres modes servent de valeurs secondaires du filtre (D-048) |
 | suggested_start | time | heure de départ choisie par le créateur ; vide = calculée (D-048, D-050) |
-| tips | text[] | « À prévoir » : lignes du créateur seulement, 3 au plus ; les suggestions sont calculées dans `computed` (D-048, D-050) |
+| tips | text[] | « À prévoir » : lignes du créateur seulement, 3 au plus, 80 caractères chacune (D-120) ; les suggestions sont calculées dans `computed` (D-048, D-050) |
 | tips_hidden | text[] | clés des suggestions « À prévoir » désactivées par le créateur (D-050) |
 | start_location | geography(Point) | première étape, index GiST |
 | bounds | geography(Polygon) | enveloppe des étapes |
@@ -203,7 +203,7 @@ Une photo supprimée perd sa ligne dans la transaction, puis son objet du stocka
 | user_id, route_id | uuid | |
 | route_revision_snapshot | jsonb | ce que l'utilisateur a programmé, figé |
 | starts_at | timestamptz | |
-| started_at | timestamptz | nullable ; posé à chaque passage à `in_progress` (« C'est parti », « Relancer ») ; borne basse de l'heure `occurredAt` des actions du Go (D-102, API › Favoris et programmation) |
+| started_at | timestamptz | nullable ; posé à chaque passage à `in_progress` (« C'est parti », « Relancer ») ; borne basse de l'heure `occurredAt` des actions du Go (D-102, API › Favoris et programmation) ; début de la durée de sortie (E-15, `go_completed`, D-120) |
 | status | enum `planned, in_progress, completed, stopped, cancelled, missed` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) ; `missed` : date passée sans lancement, posé par le job de 4:00 du lendemain, « Pas fait » dans les parcours passés, « Reprogrammer » remet `planned` avec un nouveau `starts_at`, ne compte pas comme une sortie terminée ; `cancelled` : « Annuler la sortie », réversible par « Rétablir » tant que le toast est affiché (D-038) |
 | timeline | jsonb | heures calculées par étape |
 | checklist | jsonb | « À préparer » : `{ stepId, isChecked }` par réservation, `{ tipIndex, isChecked }` par conseil (rang dans `tips` du snapshot) (D-117) |
@@ -221,7 +221,7 @@ Une photo supprimée perd sa ligne dans la transaction, puis son objet du stocka
 | planned_route_id | uuid | la réalisation qui donne le droit de noter |
 | rating | smallint | 1 à 5 |
 | comment | text | 280 caractères max, nullable |
-| status | enum `visible, hidden` | masquage par un modérateur |
+| status | enum `visible, hidden` | masquage par un modérateur : un avis `hidden` sort de la moyenne et du nombre d'avis de `routes.stats` (D-120) |
 | created_at, updated_at | timestamptz | |
 
 ### user_anecdotes
@@ -235,7 +235,7 @@ Une photo supprimée perd sa ligne dans la transaction, puis son objet du stocka
 `(user_id, position)` et `(user_id, question_key)` uniques (D-023).
 
 ### anecdote_questions
-`key`, `label`, `position`, `is_active`. Huit questions au lancement, listées avec leur clé dans [Ecrans › E-09](Ecrans#e-09--mon-profil-et-r%C3%A9glages) (D-026), gérées côté serveur et servies par `/config`.
+`key`, `label`, `position`, `is_active`. Huit questions au lancement, listées avec leur clé dans [Ecrans › E-09](Ecrans#e-09--mon-profil-et-r%C3%A9glages) (D-026), gérées côté serveur et servies par `/config`. Le libellé affiché vient des traductions de l'app, par la clé ; `label` sert de repli ; une nouvelle question entre dans les traductions de l'app avant d'être activée (D-120).
 
 ### user_featured_routes
 `user_id`, `route_id` (parcours publié de l'utilisateur), `position` (1 à 3) ; `(user_id, position)` et `(user_id, route_id)` uniques. La ligne disparaît si le parcours n'est plus publié (D-023).
@@ -282,7 +282,7 @@ La note de résolution va dans `admin_actions.reason` (A-12).
 `route_id`, `actor_id`, `action` (`publish, request_changes, reject, unpublish, edit`), `reason_code`, `message`, `created_at`. Journal immuable.
 
 ### notifications
-`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056).
+`user_id`, `kind`, `payload` jsonb, `read_at`, `sent_push_at`, `sent_email_at`. Historique et centre de notifications futur. `kind` `go_closed` : notification de 10:00 après une clôture automatique, seulement si la note est possible et pas encore donnée (D-033). `kind` `report_resolved` : retour au signaleur quand son signalement de lieu ou de parcours mène à une correction (D-056). `kind` `route_published`, `route_changes_requested`, `route_rejected`, `route_needs_fix`, `route_unpublished` (décisions de l'équipe sur un parcours de l'auteur) et `route_planned_milestone` (tranche de 10 programmations) ; `payload` `{ routeId, routeTitle, isRevision, reasonCode?, message?, count? }` ; préférence `my_routes` (D-120, [Creation-et-Moderation › Notifications au créateur](Creation-et-Moderation#notifications-au-créateur)).
 
 ### route_unlocks
 Déblocage définitif d'un parcours Premium, acheté à l'unité (décision d'Ilan du 2026-09-28) ou offert par l'équipe depuis A-06 : `user_id`, `route_id`, `store_transaction_id` (unique : une ligne par achat, un webhook reçu deux fois n'écrit rien de plus ; nul pour un parcours offert), `source` (`store`, `gift` : offert depuis A-06, sans le store, PR [#499](https://github.com/Inprogress-Agency/widoo-app/pull/499)), `created_at`. Clé (`user_id`, `route_id`). Le pass 7 jours ne crée pas de ligne ici : il passe par `users.plan` et `plan_expires_at` (webhook RevenueCat), comme l'abonnement.

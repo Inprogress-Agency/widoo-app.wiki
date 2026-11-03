@@ -74,7 +74,7 @@ Comprendre un parcours, l'enregistrer, voir qui l'a créé.
 - Ajouter favoris, partage par lien et deep links
 - Afficher le profil public de créateur (E-16) — prêt
 - Migration profil : colonnes users (bio…), tables user_anecdotes, anecdote_questions, user_featured_routes, seuils de certification dans settings — prêt
-- Aligner la suppression de compte sur D-025 et permettre la réinscription — prêt
+- Aligner la suppression de compte sur D-025 et permettre la réinscription — fait (PR #461 ; avis encore effacés, à anonymiser, D-120)
 
 ### Epic — Fiche parcours et orchestration
 

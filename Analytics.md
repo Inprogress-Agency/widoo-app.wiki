@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #308 #324 #383 #403 #415 #425 #427 #445 #447
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #308 #324 #383 #403 #415 #425 #427 #445 #447 #523 #576
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -17,6 +17,7 @@ Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` 
 |---|---|---|
 | `app_opened` | `cold_start` | |
 | `analytics_consent_given` | | envoyé seulement après « Accepter » (premier événement autorisé) ; rien n'est envoyé après un refus (décision d'Ilan du 2026-09-28, D-060) |
+| `install_attributed` | `src` (source donnée par le lien différé, `b2b-<slug>` pour un partenaire) | envoyé par l'app au premier lancement quand le lien différé donne la source, avec le consentement (D-120, [#576](https://github.com/Inprogress-Agency/widoo-app/issues/576)) |
 | `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode` ; `cluster` : recherche relancée par l'appui sur un badge de regroupement, D-108 ; `recenter` : recherche relancée autour de l'utilisateur par le recentrage, la croix de la pilule de zone, « Autour de moi » (E-02) ou « Réessayer » de la position introuvable (D-114) ; une position tardive que la carte recentre d'elle-même reste `initial` ; D-119, [#324](https://github.com/Inprogress-Agency/widoo-app/issues/324)) | H1 |
 | `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel` ; plus de `weather` : la météo n'applique aucun filtre, D-010, D-067) | H2 |
 | `filters_no_results` | filtres actifs | H2 |
@@ -53,7 +54,7 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `go_step_done` | `route_id`, `step_index` | |
 | `go_stopped` | `route_id`, `steps_done_ratio` | « Arrêter le parcours », D-029 |
 | `go_step_skipped` | `route_id`, `step_index`, `reason` (`signaled`, `late`, `user`) | « Passer cette étape », D-033 ; `signaled` et `late` depuis l'alerte d'étape, `user` depuis le lien du bas du contenu de l'étape (D-103) |
-| `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 |
+| `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 ; `duration_actual_min` : du lancement (`started_at`) à la fin (D-120) |
 | `route_rated` | `route_id`, `rating`, `has_comment`, `source` (`go_end`, `past`) | qualité ; note facultative depuis D-029 |
 | `creator_profile_opened` | `creator_id`, `source` (dont `link` : profil ouvert par son adresse partagée, D-117) | communauté |
 | `profile_shared` | `creator_id`, `own` | communauté ; `own` vrai depuis mon profil (E-09), D-117 |
@@ -77,6 +78,14 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `route_reported` | `route_id`, `reason`, `step_index` | D-056 |
 | `place_flagged` (serveur) | `place_id`, `routes_affected` | H5 |
 
+### Site (événements serveur, sans cookie)
+Envoyés par le serveur du site, sans cookie ni identifiant persistant ([Site-Web › Stack](Site-Web#stack), décision d'Ilan du 2026-09-28) ; D-120, [#576](https://github.com/Inprogress-Agency/widoo-app/issues/576).
+
+| Événement | Propriétés | Hypothèse |
+|---|---|---|
+| `partner_page_opened` | `partner` | ouverture de la page d'un partenaire (`/p/:slug`, [Site-Web](Site-Web#page-dun-partenaire-pslug)) |
+| `store_link_opened` | `src`, `platform` | passage vers l'App Store ou Google Play ; `src` = source de la visite (`b2b-<slug>` pour un partenaire) |
+
 ## KPI du MVP
 
 - Activation : part des sessions avec au moins une `route_opened` ; objectif 60 %.
@@ -90,4 +99,4 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 
 ## Tableaux PostHog à créer
 
-Funnel découverte (ouverture → zone → fiche → action), funnel création (démarré → étape → soumis → publié), usage des filtres par valeur, lieux signalés par semaine.
+Funnel découverte (ouverture → zone → fiche → action), funnel création (démarré → étape → soumis → publié), usage des filtres par valeur, lieux signalés par semaine, Partenaires B2B, par source `b2b-*` (ouvertures de la page, passages vers les stores, installations attribuées ; lien depuis la fiche A-10, D-120).

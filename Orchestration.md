@@ -1,6 +1,6 @@
 # Orchestration
 
-> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-11-03 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378 #393 #436 #457 #510
+> **Statut :** 🟢 Validé le 2026-09-25 · **Màj :** 2026-11-03 · **Tickets :** #34 #35 #36 #40 #42 #56 #154 #378 #393 #436 #457 #486 #510 #613
 
 L'orchestration est le moteur qui rend un parcours cohérent sans effort du créateur ni de l'utilisateur. Elle vit côté API, dans un module isolé (`packages/orchestration`), testable sans base de données. Elle est appelée à la création, à chaque modification d'étape, à la programmation (recalcul avec une date) et périodiquement pour les parcours publiés (horaires et fermetures).
 
@@ -82,7 +82,9 @@ Le score de cohérence affiché en modération est le nombre d'avertissements re
 
 ## Recalcul périodique
 
-Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé ou dont un lieu ou une étape éphémère a passé sa date de fin (règles `ended_place` et `ended_step` : le lieu éphémère sort de Widoo, le parcours passe « à corriger », l'auteur est prévenu ; programmer après la date le signale dans E-06, D-050) ; (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié. Il n'est dépublié que si l'un de ses lieux est fermé définitivement, avec la même notification. Ce recalcul n'appelle jamais Mapbox Directions : il n'utilise que nos estimations (D-088).
+Une tâche planifiée (Cloud Scheduler → endpoint interne) recalcule chaque nuit les parcours publiés dont un lieu a changé ou dont un lieu ou une étape éphémère a passé sa date de fin (règles `ended_place` et `ended_step` : le lieu éphémère sort de Widoo, le parcours passe « à corriger », l'auteur est prévenu ; programmer après la date le signale dans E-06, D-050) ; (horaires, coordonnées, fermeture). Un parcours qui viole une règle bloquante reste publié, marqué « à corriger » (`needs_fix`), et son auteur est notifié (`route_needs_fix`). Il n'est dépublié que si l'un de ses lieux est fermé définitivement ; son auteur reçoit alors `route_unpublished` ([Creation-et-Moderation › Notifications au créateur](Creation-et-Moderation#notifications-au-créateur), D-120). Ce recalcul n'appelle jamais Mapbox Directions : il n'utilise que nos estimations (D-088).
+
+Accès (D-050, `computed.access`) : recalculé à chaque écriture du contenu d'un parcours (éditeur, publication d'une révision) et chaque nuit pour tous les parcours `published` et `needs_fix`, sur les stations embarquées dans l'API. Les stations d'Île-de-France Mobilités se rafraîchissent chaque trimestre par une action planifiée qui ouvre une PR du diff ; elles valent la nuit qui suit leur déploiement (D-120, [#486](https://github.com/Inprogress-Agency/widoo-app/issues/486)).
 
 ## Hors MVP
 
