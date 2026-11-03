@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #456 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #456 #518 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -49,6 +49,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 | Messages au support (D-063) | répondre | intérêt légitime, contrat | à fixer (3 ans après le dernier échange proposés) |
 
 - Aucune position n'est envoyée au serveur : la recherche reçoit une zone de carte, pas la position exacte ; le tri par distance est calculé côté client.
+- Sur le téléphone, pour le hors connexion (cache MMKV `query-cache`) : le compte sans son e-mail, le Go en cours et les listes de l'onglet Parcours ; effacés à la déconnexion et à la suppression du compte ; chiffrés avec le reste du stockage local (D-117 ; D-118, [#518](https://github.com/Inprogress-Agency/widoo-app/issues/518)).
 - Photos : l'utilisateur atteste des droits ; pas de reconnaissance faciale ; suppression immédiate à la demande.
 - Droits : accès, rectification (profil), effacement (suppression de compte dans l'app), portabilité (export JSON dans Réglages › Confidentialité, E-19, D-063).
 - Mineurs : service réservé aux 16 ans et plus (CGU) ; pas de vérification d'âge au MVP.
