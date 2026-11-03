@@ -34,7 +34,7 @@ Le site sert quatre choses : faire installer l'app (landing), ouvrir un parcours
 
 ## Page d'un partenaire (`/p/:slug`)
 
-> **Statut :** 🟡 Brouillon · décision du chef de projet, par délégation d'Ilan, le 2026-11-03 (D-116, D-121, D-122, [#347](https://github.com/Inprogress-Agency/widoo-app/issues/347)) · pas de planche : gabarit de [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+> **Statut :** 🟢 Validé par délégation d'Ilan · décision du chef de projet, le 2026-11-03 (D-116, D-121, D-122, [#347](https://github.com/Inprogress-Agency/widoo-app/issues/347)) · pas de planche : gabarit de [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
 
 Page d'un partenaire B2B ([Admin-Web › A-10](Admin-Web#a-10--partenaires-b2b)), rendue côté serveur comme `/r/`, en français et en anglais (`/p/<slug>` redirige vers la langue du navigateur), qui lit `GET /public/partners/:slug`.
 
