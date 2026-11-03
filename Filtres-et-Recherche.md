@@ -61,7 +61,7 @@ La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre l
 ## Recherche textuelle
 
 - Priorité aux zones : quartier, arrondissement, station, ville (Mapbox Geocoding, pays FR, langue fr, types limités aux zones et aux stations). Widoo cherche des parcours dans une zone : ni adresse ni point d'intérêt, aucune épingle de lieu sur la carte (D-010).
-- Chaque zone proposée affiche son nombre de parcours.
+- Chaque zone proposée affiche son nombre de parcours. **Zones sans parcours (D-114, [#316](https://github.com/Inprogress-Agency/widoo-app/issues/316)) :** dès qu'au moins une zone proposée a des parcours, celles qui n'en ont aucun ne s'affichent pas ; si aucune n'en a, elles s'affichent toutes, avec « 0 parcours ». Les zones sont cherchées dans l'emprise de l'Île-de-France, comme le code le fait depuis `2c59f22` (D-081). Écarté : limiter les quartiers à Paris et à la petite couronne, qui cacherait des villes où la création de parcours est ouverte (D-085).
 - Zones (`/geocode`) et parcours sont deux requêtes parallèles, affichées indépendamment : si l'une échoue, l'autre groupe s'affiche quand même (D-011). Délai de 5 s avant l'état d'erreur. Hors connexion, aucune requête : seules les recherches récentes et les parcours consultés, stockés sur le téléphone, restent disponibles.
 - Secondairement, les parcours dont le titre ou les tags correspondent (recherche `ILIKE` puis `pg_trgm` si besoin de tolérance).
 - La sélection d'une zone recentre la carte sur la zone (environ 3 km) et lance la recherche dans la zone ; la zone s'affiche dans la pilule de recherche et entre dans les recherches récentes (stockées sur le téléphone, 10 au plus).
