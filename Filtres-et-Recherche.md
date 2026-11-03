@@ -1,6 +1,6 @@
 # Filtres et recherche
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-08 · **Tickets :** #164 #306
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #306 #463 #470
 
 Les filtres sont une mécanique centrale : ils transforment « Je veux faire quelque chose » en « Voilà les parcours réellement adaptés à ma situation ». Ils sont accessibles immédiatement depuis l'accueil (chips) et en version complète (E-03).
 
@@ -16,6 +16,8 @@ Les libellés ci-dessous sont des valeurs d'affichage. Les clés techniques (en 
 | Déplacement | `transport` | `walk` À pied · `bike` Vélo · `metro` Métro · `car` Voiture | une valeur principale, valeurs secondaires possibles |
 | Ambiance | `moods` | `culture` Culture · `nature` Nature · `shopping` Shopping · `food` Gastronomie · `romantic` Romantique · `unusual` Insolite · `instagrammable` Instagrammable · `relax` Détente · `sport` Sportif | multi-valeurs |
 | Conditions | `conditions` | `no_booking` Sans réservation · `wheelchair` Accessible PMR · `indoor` Intérieur · `outdoor` Extérieur · `sunny` Beau temps · `rainy` Jour de pluie | multi-valeurs, certaines dérivées |
+
+Libellés anglais : `apps/mobile/src/i18n/en/taxonomy.ts` (ambiances Food, Offbeat, Chill, Active pour Gastronomie, Insolite, Détente, Sportif) (D-117, [#463](https://github.com/Inprogress-Agency/widoo-app/issues/463)).
 
 Budget et durée s'affichent en montants et en heures (D-010) : « Premium » est réservé à l'abonnement et « Journée » n'est plus employé. Chaque valeur a une icône dans les chips (sauf Budget et Durée), listée dans [Ecrans › E-03](Ecrans#e-03--filtres-complets).
 
@@ -60,7 +62,7 @@ La section ne touche ni aux filtres ni au compteur ; son « Voir tout » ouvre l
 
 ## Recherche textuelle
 
-- Priorité aux zones : quartier, arrondissement, station, ville (Mapbox Geocoding, pays FR, langue fr, types limités aux zones et aux stations). Widoo cherche des parcours dans une zone : ni adresse ni point d'intérêt, aucune épingle de lieu sur la carte (D-010).
+- Priorité aux zones : quartier, arrondissement, station, ville (Mapbox Geocoding, pays FR, dans la langue de l'app (`locale`, `fr` par défaut, D-117), types limités aux zones et aux stations). Widoo cherche des parcours dans une zone : ni adresse ni point d'intérêt, aucune épingle de lieu sur la carte (D-010).
 - Chaque zone proposée affiche son nombre de parcours. **Zones sans parcours (D-114, [#316](https://github.com/Inprogress-Agency/widoo-app/issues/316)) :** dès qu'au moins une zone proposée a des parcours, celles qui n'en ont aucun ne s'affichent pas ; si aucune n'en a, elles s'affichent toutes, avec « 0 parcours ». Les zones sont cherchées dans l'emprise de l'Île-de-France, comme le code le fait depuis `2c59f22` (D-081). Écarté : limiter les quartiers à Paris et à la petite couronne, qui cacherait des villes où la création de parcours est ouverte (D-085).
 - Zones (`/geocode`) et parcours sont deux requêtes parallèles, affichées indépendamment : si l'une échoue, l'autre groupe s'affiche quand même (D-011). Délai de 5 s avant l'état d'erreur. Hors connexion, aucune requête : seules les recherches récentes et les parcours consultés, stockés sur le téléphone, restent disponibles.
 - Secondairement, les parcours dont le titre ou les tags correspondent (recherche `ILIKE` puis `pg_trgm` si besoin de tolérance).

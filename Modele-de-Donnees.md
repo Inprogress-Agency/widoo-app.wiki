@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #434 #436 #438 #452 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #434 #436 #438 #445 #452 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -206,7 +206,7 @@ Une photo supprimée perd sa ligne dans la transaction, puis son objet du stocka
 | started_at | timestamptz | nullable ; posé à chaque passage à `in_progress` (« C'est parti », « Relancer ») ; borne basse de l'heure `occurredAt` des actions du Go (D-102, API › Favoris et programmation) |
 | status | enum `planned, in_progress, completed, stopped, cancelled, missed` | `stopped` : « Arrêter le parcours », sans note (D-029) ; « Arrêté » dans les parcours passés, relançable (D-033) ; `missed` : date passée sans lancement, posé par le job de 4:00 du lendemain, « Pas fait » dans les parcours passés, « Reprogrammer » remet `planned` avec un nouveau `starts_at`, ne compte pas comme une sortie terminée ; `cancelled` : « Annuler la sortie », réversible par « Rétablir » tant que le toast est affiché (D-038) |
 | timeline | jsonb | heures calculées par étape |
-| checklist | jsonb | réservations cochées |
+| checklist | jsonb | « À préparer » : `{ stepId, isChecked }` par réservation, `{ tipIndex, isChecked }` par conseil (rang dans `tips` du snapshot) (D-117) |
 | completed_at | timestamptz | « Terminer la sortie », ou clôture automatique le lendemain à 4 h |
 | closed_by | enum `user, auto` | nullable ; `auto` : sortie restée ouverte, close à 4:00 le lendemain (D-033) |
 

@@ -1,6 +1,6 @@
 # Site web
 
-> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28, hébergement revu le 2026-10-20 (D-106 : Vercel) ; page d'un partenaire ajoutée le 2026-11-03 (D-116, section en 🟡) · **Tickets :** epic #235 (#233 socle, #236 à #243, #234, #347) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
+> **Statut :** 🟢 Architecture validée par Ilan le 2026-09-28, hébergement revu le 2026-10-20 (D-106 : Vercel) ; page d'un partenaire ajoutée le 2026-11-03 (D-116, section en 🟡), adresse d'un profil le même jour (D-117) · **Tickets :** epic #235 (#233 socle, #236 à #243, #234, #347, #427) · **Maquette :** [E-21](Ecrans#e-21--site-widooapp-landing-et-lien-dun-parcours)
 
 Le site sert quatre choses : faire installer l'app (landing), ouvrir un parcours partagé (`/r/:id`, repli des liens universels), présenter les parcours choisis par un partenaire B2B (`/p/:slug`, D-116) et publier les textes légaux. Il n'y a pas de version web d'un parcours. Modèle de départ : la landing Inprogress (`inprogress-landing-v2`), dont on garde la structure et le référencement, en retirant ce qui alourdit ou ne tient pas sur l'hébergement prévu au départ (Cloud Run, remplacé par Vercel, D-106) (voir « Écarts avec le modèle »).
 
@@ -53,6 +53,7 @@ Page d'un partenaire B2B ([Admin-Web › A-10](Admin-Web#a-10--partenaires-b2b))
 
 - `/.well-known/apple-app-site-association` et `/.well-known/assetlinks.json` servis par le site (#241) à la racine de `widooapp.com`, sans redirection et en `application/json` (le routage du site laisse passer `/.well-known/` sans redirection de langue ni de domaine). Les liens partagés par l'app ne pointent que vers `widooapp.com`, jamais vers `www`.
 - `/app` : redirige vers l'App Store ou Google Play selon le téléphone, vers la landing sur ordinateur.
+- `/u/:id` (profil partagé) : redirige vers `/app` ; `/u/*` déclaré avec `/r/*` dans les fichiers `.well-known` (D-117, [#427](https://github.com/Inprogress-Agency/widoo-app/issues/427)).
 - Paramètre `src` conservé de `/r/` jusqu'au store pour la mesure et le lien différé (#234).
 
 ## Architecture des fichiers (reprise du modèle)

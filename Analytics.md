@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #383 #415 #447
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #383 #415 #427 #445 #447
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -42,7 +42,7 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `auth_completed` | `provider`, `intent`, `is_new_user` | |
 | `favorite_added` / `favorite_removed` | `route_id` | H3 |
 | `route_planned` | `route_id`, `days_ahead`, `has_conflicts`, `bookings_count`, `source` (`route`, `past` pour « Reprogrammer », D-038) | H3 |
-| `plan_checklist_item_done` | `route_id`, `provider` | |
+| `plan_checklist_item_done` | `route_id`, `kind` (`booking`, `tip`), `provider` (réservation seulement) | « À préparer », D-117 |
 | `plan_changed` | `route_id`, `days_moved` | « Modifier la sortie », D-038 |
 | `plan_cancelled` / `plan_restored` | `route_id`, `days_ahead` | « Annuler la sortie » et « Rétablir », D-038 |
 | `plan_missed` | `route_id` | serveur, job de 4:00 du lendemain, D-038 |
@@ -55,7 +55,8 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `go_step_skipped` | `route_id`, `step_index`, `reason` (`signaled`, `late`, `user`) | « Passer cette étape », D-033 ; `signaled` et `late` depuis l'alerte d'étape, `user` depuis le lien du bas du contenu de l'étape (D-103) |
 | `go_completed` | `route_id`, `duration_actual_min`, `steps_done_ratio`, `closed_by` (`user`, `auto`) | H3 |
 | `route_rated` | `route_id`, `rating`, `has_comment`, `source` (`go_end`, `past`) | qualité ; note facultative depuis D-029 |
-| `creator_profile_opened` | `creator_id`, `source` | communauté |
+| `creator_profile_opened` | `creator_id`, `source` (dont `link` : profil ouvert par son adresse partagée, D-117) | communauté |
+| `profile_shared` | `creator_id`, `own` | communauté ; `own` vrai depuis mon profil (E-09), D-117 |
 | `certified_info_opened` | `creator_id`, `own` | communauté |
 | `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
 | `paywall_shown` | `reason` (`premium_route`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `planned`) ; aucun paywall ne s'ouvre depuis la création (D-094) | H6 |

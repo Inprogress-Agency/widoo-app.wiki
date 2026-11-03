@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-10-19 · **Tickets :** —
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** —
 
 Trois niveaux : le jalon (milestone GitHub, une version testable sur un téléphone), l'epic (une issue `type:epic`, un livrable fonctionnel), le ticket (une unité livrable en une session de code). Les durées sont des ordres de grandeur pour un développeur à plein temps assisté par agents ; elles séquencent, elles n'engagent pas.
 
@@ -52,7 +52,7 @@ Ce qui fait tourner et livrer le produit sans être une fonctionnalité : CI, d�
 - Vérifier les scripts et les workflows en CI (`shellcheck`, `actionlint`) et fiabiliser « Detect code to verify » — à créer
 - Fiabiliser le déclenchement du déploiement de staging et décider s'il attend la CI de `main` — à créer
 - Initialiser EAS, ses variables par environnement et le build `preview` sur `main` — à créer
-- Installer `expo-updates` pour les mises à jour OTA — à créer
+- Installer `expo-updates` pour les mises à jour OTA — #472
 - Envoyer les source maps à Sentry depuis les builds EAS — à créer
 
 ### Epic — Filtres, recherche et recommandation

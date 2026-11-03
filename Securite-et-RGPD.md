@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #456 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -24,6 +24,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 - Clés tierces : les clés publiques embarquées sont restreintes : Firebase par application (bundle id iOS, package et empreinte SHA-1 Android, adresses de l'admin pour sa clé web) et aux API Firebase utilisées ; Mapbox, qui ne restreint pas un SDK natif, par un jeton public dédié à chaque client (`widoo-mobile` pour l'app, un jeton restreint aux adresses de l'admin pour sa carte), limité aux scopes `STYLES:TILES`, `STYLES:READ`, `FONTS:READ`, sans scope secret, tourné en cas de fuite ou d'abus et surveillé par une alerte de consommation (D-116, [#265](https://github.com/Inprogress-Agency/widoo-app/issues/265)) ; Directions et Geocoding passent par l'API avec limitation de débit, jamais depuis l'app pour les usages facturables ; Geocoding sans cache serveur au MVP (résultats temporaires de Mapbox, qu'il est interdit de conserver, D-081).
 - Upload : URL signées, type et taille vérifiés (10 Mo max), redimensionnement serveur qui réencode l'image (supprime les métadonnées EXIF, dont la position GPS).
 - Secrets dans Secret Manager. Aucun secret, jeton, cookie ni donnée personnelle réelle (e-mail, nom, photo…) dans Git, le code de l'app, les tests, les logs, les prompts, rapports et transcriptions d'agents ou les sorties de commande ; les recettes utilisent des données fictives.
+- Stockage local de l'app chiffré : toutes les instances MMKV, clé aléatoire gardée dans le Keychain (iOS) ou le Keystore (Android) par `expo-secure-store`, jamais dans le code ni dans une sauvegarde ; une clé introuvable (sauvegarde restaurée sur un autre téléphone) vide le stockage, sans plantage (D-117, [#456](https://github.com/Inprogress-Agency/widoo-app/issues/456)).
 - Staging et production séparés (projets ou instances distincts), données fictives en staging ; voir [Architecture-Technique › Environnements](Architecture-Technique#environnements).
 - Logs structurés sans donnée personnelle ; identifiant utilisateur opaque uniquement.
 - Migrations Drizzle additives, versionnées et testées.
