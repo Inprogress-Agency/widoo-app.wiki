@@ -1,6 +1,6 @@
 # Sécurité et RGPD
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #446 #450 #454 #456 #518 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #265 #306 #393 #397 #408 #426 #446 #450 #454 #456 #518 #531
 
 Cette page fixe les exigences produit. Les consignes de travail qui en découlent (niveaux de risque des changements, revue OWASP du diff, interventions en production) sont dans `CLAUDE.md` du dépôt ; `SECURITY.md` ne porte que la procédure de signalement d'une vulnérabilité.
 
@@ -50,7 +50,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 
 - Aucune position n'est envoyée au serveur : la recherche reçoit une zone de carte, pas la position exacte ; le tri par distance est calculé côté client.
 - Sur le téléphone, pour le hors connexion (cache MMKV `query-cache`) : le compte sans son e-mail, le Go en cours et les listes de l'onglet Parcours ; effacés à la déconnexion et à la suppression du compte ; chiffrés avec le reste du stockage local (D-117 ; D-118, [#518](https://github.com/Inprogress-Agency/widoo-app/issues/518)).
-- Photos : l'utilisateur atteste des droits ; pas de reconnaissance faciale ; suppression immédiate à la demande.
+- Photos : l'utilisateur atteste des droits ; pas de reconnaissance faciale ; suppression immédiate à la demande ; photo de profil : une seule par compte, l'ancienne effacée dès qu'elle est remplacée ou retirée (D-119, [#426](https://github.com/Inprogress-Agency/widoo-app/issues/426)).
 - Droits : accès, rectification (profil), effacement (suppression de compte dans l'app), portabilité (export JSON dans Réglages › Confidentialité, E-19, D-063).
 - Mineurs : service réservé aux 16 ans et plus (CGU) ; pas de vérification d'âge au MVP.
 - Sous-traitants : Google Cloud (UE), Firebase, Mapbox, PostHog (UE), Sentry (UE), Expo, Brevo (France, UE : e-mails transactionnels ; reçoit l'adresse du destinataire et le contenu de l'e-mail, et pour « Nous écrire » l'adresse de réponse, le texte du message, la version de l'app et le modèle du téléphone ; décision d'Ilan du 2026-09-28, inscrit ici le 2026-10-20, D-105), Google Workspace (messagerie de l'agence : reçoit le courrier adressé à `contact@widooapp.com`, alias Google Workspace du compte de l'agence lu par Ilan, soit l'adresse et le contenu des messages des utilisateurs qui écrivent, réponses aux e-mails et « Nous écrire » ; décision d'Ilan du 2026-10-21, D-110 ; lieu de traitement et garanties de transfert à vérifier, comme pour Firebase et les autres). Registre des traitements à tenir ; politique de confidentialité et conditions d'utilisation rédigées en brouillon le 2026-09-28 ([Politique-de-confidentialite](Politique-de-confidentialite), [Conditions-d-utilisation](Conditions-d-utilisation), D-063), à relire par un juriste avant la soumission aux stores. À ajouter à la liste : RevenueCat (abonnements) et le fournisseur de traduction automatique des parcours.

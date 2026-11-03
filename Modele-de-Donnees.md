@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #434 #436 #438 #445 #452 #531
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #426 #434 #436 #438 #445 #452 #531
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -52,7 +52,7 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | firebase_uid | text unique | |
 | email | text | nullable (Apple relay) |
 | first_name | text | prénom ou pseudo, affiché sur le profil et les cards |
-| avatar_url | text | |
+| avatar_url | text | URL de la variante 400 px du média `user`, posée par le traitement ; nul = initiale (D-119, [#426](https://github.com/Inprogress-Agency/widoo-app/issues/426)) |
 | role | enum `user, editor, moderator, admin` | |
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
 | plan_expires_at | timestamptz | |
@@ -181,7 +181,7 @@ Unique `(route_id, position)`.
 | Colonne | Type | Notes |
 |---|---|---|
 | id | uuid | |
-| owner_type | enum `route, place, step, revision` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) ; `route` : photos du parcours, 6 au plus, préremplies avec la première photo de chaque étape, `position` 0 = couverture (D-050) ; `revision` : photo envoyée pendant une révision, rattachée au parcours ou à l'étape à la validation, supprimée au refus ou à l'abandon (D-115) |
+| owner_type | enum `route, place, step, revision, user` | `step` : photos de l'étape dans E-07, 5 au plus (D-029) ; `route` : photos du parcours, 6 au plus, préremplies avec la première photo de chaque étape, `position` 0 = couverture (D-050) ; `revision` : photo envoyée pendant une révision, rattachée au parcours ou à l'étape à la validation, supprimée au refus ou à l'abandon (D-115) ; `user` : photo de profil, une seule par compte (`owner_id` = `users.id`) ; une nouvelle photo traitée remplace l'ancienne, dont la ligne et les fichiers sont supprimés (D-119, [#426](https://github.com/Inprogress-Agency/widoo-app/issues/426)) |
 | owner_id | uuid | |
 | storage_path | text | |
 | width, height | int | |

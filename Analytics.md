@@ -1,6 +1,6 @@
 # Analytics
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #383 #415 #427 #445 #447
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #165 #308 #324 #383 #403 #415 #425 #427 #445 #447
 
 PostHog (cloud UE) et crash reporting Sentry, branchés dès le premier jalon (v0.1) : les [hypothèses du MVP](Perimetre-MVP#hypothèses-à-valider-avec-le-mvp) ne se valident pas sans mesure. Consentement demandé au premier lancement ; sans consentement, seuls les événements techniques anonymes (crash, performance) sont envoyés. Identifiant anonyme d'appareil, rattaché au compte à la connexion.
 
@@ -17,7 +17,7 @@ Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` 
 |---|---|---|
 | `app_opened` | `cold_start` | |
 | `analytics_consent_given` | | envoyé seulement après « Accepter » (premier événement autorisé) ; rien n'est envoyé après un refus (décision d'Ilan du 2026-09-28, D-060) |
-| `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode` ; `cluster` : recherche relancée par l'appui sur un badge de regroupement, D-108) | H1 |
+| `map_search_zone` | `zoom`, `results_count`, `trigger` (`initial`, `button`, `geocode` ; `cluster` : recherche relancée par l'appui sur un badge de regroupement, D-108 ; `recenter` : recherche relancée autour de l'utilisateur par le recentrage, la croix de la pilule de zone, « Autour de moi » (E-02) ou « Réessayer » de la position introuvable (D-114) ; une position tardive que la carte recentre d'elle-même reste `initial` ; D-119, [#324](https://github.com/Inprogress-Agency/widoo-app/issues/324)) | H1 |
 | `filters_applied` | `audiences`, `moods`, `conditions`, `durations`, `budgets`, `transports`, `results_count`, `source` (`chip`, `panel` ; plus de `weather` : la météo n'applique aucun filtre, D-010, D-067) | H2 |
 | `filters_no_results` | filtres actifs | H2 |
 | `weather_section_shown` | `condition` (`rainy`, `sunny`) | une fois par résultats affichés, quand la section météo entre à l'écran (sheet à mi-hauteur ou pleine) ; `weather_banner_shown` et `weather_banner_tapped` sont retirés avec le bandeau (D-010, D-067) |
@@ -25,7 +25,7 @@ Aucune position ni zone : `city` est le seul lieu envoyé, et `map_search_zone` 
 | `result_card_viewed` | `route_id`, `position` (à partir de 0, dans le carrousel ou la liste), `section`, `sheet_level` (`rest`, `half`, `full` ; `list` dans la liste « Voir tout »), `sort` (dans la liste seulement : tri courant) | H1 ; une fois par card et par résultats affichés (D-067) |
 | `section_opened` | `section`, `sheet_level` (`rest`, `half`, `full` : cran d'où « Voir tout » est touché), `sort` (tri de la liste à l'ouverture, mémorisé pour la session), `results_count` (nombre annoncé par la section) | H1 ; « Voir tout » d'une section (E-04, #62, D-067) |
 | `list_sorted` | `section`, `sort` (`recommended`, `distance`, `duration`, `rating`), `previous_sort` | choix dans la sheet « Trier par » de la liste (E-04) ; rien si le tri ne change pas (D-067) |
-| `route_opened` | `route_id`, `source` (`marker` : « Voir plus » ou « Voir le parcours » d'un parcours sélectionné sur la carte ; `card` : carrousel ou liste ; `link`, `favorites`, `planned`), `step_index` (seulement quand la fiche s'ouvre à une étape touchée sur la carte, #153 ; à partir de 0) | H1 |
+| `route_opened` | `route_id`, `source` (`marker` : « Voir plus » ou « Voir le parcours » d'un parcours sélectionné sur la carte ; `card` : carrousel ou liste ; `link`, `favorites`, `planned` ; `search` : parcours ouvert depuis le groupe « Parcours » de la recherche (E-02) ; `recent` : « Parcours consultés récemment » (E-02) ; D-119, [#308](https://github.com/Inprogress-Agency/widoo-app/issues/308)), `step_index` (seulement quand la fiche s'ouvre à une étape touchée sur la carte, #153 ; à partir de 0) | H1 |
 | `route_scrolled` | `route_id`, `depth` (`info`, `timeline`, `steps`, `end`) | H1 |
 | `route_shared` | `route_id` | |
 
@@ -38,8 +38,8 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 ### Action
 | Événement | Propriétés | Hypothèse |
 |---|---|---|
-| `auth_prompted` | `intent` (`favorite`, `plan`, `go`, `create`, `signal`) | |
-| `auth_completed` | `provider`, `intent`, `is_new_user` | |
+| `auth_prompted` | `intent` (`favorite`, `plan`, `go`, `create`, `signal`, `profile` : « Créer un compte ou se connecter » des onglets Profil et Parcours et des Réglages sans compte ; `unlock` : sheet ouverte d'elle-même après un parcours débloqué sans compte, D-073 ; D-119, [#403](https://github.com/Inprogress-Agency/widoo-app/issues/403)) | |
+| `auth_completed` | `provider`, `intent` (mêmes valeurs, D-119), `is_new_user` | |
 | `favorite_added` / `favorite_removed` | `route_id` | H3 |
 | `route_planned` | `route_id`, `days_ahead`, `has_conflicts`, `bookings_count`, `source` (`route`, `past` pour « Reprogrammer », D-038) | H3 |
 | `plan_checklist_item_done` | `route_id`, `kind` (`booking`, `tip`), `provider` (réservation seulement) | « À préparer », D-117 |
@@ -58,7 +58,7 @@ Règles de la découverte (#165, D-067, confirmées par Ilan le 2026-09-28, D-07
 | `creator_profile_opened` | `creator_id`, `source` (dont `link` : profil ouvert par son adresse partagée, D-117) | communauté |
 | `profile_shared` | `creator_id`, `own` | communauté ; `own` vrai depuis mon profil (E-09), D-117 |
 | `certified_info_opened` | `creator_id`, `own` | communauté |
-| `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured`) | communauté |
+| `profile_updated` | `fields[]` (`photo`, `bio`, `neighborhood`, `anecdotes`, `featured` ; le prénom n'est pas un champ : un changement de prénom seul n'émet rien ; D-119, [#425](https://github.com/Inprogress-Agency/widoo-app/issues/425)) | communauté |
 | `paywall_shown` | `reason` (`premium_route`, `premium_card`), `source` (`route`, `profile`, `profile_edit`, `settings`, `planned`) ; aucun paywall ne s'ouvre depuis la création (D-094) | H6 |
 | `paywall_dismissed` / `purchase_started` / `purchase_completed` | `plan` (`monthly`, `annual`, `pass_7d`, `route_unlock`), `route_id` (avec `route_unlock` seulement), `trial` (abonnement avec droit à l'essai de 7 jours, D-040 ; faux pour le pass et le déblocage, D-115) | H6 |
 | `purchase_failed` / `purchase_pending` | `plan`, `route_id` et `trial`, comme ci-dessus ; `purchase_failed` : `reason` (erreur du store, hors annulation par l'utilisateur, D-045) | H6 |
