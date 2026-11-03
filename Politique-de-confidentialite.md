@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-> **Statut :** 🟡 Brouillon, relecture juridique après le lancement (décision d'Ilan du 2026-09-28) · **Màj :** 2026-10-20 (D-107 : adresse de contact, Vercel pour le site) · **Tickets :** #59, #186, #590
+> **Statut :** 🟡 Brouillon, relecture juridique après le lancement (décision d'Ilan du 2026-09-28) · **Màj :** 2026-11-03 (D-113 : Google Workspace) · **Tickets :** #59, #186, #590, #607
 
 Projet de texte rédigé le 28 septembre 2026 (D-063) à partir de [Securite-et-RGPD](Securite-et-RGPD) (tableau des données personnelles), [Architecture-Technique](Architecture-Technique) (prestataires) et des écrans validés (E-10, E-18, E-19). Les passages entre crochets sont à compléter ou à vérifier ; la liste est en fin de page. Le texte est affiché dans l'app en écran natif (E-19, D-063), avec l'encart « L'essentiel » en tête, et publié sur widooapp.com, dont l'adresse est demandée par l'App Store et Google Play ; la version anglaise reste à traduire. Tout ce qui suit la ligne de séparation est destiné aux utilisateurs, jusqu'à la section « Avant publication ».
 
@@ -54,7 +54,8 @@ Le fichier créé par « Télécharger mes données » est préparé à votre de
   - RevenueCat : suivi des abonnements achetés dans les stores [lieu de traitement à vérifier] ;
   - Google Cloud Vertex AI (Union européenne) : traduction des parcours publiés et des avis ; il reçoit le texte, pas votre profil ;
   - Brevo (France, Union européenne) : envoi des e-mails de connexion, de confirmation d'adresse et des réponses du support ;
-  - Vercel (États-Unis) : hébergement du site widooapp.com ; il reçoit l'adresse IP et les données techniques de connexion des visiteurs du site, qui ne dépose aucun cookie.
+  - Vercel (États-Unis) : hébergement du site widooapp.com ; il reçoit l'adresse IP et les données techniques de connexion des visiteurs du site, qui ne dépose aucun cookie ;
+  - Google Workspace (Google) : messagerie de notre adresse contact@widooapp.com ; il reçoit votre adresse e-mail et le contenu des messages que vous nous écrivez, en réponse à nos e-mails ou par « Nous écrire » [lieu de traitement et garanties de transfert à vérifier].
 - Apple et Google, quand vous vous connectez avec leur compte ou achetez Premium par leur store : ils agissent alors selon leurs propres politiques.
 - Google Maps, quand vous touchez « Itinéraire » pendant une sortie : l'adresse de l'étape suivante lui est transmise et Google Maps s'ouvre, selon la politique de Google.
 - Les autorités, si la loi nous y oblige.
@@ -101,7 +102,7 @@ Nous vous prévenons dans l'app de tout changement important de cette politique 
 ## Avant publication (équipe)
 
 - Mentions complétées le 2026-09-28.
-- Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat et Vercel (hébergeur du site depuis le 2026-10-20, D-106) ; traduction (Vertex AI, UE) et e-mails (Brevo, UE) choisis le 2026-09-28.
+- Lieu de traitement et garanties de transfert à vérifier pour Firebase, Expo, Mapbox, RevenueCat, Vercel (hébergeur du site depuis le 2026-10-20, D-106) et Google Workspace (messagerie de contact@widooapp.com, D-110) ; traduction (Vertex AI, UE) et e-mails (Brevo, UE) choisis le 2026-09-28.
 - Avis laissés par une personne qui supprime son compte : gardés, signés « Membre Widoo » (décision d'Ilan du 2026-09-28, reporté dans Compte-et-Monetisation).
 - Durées à fixer : journal de modération, données d'abonnement après la fin de l'abonnement, messages au support (3 ans proposés).
 - Nouveaux traitements à reporter dans [Securite-et-RGPD](Securite-et-RGPD) avant tout code : messages au support, changement d'adresse en attente, langue et préférences de notification (D-062, D-063).
