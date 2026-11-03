@@ -24,7 +24,7 @@ Menaces réalistes : vol de compte, contournement des rôles (publier sans modé
 - Clés tierces : les clés publiques embarquées sont restreintes : Firebase par application (bundle id iOS, package et empreinte SHA-1 Android, adresses de l'admin pour sa clé web) et aux API Firebase utilisées ; Mapbox, qui ne restreint pas un SDK natif, par un jeton public dédié à chaque client (`widoo-mobile` pour l'app ; pour la carte de l'admin, un jeton `pk.` par environnement, restreint à l'origine de l'admin, en variable `NEXT_PUBLIC_MAPBOX_TOKEN` passée au build, D-120), limité aux scopes `STYLES:TILES`, `STYLES:READ`, `FONTS:READ`, sans scope secret, tourné en cas de fuite ou d'abus et surveillé par une alerte de consommation (D-116, [#265](https://github.com/Inprogress-Agency/widoo-app/issues/265)) ; Directions et Geocoding passent par l'API avec limitation de débit, jamais depuis l'app pour les usages facturables ; Geocoding sans cache serveur au MVP (résultats temporaires de Mapbox, qu'il est interdit de conserver, D-081).
 - Upload : URL signées, type et taille vérifiés (10 Mo max), redimensionnement serveur qui réencode l'image (supprime les métadonnées EXIF, dont la position GPS).
 - Secrets dans Secret Manager. Aucun secret, jeton, cookie ni donnée personnelle réelle (e-mail, nom, photo…) dans Git, le code de l'app, les tests, les logs, les prompts, rapports et transcriptions d'agents ou les sorties de commande ; les recettes utilisent des données fictives.
-- Stockage local de l'app chiffré : toutes les instances MMKV, clé aléatoire gardée dans le Keychain (iOS) ou le Keystore (Android) par `expo-secure-store`, jamais dans le code ni dans une sauvegarde ; une clé introuvable (sauvegarde restaurée sur un autre téléphone) vide le stockage, sans plantage (D-117, [#456](https://github.com/Inprogress-Agency/widoo-app/issues/456)).
+- Stockage local de l'app chiffré : toutes les instances MMKV, clé aléatoire gardée dans le Keychain (iOS) ou le Keystore (Android) par `expo-secure-store`, jamais dans le code ni dans une sauvegarde ; une clé introuvable (sauvegarde restaurée sur un autre téléphone) vide le stockage, sans plantage (D-117, [#456](https://github.com/Inprogress-Agency/widoo-app/issues/456)) ; à la mise à jour, les données en clair d'une version précédente sont rechiffrées sur place au premier lancement, sans déconnexion (D-121).
 - Staging et production séparés (projets ou instances distincts), données fictives en staging ; voir [Architecture-Technique › Environnements](Architecture-Technique#environnements).
 - Logs structurés sans donnée personnelle ; identifiant utilisateur opaque uniquement.
 - Migrations Drizzle additives, versionnées et testées.
@@ -136,7 +136,7 @@ Un risque résiduel qu'Ilan accepte lors d'une PR de niveau 2 ou 3 est consigné
 - **PR :** [#400](https://github.com/Inprogress-Agency/widoo-app/pull/400) ([#408](https://github.com/Inprogress-Agency/widoo-app/issues/408))
 - **Accepté par :** le chef de projet, par délégation d'Ilan
 - **Date :** 2026-11-03
-- **Date de révision :** à la livraison de l'OIDC, au plus tard à la préparation de la production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)).
+- **Date de révision :** à la livraison de l'OIDC, au plus tard à la préparation de la production ([#246](https://github.com/Inprogress-Agency/widoo-app/issues/246)) ; avancée si `/internal/reminders` est livré avant l'OIDC, le jeton enverrait alors des push en staging (D-121).
 
 Manques connus, qui ne sont pas des risques acceptés, à combler avant la soumission aux stores :
 

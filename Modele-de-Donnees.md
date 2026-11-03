@@ -1,6 +1,6 @@
 # Modèle de données
 
-> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #426 #434 #436 #438 #445 #452 #460 #466 #477 #523 #531 #534 #613
+> **Statut :** 🟡 Brouillon · **Màj :** 2026-11-03 · **Tickets :** #164 #383 #393 #413 #417 #424 #425 #426 #434 #436 #438 #445 #452 #460 #466 #477 #523 #531 #534 #613
 
 PostgreSQL 16 avec PostGIS. Schéma géré par Drizzle ORM (`apps/api/src/db/schema.ts`), migrations versionnées. Identifiants UUID v7 (triables). Horodatages en `timestamptz`. Clés et valeurs d'énumération en anglais `snake_case` ; les libellés français vivent dans `packages/shared`.
 
@@ -51,7 +51,7 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | id | uuid | |
 | firebase_uid | text | unique parmi les comptes actifs (`deleted_at` nul) ; la ligne supprimée le garde jusqu'à la purge, pour refuser les sessions ouvertes avant la suppression (D-120) |
 | email | text | nullable (Apple relay) |
-| first_name | text | prénom ou pseudo, affiché sur le profil et les cards |
+| first_name | text | prénom ou pseudo, 50 caractères au plus (D-121), affiché sur le profil et les cards |
 | avatar_url | text | URL de la variante 400 px du média `user`, posée par le traitement ; nul = initiale (D-119, [#426](https://github.com/Inprogress-Agency/widoo-app/issues/426)) |
 | role | enum `user, editor, moderator, admin` | |
 | plan | enum `free, premium` | `free` ; mis à jour par les webhooks RevenueCat |
@@ -63,7 +63,7 @@ Révision du 2026-10-09 (D-085, [#340](https://github.com/Inprogress-Agency/wido
 | merged_into_id | uuid | nullable (D-099) : compte connecté dans lequel un compte anonyme a été fusionné (`POST /me/merge-anonymous`) ; un événement RevenueCat qui nomme encore le compte anonyme s'applique à ce compte |
 | is_public | boolean | profil public de créateur visible, défaut `true` ; interrupteur « Profil public » des Réglages (D-025) |
 | bio | text | 150 caractères au plus, facultative, affichée sur le profil (D-023) |
-| neighborhood | text | quartier affiché sur le profil (« Paris 11e »), facultatif |
+| neighborhood | text | quartier affiché sur le profil (« Paris 11e »), facultatif, 60 caractères au plus (D-121) |
 | is_certified | boolean | badge Créateur certifié, défaut `false`, recalculé chaque nuit |
 | certified_override | enum `none, granted, revoked` | choix de l'équipe dans l'admin, l'emporte sur le calcul ; défaut `none` |
 | certified_at | timestamptz | date d'obtention du badge, nullable |
